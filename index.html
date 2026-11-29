@@ -345,152 +345,137 @@
         // Nomor WhatsApp resmi Admin / Logistik MUK LSP yang dikunci permanen
         const LOCKED_ADMIN_WA = '6281388326646';
 
-        // Web App URL Google Apps Script yang terhubung otomatis ke Google Sheets LSP
-        const GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwa08GhWGzEpq2WJ2zX0DRvhzx6zRxd3EfCoHml_KVXAQtQeiNdyTboddb8ab-lohP4/exec';
+        // Web App URL Google Apps Script yang dikunci permanen untuk GitHub Pages
+        const LOCKED_GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwa08GhWGzEpq2WJ2zX0DRvhzx6zRxd3EfCoHml_KVXAQtQeiNdyTboddb8ab-lohP4/exec';
 
         // Daftar item MUK & Dokumen standar (Pekerja Domestik & Dokumen Umum)
         const DEFAULT_MUK_LIST = [
-            { id: 'housekeeper', name: 'MUK Housekeeper', sector: 'DOMESTIK', sectorLabel: 'Domestik', qty: 0 },
-            { id: 'caretaker', name: 'MUK Caretaker', sector: 'DOMESTIK', sectorLabel: 'Domestik', qty: 0 },
-            { id: 'babysitter', name: 'MUK Babysitter', sector: 'DOMESTIK', sectorLabel: 'Domestik', qty: 0 },
-            { id: 'sprint-housekeeper', name: 'Sprint Housekeeper', sector: 'DOMESTIK', sectorLabel: 'Domestik', qty: 0 },
-            { id: 'sprint-caretaker', name: 'Sprint Caretaker', sector: 'DOMESTIK', sectorLabel: 'Domestik', qty: 0 },
-            { id: 'sprint-baby', name: 'Sprint Baby', sector: 'DOMESTIK', sectorLabel: 'Domestik', qty: 0 },
-            { id: 'verifikasi-tuk', name: 'Verifikasi TUK', sector: 'UMUM', sectorLabel: 'Dokumen Umum', qty: 0 },
-            { id: 'tanda-terima-sertifikat', name: 'Form Tanda Terima Sertifikat', sector: 'UMUM', sectorLabel: 'Dokumen Umum', qty: 0 }
+            { id: 'housekeeper', name: 'MUK Housekeeper', sector: 'DOMESTIK', badge: 'Pekerja Domestik', qty: 0 },
+            { id: 'caretaker', name: 'MUK Caretaker', sector: 'DOMESTIK', badge: 'Pekerja Domestik', qty: 0 },
+            { id: 'babysitter', name: 'MUK Babysitter', sector: 'DOMESTIK', badge: 'Pekerja Domestik', qty: 0 },
+            { id: 'sprint-housekeeper', name: 'Sprint Housekeeper', sector: 'DOMESTIK', badge: 'Pekerja Domestik', qty: 0 },
+            { id: 'sprint-caretaker', name: 'Sprint Caretaker', sector: 'DOMESTIK', badge: 'Pekerja Domestik', qty: 0 },
+            { id: 'sprint-baby', name: 'Sprint Baby', sector: 'DOMESTIK', badge: 'Pekerja Domestik', qty: 0 },
+            { id: 'verifikasi-tuk', name: 'Verifikasi TUK', sector: 'UMUM', badge: 'Dokumen Umum', qty: 0 },
+            { id: 'tanda-terima-sertifikat', name: 'Form Tanda Terima Sertifikat', sector: 'UMUM', badge: 'Dokumen Umum', qty: 0 }
         ];
 
-        // State daftar item MUK standar, item custom (Sektor Lain), & filter sektor aktif
-        let mukItems = DEFAULT_MUK_LIST.map(item => ({ ...item }));
-        let customMukItems = [
-            { id: 'custom-1', sector: 'Sektor Lain', name: '', qty: 0 }
+        const BULAN_INDO = [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
         ];
+
+        let mukItems = DEFAULT_MUK_LIST.map(item => ({ ...item }));
+        let customMukItems = [{ id: 'custom-1', sector: 'Sektor Lain', name: '', qty: 0 }];
         let activeSectorFilter = 'ALL';
 
-        // Inisialisasi saat halaman dimuat
         document.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('year-now').textContent = new Date().getFullYear();
+            const yearEl = document.getElementById('year-now');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-            // Set nomor WhatsApp Admin resmi yang terkunci
-            document.getElementById('wa-destination').value = LOCKED_ADMIN_WA;
+            const now = new Date();
+            const timeEl = document.getElementById('preview-time');
+            if (timeEl) {
+                timeEl.textContent = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            }
 
-            // Render daftar item MUK standar & custom
             renderMukRows();
             renderCustomMukRows();
-
-            // Update jam di pratinjau
-            updatePreviewClock();
-            setInterval(updatePreviewClock, 30000);
-
-            // Render pratinjau pertama kali
             updatePreview();
         });
 
-        // Menampilkan notifikasi toast (tanpa alert)
-        function showToast(message, type = 'success') {
+        function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            
+            if (!container) return;
+
             const colors = {
-                success: 'bg-slate-900 text-white border-slate-700',
-                error: 'bg-red-600 text-white border-red-700',
-                info: 'bg-primary-700 text-white border-primary-800'
+                success: 'bg-emerald-600 text-white border-emerald-700',
+                error: 'bg-rose-600 text-white border-rose-700',
+                info: 'bg-slate-800 text-white border-slate-900'
             };
-
             const icons = {
-                success: 'fa-circle-check text-emerald-400',
-                error: 'fa-circle-exclamation text-white',
-                info: 'fa-circle-info text-indigo-200'
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                info: 'fa-circle-info'
             };
 
-            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.success}`;
-            toast.innerHTML = `
-                <i class="fa-solid ${icons[type] || icons.success}"></i>
-                <span>${message}</span>
-            `;
-
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${escapeHtml(message)}</span>`;
             container.appendChild(toast);
 
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
             setTimeout(() => {
-                toast.classList.add('opacity-0', '-translate-y-2');
+                toast.classList.add('opacity-0', 'translate-y-1');
                 setTimeout(() => toast.remove(), 300);
             }, 3200);
         }
 
-        // Mengatur filter tab sektor MUK
-        function setSectorFilter(sector) {
-            activeSectorFilter = sector;
+        function setSectorFilter(filter) {
+            activeSectorFilter = filter;
             ['ALL', 'DOMESTIK', 'CUSTOM'].forEach(key => {
                 const btn = document.getElementById(`sector-tab-${key}`);
                 if (!btn) return;
-                if (key === sector) {
+                if (key === filter) {
                     btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary-600 text-white transition-colors';
                 } else {
                     btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors';
                 }
             });
-            const standardContainer = document.getElementById('muk-items-container');
-            if (sector === 'CUSTOM') {
-                standardContainer.classList.add('hidden');
+
+            const mukContainer = document.getElementById('muk-items-container');
+            const customSection = document.getElementById('custom-muk-section');
+            if (filter === 'CUSTOM') {
+                mukContainer.classList.add('hidden');
+                customSection.classList.remove('mt-4', 'pt-4', 'border-t', 'border-slate-200/80');
             } else {
-                standardContainer.classList.remove('hidden');
+                mukContainer.classList.remove('hidden');
+                customSection.classList.add('mt-4', 'pt-4', 'border-t', 'border-slate-200/80');
                 renderMukRows();
             }
         }
 
-        // Render ulang semua baris item MUK dengan tombol +/- dan input angka langsung
         function renderMukRows() {
             const container = document.getElementById('muk-items-container');
+            if (!container) return;
             container.innerHTML = '';
 
             const visibleItems = mukItems.filter(item => {
                 if (activeSectorFilter === 'ALL') return true;
-                if (activeSectorFilter === 'CUSTOM') return false;
-                return item.sector === activeSectorFilter || item.sector === 'UMUM';
+                if (activeSectorFilter === 'DOMESTIK') return item.sector === 'DOMESTIK';
+                return true;
             });
 
-            visibleItems.forEach((item, index) => {
+            visibleItems.forEach(item => {
                 const isSelected = item.qty > 0;
-                const sectorBadgeClass = item.sector === 'DOMESTIK'
-                    ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
-                    : 'bg-slate-100 text-slate-600 border-slate-200';
                 const row = document.createElement('div');
-                row.id = `row-${item.id}`;
-                row.className = `flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border transition-all ${
-                    isSelected 
-                        ? 'bg-primary-50/50 border-primary-300 shadow-xs' 
+                row.id = `muk-card-${item.id}`;
+                row.className = `flex items-center justify-between gap-3 p-3.5 rounded-xl border transition-all ${
+                    isSelected
+                        ? 'bg-emerald-50/70 border-emerald-400 shadow-2xs'
                         : 'bg-slate-50/70 border-slate-200 hover:border-slate-300'
                 }`;
 
                 row.innerHTML = `
-                    <div class="flex items-center gap-3 min-w-0">
-                        <span class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 ${
-                            isSelected ? 'bg-primary-600 text-white' : 'bg-slate-200 text-slate-600'
-                        }">${index + 1}</span>
-                        <div class="min-w-0">
-                            <span class="font-medium text-sm block truncate ${isSelected ? 'text-primary-900 font-semibold' : 'text-slate-800'}">
-                                ${escapeHtml(item.name)}
-                            </span>
-                            <span class="inline-block mt-0.5 px-2 py-0.2 rounded text-[10px] font-semibold border ${sectorBadgeClass}">
-                                ${escapeHtml(item.sectorLabel)}
-                            </span>
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="font-semibold text-xs sm:text-sm text-slate-900">${escapeHtml(item.name)}</span>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md ${
+                                item.sector === 'DOMESTIK'
+                                    ? 'bg-primary-50 text-primary-700 border border-primary-100'
+                                    : 'bg-slate-200/80 text-slate-600'
+                            }">${escapeHtml(item.badge)}</span>
                         </div>
                     </div>
-                    <div class="flex items-center justify-end gap-2 shrink-0">
-                        <button type="button" onclick="adjustMukQty('${item.id}', -1)" aria-label="Kurangi ${escapeHtml(item.name)}"
-                            class="w-10 h-10 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 active:scale-95 text-slate-700 font-bold flex items-center justify-center transition-all shadow-2xs">
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="adjustMukQty('${item.id}', -1)"
+                            class="w-9 h-9 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 active:scale-95 text-slate-700 font-bold text-sm flex items-center justify-center transition-all">
                             <i class="fa-solid fa-minus text-xs"></i>
                         </button>
-                        <input type="number" id="qty-input-${item.id}" min="0" max="9999" value="${item.qty}" 
-                            aria-label="Jumlah ${escapeHtml(item.name)}"
-                            class="w-16 h-10 text-center bg-white border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none"
-                            oninput="setMukQty('${item.id}', this.value)">
-                        <button type="button" onclick="adjustMukQty('${item.id}', 1)" aria-label="Tambah ${escapeHtml(item.name)}"
-                            class="w-10 h-10 rounded-xl bg-primary-600 hover:bg-primary-700 active:scale-95 text-white font-bold flex items-center justify-center transition-all shadow-2xs">
+                        <input type="number" id="qty-input-${item.id}" min="0" value="${item.qty}"
+                            oninput="setMukQty('${item.id}', this.value)"
+                            class="w-14 h-9 text-center bg-white border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:ring-2 focus:ring-primary-500 outline-none">
+                        <button type="button" onclick="adjustMukQty('${item.id}', 1)"
+                            class="w-9 h-9 rounded-xl bg-primary-600 hover:bg-primary-700 active:scale-95 text-white font-bold text-sm flex items-center justify-center shadow-xs transition-all">
                             <i class="fa-solid fa-plus text-xs"></i>
                         </button>
                     </div>
@@ -498,63 +483,93 @@
                 container.appendChild(row);
             });
 
-            updateSummaryCounts();
+            updateSummaryTotals();
+        }
+
+        function adjustMukQty(id, delta) {
+            const item = mukItems.find(m => m.id === id);
+            if (!item) return;
+            item.qty = Math.max(0, (parseInt(item.qty, 10) || 0) + delta);
+            const inputEl = document.getElementById(`qty-input-${id}`);
+            if (inputEl) inputEl.value = item.qty;
+            updateMukCardHighlight(id, item.qty > 0);
+            updateSummaryTotals();
             updatePreview();
         }
 
-        // Render baris input custom untuk Sektor Lain
+        function setMukQty(id, value) {
+            const item = mukItems.find(m => m.id === id);
+            if (!item) return;
+            const parsed = parseInt(value, 10);
+            item.qty = isNaN(parsed) || parsed < 0 ? 0 : parsed;
+            updateMukCardHighlight(id, item.qty > 0);
+            updateSummaryTotals();
+            updatePreview();
+        }
+
+        function updateMukCardHighlight(id, isSelected) {
+            const card = document.getElementById(`muk-card-${id}`);
+            if (!card) return;
+            card.className = `flex items-center justify-between gap-3 p-3.5 rounded-xl border transition-all ${
+                isSelected
+                    ? 'bg-emerald-50/70 border-emerald-400 shadow-2xs'
+                    : 'bg-slate-50/70 border-slate-200 hover:border-slate-300'
+            }`;
+        }
+
         function renderCustomMukRows() {
             const container = document.getElementById('custom-muk-container');
             if (!container) return;
             container.innerHTML = '';
 
-            customMukItems.forEach((item, idx) => {
-                const isSelected = item.name.trim() !== '' && item.qty > 0;
+            customMukItems.forEach((item, index) => {
+                const isActive = item.name.trim() !== '' && item.qty > 0;
                 const row = document.createElement('div');
-                row.id = `custom-row-${item.id}`;
-                row.className = `p-3 rounded-xl border transition-all space-y-2.5 ${
-                    isSelected ? 'bg-emerald-50/50 border-emerald-300 shadow-2xs' : 'bg-slate-50/80 border-slate-200'
+                row.id = `custom-card-${item.id}`;
+                row.className = `p-3 rounded-xl border transition-all flex flex-col sm:flex-row sm:items-center gap-2.5 ${
+                    isActive
+                        ? 'bg-emerald-50/80 border-emerald-400 shadow-2xs'
+                        : 'bg-slate-50/70 border-slate-200'
                 }`;
 
                 row.innerHTML = `
-                    <div class="flex flex-col sm:flex-row sm:items-center gap-2">
-                        <span class="inline-flex items-center px-2.5 py-1.5 rounded-lg bg-emerald-100/80 text-emerald-800 border border-emerald-200 text-[11px] font-bold shrink-0">
-                            Sektor Lain #${idx + 1}
-                        </span>
+                    <div class="flex-1 min-w-0">
                         <input type="text" value="${escapeHtml(item.name)}"
-                            placeholder="Contoh: MUK Kelapa Sawit / Sprint Pemanen Sawit..."
+                            placeholder="Contoh: MUK Pemanen Kelapa Sawit / Mandor Panen"
                             oninput="updateCustomMukField('${item.id}', 'name', this.value)"
-                            class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:ring-2 focus:ring-primary-500 outline-none">
+                            class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
                     </div>
-                    <div class="flex items-center justify-between gap-2 pt-0.5">
-                        <span class="text-[11px] text-slate-500">Jumlah eksemplar yang dibutuhkan</span>
+                    <div class="flex items-center justify-between sm:justify-end gap-1.5 shrink-0">
+                        <span class="text-[11px] font-medium text-slate-500 sm:hidden">Jumlah:</span>
                         <div class="flex items-center gap-1.5">
                             <button type="button" onclick="adjustCustomMukQty('${item.id}', -1)"
-                                class="w-9 h-9 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold flex items-center justify-center">
-                                <i class="fa-solid fa-minus text-xs"></i>
+                                class="w-8 h-8 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center">
+                                <i class="fa-solid fa-minus text-[10px]"></i>
                             </button>
-                            <input type="number" min="0" max="9999" value="${item.qty}"
+                            <input type="number" id="custom-qty-${item.id}" min="0" value="${item.qty}"
                                 oninput="updateCustomMukField('${item.id}', 'qty', this.value)"
-                                class="w-14 h-9 text-center bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-900 focus:ring-2 focus:ring-primary-500 outline-none">
+                                class="w-12 h-8 text-center bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
                             <button type="button" onclick="adjustCustomMukQty('${item.id}', 1)"
-                                class="w-9 h-9 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center justify-center">
-                                <i class="fa-solid fa-plus text-xs"></i>
+                                class="w-8 h-8 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center">
+                                <i class="fa-solid fa-plus text-[10px]"></i>
                             </button>
                             ${customMukItems.length > 1 ? `
-                            <button type="button" onclick="removeCustomMukRow('${item.id}')" title="Hapus baris custom"
-                                class="w-9 h-9 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 flex items-center justify-center ml-1">
-                                <i class="fa-regular fa-trash-can text-xs"></i>
+                            <button type="button" onclick="removeCustomMukRow('${item.id}')" title="Hapus Baris"
+                                class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center ml-1">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
                             </button>` : ''}
                         </div>
                     </div>
                 `;
                 container.appendChild(row);
             });
+
+            updateSummaryTotals();
         }
 
         function addCustomMukRow() {
             customMukItems.push({
-                id: 'custom-' + Date.now() + '-' + Math.floor(Math.random() * 100),
+                id: 'custom-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
                 sector: 'Sektor Lain',
                 name: '',
                 qty: 0
@@ -565,7 +580,6 @@
         function removeCustomMukRow(id) {
             customMukItems = customMukItems.filter(c => c.id !== id);
             renderCustomMukRows();
-            updateSummaryCounts();
             updatePreview();
         }
 
@@ -573,11 +587,10 @@
             const item = customMukItems.find(c => c.id === id);
             if (!item) return;
             item.qty = Math.max(0, (parseInt(item.qty, 10) || 0) + delta);
-            if (item.qty > 0 && item.name.trim()) {
-                document.getElementById('error-muk').classList.add('hidden');
-            }
-            renderCustomMukRows();
-            updateSummaryCounts();
+            const qtyInput = document.getElementById(`custom-qty-${id}`);
+            if (qtyInput) qtyInput.value = item.qty;
+            updateCustomCardHighlight(id);
+            updateSummaryTotals();
             updatePreview();
         }
 
@@ -590,251 +603,198 @@
             } else {
                 item[field] = value;
             }
-            if (item.qty > 0 && item.name.trim()) {
-                document.getElementById('error-muk').classList.add('hidden');
-            }
-            const row = document.getElementById(`custom-row-${id}`);
-            if (row) {
-                const isSelected = item.name.trim() !== '' && item.qty > 0;
-                row.className = `p-3 rounded-xl border transition-all space-y-2.5 ${
-                    isSelected ? 'bg-emerald-50/50 border-emerald-300 shadow-2xs' : 'bg-slate-50/80 border-slate-200'
-                }`;
-            }
-            updateSummaryCounts();
+            updateCustomCardHighlight(id);
+            updateSummaryTotals();
             updatePreview();
         }
 
-        // Menambah atau mengurangi jumlah item MUK
-        function adjustMukQty(id, delta) {
-            const item = mukItems.find(i => i.id === id);
-            if (!item) return;
-            item.qty = Math.max(0, (parseInt(item.qty, 10) || 0) + delta);
-            if (item.qty > 0) {
-                document.getElementById('error-muk').classList.add('hidden');
-            }
-            renderMukRows();
+        function updateCustomCardHighlight(id) {
+            const item = customMukItems.find(c => c.id === id);
+            const card = document.getElementById(`custom-card-${id}`);
+            if (!item || !card) return;
+            const isActive = item.name.trim() !== '' && item.qty > 0;
+            card.className = `p-3 rounded-xl border transition-all flex flex-col sm:flex-row sm:items-center gap-2.5 ${
+                isActive
+                    ? 'bg-emerald-50/80 border-emerald-400 shadow-2xs'
+                    : 'bg-slate-50/70 border-slate-200'
+            }`;
         }
 
-        // Mengatur jumlah item MUK dari ketikan manual
-        function setMukQty(id, val) {
-            const item = mukItems.find(i => i.id === id);
-            if (!item) return;
-            const parsed = parseInt(val, 10);
-            item.qty = isNaN(parsed) || parsed < 0 ? 0 : parsed;
-            if (item.qty > 0) {
-                document.getElementById('error-muk').classList.add('hidden');
-            }
-
-            const row = document.getElementById(`row-${id}`);
-            if (row) {
-                const isSelected = item.qty > 0;
-                row.className = `flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border transition-all ${
-                    isSelected 
-                        ? 'bg-primary-50/50 border-primary-300 shadow-xs' 
-                        : 'bg-slate-50/70 border-slate-200 hover:border-slate-300'
-                }`;
-                const badge = row.querySelector('span:first-child');
-                if (badge) {
-                    badge.className = `w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 ${
-                        isSelected ? 'bg-primary-600 text-white' : 'bg-slate-200 text-slate-600'
-                    }`;
-                }
-                const titleEl = row.querySelector('div > span:first-child');
-                if (titleEl) {
-                    titleEl.className = `font-medium text-sm block truncate ${isSelected ? 'text-primary-900 font-semibold' : 'text-slate-800'}`;
-                }
-            }
-
-            updateSummaryCounts();
-            updatePreview();
-        }
-
-        // Reset semua jumlah item menjadi 0
         function resetQuantities() {
             mukItems.forEach(item => { item.qty = 0; });
             customMukItems = [{ id: 'custom-1', sector: 'Sektor Lain', name: '', qty: 0 }];
             renderMukRows();
             renderCustomMukRows();
-            showToast('Semua jumlah item telah di-nolkan.', 'info');
+            updatePreview();
+            showToast('Semua jumlah item telah dinolkan.', 'info');
         }
 
-        // Hitung total jenis dokumen & total eksemplar (termasuk custom)
-        function updateSummaryCounts() {
-            const selectedStandard = mukItems.filter(i => i.qty > 0);
-            const selectedCustom = customMukItems.filter(c => c.name.trim() !== '' && c.qty > 0);
-            const totalQty = selectedStandard.reduce((sum, item) => sum + item.qty, 0) +
-                             selectedCustom.reduce((sum, item) => sum + item.qty, 0);
+        function updateSummaryTotals() {
+            let totalJenis = 0;
+            let totalEks = 0;
 
-            document.getElementById('total-jenis').textContent = selectedStandard.length + selectedCustom.length;
-            document.getElementById('total-eksemplar').textContent = totalQty;
+            mukItems.forEach(item => {
+                if (item.qty > 0) {
+                    totalJenis++;
+                    totalEks += item.qty;
+                }
+            });
+
+            customMukItems.forEach(c => {
+                if (c.name.trim() !== '' && c.qty > 0) {
+                    totalJenis++;
+                    totalEks += c.qty;
+                }
+            });
+
+            const jenisEl = document.getElementById('total-jenis');
+            const eksEl = document.getElementById('total-eksemplar');
+            if (jenisEl) jenisEl.textContent = totalJenis;
+            if (eksEl) eksEl.textContent = totalEks;
         }
 
-        // Tampilkan atau sembunyikan kolom alamat pengiriman sesuai opsi radio
         function toggleAlamatPengiriman() {
-            const selectedMetode = document.querySelector('input[name="metode-pengambilan"]:checked')?.value;
+            const selected = document.querySelector('input[name="metode-pengambilan"]:checked')?.value;
             const wrapper = document.getElementById('alamat-pengiriman-wrapper');
-            const errorAlamat = document.getElementById('error-alamat');
-
-            if (selectedMetode === 'Mohon Kirim ke Alamat') {
+            if (!wrapper) return;
+            if (selected === 'Mohon Kirim ke Alamat') {
                 wrapper.classList.remove('hidden');
             } else {
                 wrapper.classList.add('hidden');
-                errorAlamat.classList.add('hidden');
             }
             updatePreview();
         }
 
-        // Isi contoh format penerima & alamat pengiriman (Bapak Khaeron SH.)
         function fillExampleAddress() {
-            const exampleText = 
-`PENERIMA : Bapak. KHAERON SH.
-Alamat   : Perumahan cempaka wangi regency, Blok A No. 21, Jln. Sultan Agung Tirtayasa Cempaka, Kec. Talun, Kab. Cirebon, Jawa Barat.
-Tlp/Hp   : 0888 0873 6052`;
-
-            document.getElementById('alamat-pengiriman').value = exampleText;
-            document.getElementById('error-alamat').classList.add('hidden');
+            const alamatEl = document.getElementById('alamat-pengiriman');
+            if (!alamatEl) return;
+            alamatEl.value = `PENERIMA : Bapak. KHAERON SH.\nAlamat   : Perumahan cempaka wangi regency, Blok A No. 21, Jln. Sultan Agung Tirtayasa Cempaka, Kec. Talun, Kab. Cirebon, Jawa Barat.\nTlp/Hp   : 0888 0873 6052`;
             updatePreview();
-            showToast('Contoh format penerima & alamat berhasil dimasukkan.', 'info');
+            showToast('Contoh format alamat berhasil diisi.', 'info');
         }
 
-        // Susun teks pesan WhatsApp terformat rapi
+        function getFormattedTanggalIndo() {
+            const now = new Date();
+            const d = String(now.getDate()).padStart(2, '0');
+            const m = BULAN_INDO[now.getMonth()];
+            const y = now.getFullYear();
+            return `${d} ${m} ${y}`;
+        }
+
+        function getTodayLocalISO() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
         function buildWhatsAppMessage() {
-            const nama = document.getElementById('nama-pemohon').value.trim() || '[Nama Asesor / Pemohon]';
-            const hp = document.getElementById('hp-pemohon').value.trim();
+            const nama = (document.getElementById('nama-pemohon')?.value || '').trim() || '[Nama Asesor]';
+            const hp = (document.getElementById('hp-pemohon')?.value || '').trim();
             const metode = document.querySelector('input[name="metode-pengambilan"]:checked')?.value || 'Diambil di Kantor LSP';
-            const alamat = document.getElementById('alamat-pengiriman').value.trim();
-            const catatan = document.getElementById('catatan-tambahan').value.trim();
+            const alamat = (document.getElementById('alamat-pengiriman')?.value || '').trim();
+            const catatan = (document.getElementById('catatan-tambahan')?.value || '').trim();
 
-            const selectedItems = mukItems.filter(i => i.qty > 0);
-            const selectedCustom = customMukItems.filter(c => c.name.trim() !== '' && c.qty > 0);
-            const totalJenis = selectedItems.length + selectedCustom.length;
-            let daftarMukText = '';
-            let totalEks = 0;
-            let counter = 0;
+            const itemLines = [];
+            let no = 1;
+            let grandTotal = 0;
 
-            if (totalJenis === 0) {
-                daftarMukText = '   _(Belum ada item MUK / dokumen yang dipilih)_';
-            } else {
-                selectedItems.forEach(item => {
-                    counter++;
-                    daftarMukText += `${counter}. ${item.name} — *${item.qty} eks*\n`;
-                    totalEks += item.qty;
-                });
-                selectedCustom.forEach(item => {
-                    counter++;
-                    daftarMukText += `${counter}. [${item.sector}] ${item.name.trim()} — *${item.qty} eks*\n`;
-                    totalEks += item.qty;
-                });
-                daftarMukText = daftarMukText.trimEnd();
-            }
-
-            let msg = `*PERMOHONAN STOK MUK & DOKUMEN LSP*\n`;
-            msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
-            msg += `Yth. Admin / Bagian Logistik LSP,\n`;
-            msg += `Berikut permohonan penyiapan stok MUK & dokumen uji kompetensi:\n\n`;
-            msg += `*DATA PEMOHON*\n`;
-            msg += `• *Nama Asesor / Pemohon:* ${nama}\n`;
-            if (hp) {
-                msg += `• *No. HP / WA:* ${hp}\n`;
-            }
-            msg += `\n*DAFTAR PERMOHONAN STOK MUK*\n`;
-            msg += `${daftarMukText}\n`;
-            msg += `• *Total:* ${totalJenis} jenis (${totalEks} eksemplar)\n`;
-
-            msg += `\n*PENGAMBILAN / PENGIRIMAN*\n`;
-            msg += `• *Metode:* ${metode}\n`;
-            if (metode === 'Mohon Kirim ke Alamat') {
-                msg += `${alamat ? alamat : '_[Detail Penerima & Alamat belum diisi]_'}\n`;
-            }
-
-            if (catatan) {
-                msg += `\n*CATATAN TAMBAHAN*\n`;
-                msg += `_${catatan}_\n`;
-            }
-
-            msg += `\n━━━━━━━━━━━━━━━━━━━━━━\n`;
-            msg += `Mohon konfirmasi ketersediaannya. Terima kasih.`;
-
-            return msg;
-        }
-
-        // Perbarui tampilan Live Preview
-        function updatePreview() {
-            const label = document.getElementById('preview-recipient-label');
-            label.textContent = `Tujuan: +62 813-8832-6646`;
-
-            const message = buildWhatsAppMessage();
-            document.getElementById('message-preview').textContent = message;
-        }
-
-        // Jam real-time pada bubble chat
-        function updatePreviewClock() {
-            const now = new Date();
-            const hh = String(now.getHours()).padStart(2, '0');
-            const mm = String(now.getMinutes()).padStart(2, '0');
-            document.getElementById('preview-time').textContent = `${hh}:${mm}`;
-        }
-
-        // Validasi form sebelum dikirim
-        function validateForm() {
-            let isValid = true;
-            let firstErrorEl = null;
-
-            const namaVal = document.getElementById('nama-pemohon').value.trim();
-            const metodeVal = document.querySelector('input[name="metode-pengambilan"]:checked')?.value;
-            const alamatVal = document.getElementById('alamat-pengiriman').value.trim();
-
-            if (!namaVal) {
-                document.getElementById('error-nama').classList.remove('hidden');
-                isValid = false;
-                if (!firstErrorEl) firstErrorEl = document.getElementById('nama-pemohon');
-            } else {
-                document.getElementById('error-nama').classList.add('hidden');
-            }
-
-            const selectedItems = mukItems.filter(i => i.qty > 0);
-            const selectedCustom = customMukItems.filter(c => c.name.trim() !== '' && c.qty > 0);
-            if (selectedItems.length === 0 && selectedCustom.length === 0) {
-                document.getElementById('error-muk').classList.remove('hidden');
-                isValid = false;
-                if (!firstErrorEl) firstErrorEl = document.getElementById('muk-items-container');
-            } else {
-                document.getElementById('error-muk').classList.add('hidden');
-            }
-
-            if (metodeVal === 'Mohon Kirim ke Alamat' && !alamatVal) {
-                document.getElementById('error-alamat').classList.remove('hidden');
-                isValid = false;
-                if (!firstErrorEl) firstErrorEl = document.getElementById('alamat-pengiriman');
-            } else {
-                document.getElementById('error-alamat').classList.add('hidden');
-            }
-
-            if (!isValid) {
-                showToast('Mohon lengkapi bagian yang ditandai merah terlebih dahulu.', 'error');
-                if (firstErrorEl) {
-                    firstErrorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    if (typeof firstErrorEl.focus === 'function') firstErrorEl.focus();
+            mukItems.forEach(item => {
+                if (item.qty > 0) {
+                    itemLines.push(`${no++}. ${item.name} — ${item.qty} eks`);
+                    grandTotal += item.qty;
                 }
+            });
+
+            customMukItems.forEach(c => {
+                if (c.name.trim() !== '' && c.qty > 0) {
+                    itemLines.push(`${no++}. [${c.sector}] ${c.name.trim()} — ${c.qty} eks`);
+                    grandTotal += c.qty;
+                }
+            });
+
+            if (itemLines.length === 0) {
+                itemLines.push('(Belum ada item MUK yang dipilih)');
             }
 
-            return isValid;
+            let text = `*PERMOHONAN STOK MUK & DOKUMEN LSP*\n`;
+            text += `━━━━━━━━━━━━━━━━━━━━\n`;
+            text += `Tanggal      : ${getFormattedTanggalIndo()}\n`;
+            text += `Nama Asesor  : *${nama}*\n`;
+            if (hp) text += `No. HP / WA  : ${hp}\n`;
+            text += `\n*RINCIAN PERMOHONAN (${grandTotal} Eksemplar):*\n`;
+            text += itemLines.join('\n') + `\n`;
+            text += `\n*PENGAMBILAN / PENGIRIMAN:*\n`;
+            text += `Metode : *${metode}*\n`;
+            if (metode === 'Mohon Kirim ke Alamat' && alamat) {
+                text += `${alamat}\n`;
+            }
+            if (catatan) {
+                text += `\n*CATATAN TAMBAHAN:*\n${catatan}\n`;
+            }
+            text += `━━━━━━━━━━━━━━━━━━━━\n`;
+            text += `_Dikirim melalui Portal Permohonan Stok MUK LSP_`;
+
+            return text;
         }
 
-        // Kirim pesan ke WhatsApp sekaligus simpan otomatis ke Google Sheets (jika URL sudah diisi)
-        async function sendToWhatsApp() {
-            if (!validateForm()) return;
+        function updatePreview() {
+            const previewEl = document.getElementById('message-preview');
+            if (previewEl) {
+                previewEl.textContent = buildWhatsAppMessage();
+            }
+        }
+
+        function validateForm() {
+            let valid = true;
+            const nama = (document.getElementById('nama-pemohon')?.value || '').trim();
+            const metode = document.querySelector('input[name="metode-pengambilan"]:checked')?.value;
+            const alamat = (document.getElementById('alamat-pengiriman')?.value || '').trim();
+
+            const errNama = document.getElementById('error-nama');
+            const errMuk = document.getElementById('error-muk');
+            const errAlamat = document.getElementById('error-alamat');
+
+            if (!nama) {
+                errNama.classList.remove('hidden');
+                valid = false;
+            } else {
+                errNama.classList.add('hidden');
+            }
+
+            const totalStd = mukItems.reduce((acc, m) => acc + (parseInt(m.qty, 10) || 0), 0);
+            const totalCust = customMukItems.reduce((acc, c) => acc + (c.name.trim() !== '' ? (parseInt(c.qty, 10) || 0) : 0), 0);
+
+            if (totalStd + totalCust <= 0) {
+                errMuk.classList.remove('hidden');
+                valid = false;
+            } else {
+                errMuk.classList.add('hidden');
+            }
+
+            if (metode === 'Mohon Kirim ke Alamat' && !alamat) {
+                errAlamat.classList.remove('hidden');
+                valid = false;
+            } else {
+                errAlamat.classList.add('hidden');
+            }
+
+            return valid;
+        }
+
+        function sendToWhatsApp() {
+            if (!validateForm()) {
+                showToast('Mohon lengkapi bagian yang ditandai merah terlebih dahulu.', 'error');
+                return;
+            }
 
             const message = buildWhatsAppMessage();
-            const encodedMessage = encodeURIComponent(message);
-            const waUrl = `https://wa.me/${LOCKED_ADMIN_WA}?text=${encodedMessage}`;
-
-            // Susun tanggal lokal (YYYY-MM-DD) agar tidak tergeser zona waktu UTC
-            const now = new Date();
-            const localDateISO = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            const waUrl = `https://wa.me/${LOCKED_ADMIN_WA}?text=${encodeURIComponent(message)}`;
+            const localDateISO = getTodayLocalISO();
 
             // Susun objek rekap untuk disimpan otomatis ke Google Sheets
-            if (GOOGLE_SHEET_WEBAPP_URL && GOOGLE_SHEET_WEBAPP_URL.startsWith('http')) {
+            if (LOCKED_GOOGLE_SHEET_WEBAPP_URL && LOCKED_GOOGLE_SHEET_WEBAPP_URL.startsWith('http')) {
                 const itemsMap = {};
                 mukItems.forEach(item => {
                     if (item.qty > 0) itemsMap[item.id] = item.qty;
@@ -860,80 +820,75 @@ Tlp/Hp   : 0888 0873 6052`;
                 };
 
                 try {
-                    fetch(GOOGLE_SHEET_WEBAPP_URL, {
+                    fetch(LOCKED_GOOGLE_SHEET_WEBAPP_URL, {
                         method: 'POST',
                         mode: 'no-cors',
+                        keepalive: true,
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify(payload)
                     });
                     showToast('Data tercatat ke Google Sheets & membuka WhatsApp...', 'success');
                 } catch (e) {
-                    showToast('Membuka WhatsApp Admin LSP...', 'success');
+                    showToast('Membuka WhatsApp Admin...', 'info');
                 }
             } else {
-                showToast('Membuka WhatsApp Admin LSP...', 'success');
+                showToast('Membuka WhatsApp Admin...', 'info');
             }
 
-            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            setTimeout(() => {
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+            }, 350);
         }
 
-        // Salin teks pesan ke clipboard
         function copyMessageText() {
-            const message = buildWhatsAppMessage();
+            const text = buildWhatsAppMessage();
             const helper = document.getElementById('clipboard-helper');
-            helper.value = message;
-            helper.classList.remove('sr-only');
+            if (!helper) return;
+            helper.value = text;
             helper.select();
             helper.setSelectionRange(0, 99999);
-
             try {
-                const successful = document.execCommand('copy');
-                if (successful) {
-                    showToast('Teks permohonan berhasil disalin ke clipboard!', 'success');
-                } else {
-                    showToast('Gagal menyalin teks. Silakan salin manual dari kotak pratinjau.', 'error');
-                }
+                document.execCommand('copy');
+                showToast('Teks pesan WhatsApp berhasil disalin!', 'success');
             } catch (err) {
-                showToast('Browser tidak mendukung penyalinan otomatis.', 'error');
+                showToast('Gagal menyalin teks pesan.', 'error');
             }
-
-            helper.classList.add('sr-only');
-            window.getSelection().removeAllRanges();
         }
 
-        // Reset formulir
         function resetForm() {
-            document.getElementById('nama-pemohon').value = '';
-            document.getElementById('hp-pemohon').value = '';
-            document.getElementById('alamat-pengiriman').value = '';
-            document.getElementById('catatan-tambahan').value = '';
+            const namaEl = document.getElementById('nama-pemohon');
+            const hpEl = document.getElementById('hp-pemohon');
+            const alamatEl = document.getElementById('alamat-pengiriman');
+            const catatanEl = document.getElementById('catatan-tambahan');
+            const radioAmbil = document.querySelector('input[name="metode-pengambilan"][value="Diambil di Kantor LSP"]');
 
-            const defaultRadio = document.querySelector('input[name="metode-pengambilan"][value="Diambil di Kantor LSP"]');
-            if (defaultRadio) defaultRadio.checked = true;
-            toggleAlamatPengiriman();
+            if (namaEl) namaEl.value = '';
+            if (hpEl) hpEl.value = '';
+            if (alamatEl) alamatEl.value = '';
+            if (catatanEl) catatanEl.value = '';
+            if (radioAmbil) radioAmbil.checked = true;
 
-            mukItems = DEFAULT_MUK_LIST.map(item => ({ ...item }));
-            customMukItems = [{ id: 'custom-1', sector: 'Sektor Lain', name: '', qty: 0 }];
-
-            ['error-wa', 'error-nama', 'error-muk', 'error-alamat'].forEach(id => {
-                document.getElementById(id).classList.add('hidden');
+            ['error-nama', 'error-muk', 'error-alamat'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
             });
 
+            mukItems.forEach(item => { item.qty = 0; });
+            customMukItems = [{ id: 'custom-1', sector: 'Sektor Lain', name: '', qty: 0 }];
             setSectorFilter('ALL');
             renderCustomMukRows();
-            showToast('Formulir telah dikosongkan.', 'info');
+            toggleAlamatPengiriman();
+            updatePreview();
+            showToast('Formulir berhasil direset.', 'info');
         }
 
-        // Helper keamanan HTML
-        function escapeHtml(text) {
-            const map = {
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#039;'
-            };
-            return String(text).replace(/[&<>"']/g, m => map[m]);
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
     </script>
 </body>

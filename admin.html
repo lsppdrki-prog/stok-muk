@@ -167,6 +167,10 @@
                         <i class="fa-solid fa-layer-group w-4 text-center"></i>
                         <span>Rekap Pesanan Asesor</span>
                     </button>
+                    <button type="button" id="nav-btn-gdrive" onclick="switchAdminView('gdrive')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sidebar-text hover:text-white hover:bg-sidebar-hover font-medium text-xs transition-colors">
+                        <i class="fa-brands fa-google-drive w-4 text-center text-sky-400"></i>
+                        <span>Arsip File MUK (Drive)</span>
+                    </button>
                     <button type="button" onclick="openPasteModal(); closeMobileSidebarIfOpen()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sidebar-text hover:text-white hover:bg-sidebar-hover font-medium text-xs transition-colors">
                         <i class="fa-brands fa-whatsapp w-4 text-center text-emerald-400"></i>
                         <span>Impor Pesan WA</span>
@@ -633,6 +637,50 @@
 
                 </div>
             </div>
+
+            <!-- BARIS 3: SECTION ARSIP FILE MUK PER SKEMA (GOOGLE DRIVE) -->
+            <section id="section-gdrive" class="hidden space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 border border-sky-100 flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-google-drive text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-bold text-slate-900 text-base">Arsip Master File MUK per Skema (Google Drive)</h2>
+                                <p class="text-xs text-slate-500">Simpan tautan folder/file Google Drive untuk setiap skema MUK agar mudah diakses & dicetak tim logistik</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openAddDriveSchemaModal()" class="text-xs font-semibold bg-primary-600 hover:bg-primary-700 text-white px-3.5 py-2 rounded-xl shadow-xs transition-colors flex items-center gap-1.5">
+                                <i class="fa-solid fa-folder-plus"></i>
+                                <span>Tambah Skema / Folder Drive</span>
+                            </button>
+                            <button type="button" onclick="switchAdminView('dashboard')" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl transition-colors flex items-center gap-1.5">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span>Dashboard</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panduan Singkat -->
+                    <div class="mb-5 p-3.5 rounded-xl bg-sky-50/70 border border-sky-200/80 flex flex-wrap items-center justify-between gap-3 text-xs text-sky-900">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-circle-info text-sky-600 text-sm shrink-0"></i>
+                            <span>Tempelkan tautan folder/file Google Drive masing-masing skema MUK di bawah ini. Tautan otomatis tersimpan dan tersinkron ke Google Sheets.</span>
+                        </div>
+                        <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white hover:bg-sky-100 text-sky-700 font-semibold border border-sky-200 transition-colors inline-flex items-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            <span>Buka Google Drive Saya</span>
+                        </a>
+                    </div>
+
+                    <!-- Grid Kartu Link Google Drive per Skema -->
+                    <div id="gdrive-schemas-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                        <!-- Di-render via JS -->
+                    </div>
+                </div>
+            </section>
         </main>
 
         <!-- Footer -->
@@ -815,27 +863,27 @@
         <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-emerald-50/70">
                 <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-table text-emerald-600 text-lg"></i>
-                    <h3 class="font-bold text-slate-900 text-sm">Koneksi Otomatis Google Sheets</h3>
+                    <i class="fa-solid fa-lock text-emerald-600 text-lg"></i>
+                    <h3 class="font-bold text-slate-900 text-sm">Koneksi Google Sheets Terkunci Permanen</h3>
                 </div>
                 <button type="button" onclick="closeSheetConfigModal()" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="p-5 space-y-3">
                 <p class="text-xs text-slate-600 leading-relaxed">
-                    Tempelkan <strong>Web App URL</strong> dari Google Apps Script Anda di bawah ini agar seluruh catatan pesanan otomatis tersimpan ke Google Sheets.
+                    <strong>Web App URL</strong> Google Apps Script resmi LSP telah dikunci permanen di dalam kode sumber aplikasi sehingga akan selalu otomatis terhubung saat diunggah ke GitHub Pages maupun dibuka dari perangkat mana pun.
                 </p>
                 <div>
-                    <label for="google-sheet-url-input" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Web App URL Google Apps Script</label>
-                    <input type="url" id="google-sheet-url-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
-                        class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:ring-2 focus:ring-primary-500 outline-none">
+                    <label for="google-sheet-url-input" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Web App URL Google Apps Script (Terkunci)</label>
+                    <input type="url" id="google-sheet-url-input" readonly
+                        class="w-full px-3 py-2.5 bg-slate-100 border border-slate-300 rounded-xl text-xs text-slate-700 font-mono outline-none select-all cursor-not-allowed">
                 </div>
             </div>
-            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
-                <button type="button" onclick="disconnectGoogleSheet()" class="px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 rounded-xl transition-colors">Putuskan Koneksi</button>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="closeSheetConfigModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-200 rounded-xl transition-colors">Batal</button>
-                    <button type="button" onclick="saveGoogleSheetUrl()" class="px-4 py-2 text-xs font-semibold bg-primary-500 hover:bg-primary-600 text-white rounded-xl shadow-xs transition-colors">Simpan & Sinkronkan</button>
-                </div>
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+                <button type="button" onclick="closeSheetConfigModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-200 rounded-xl transition-colors">Tutup</button>
+                <button type="button" onclick="closeSheetConfigModal(); syncFromGoogleSheet(true);" class="px-4 py-2 text-xs font-semibold bg-primary-500 hover:bg-primary-600 text-white rounded-xl shadow-xs transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>Sinkronkan Sekarang</span>
+                </button>
             </div>
         </div>
     </div>
@@ -872,6 +920,52 @@
         </div>
     </div>
 
+    <!-- MODAL 7: TAMBAH / EDIT LINK GOOGLE DRIVE SKEMA MUK -->
+    <div id="gdrive-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-sky-50/70">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-brands fa-google-drive text-sky-600 text-lg"></i>
+                    <h3 id="gdrive-modal-title" class="font-bold text-slate-900 text-sm">Atur Link Google Drive Skema MUK</h3>
+                </div>
+                <button type="button" onclick="closeDriveSchemaModal()" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveDriveSchemaLink(event)" class="p-5 space-y-3.5">
+                <input type="hidden" id="gdrive-edit-id">
+                <div>
+                    <label for="gdrive-schema-name" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Nama Skema / Dokumen MUK <span class="text-red-500">*</span></label>
+                    <input type="text" id="gdrive-schema-name" required placeholder="Contoh: MUK Housekeeper / MUK Pemanen Sawit"
+                        class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-primary-500 outline-none">
+                </div>
+                <div>
+                    <label for="gdrive-schema-sector" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Kategori / Sektor</label>
+                    <input type="text" id="gdrive-schema-sector" placeholder="Contoh: Pekerja Domestik / Sektor Kelapa Sawit"
+                        class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:ring-2 focus:ring-primary-500 outline-none">
+                </div>
+                <div>
+                    <label for="gdrive-schema-url" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Tautan Folder / File Google Drive <span class="text-red-500">*</span></label>
+                    <input type="url" id="gdrive-schema-url" required placeholder="https://drive.google.com/drive/folders/..."
+                        class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono text-slate-900 focus:ring-2 focus:ring-primary-500 outline-none">
+                </div>
+                <div>
+                    <label for="gdrive-schema-note" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Keterangan Versi / Isi File (Opsional)</label>
+                    <input type="text" id="gdrive-schema-note" placeholder="Contoh: Versi SKKNI Terbaru 2026 (IA.01 - IA.11)"
+                        class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:ring-2 focus:ring-primary-500 outline-none">
+                </div>
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeDriveSchemaModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+                    <button type="submit" class="px-4 py-2 text-xs font-semibold bg-primary-600 hover:bg-primary-700 text-white rounded-xl flex items-center gap-1.5">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        <span>Simpan Link Drive</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hidden textarea untuk copy link Drive -->
+    <textarea id="drive-clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
+
     <script>
         const ALLOWED_ADMIN_EMAIL = 'lsp.pdrki@gmail.com';
         const DEFAULT_ADMIN_PASS = 'adminlsp2026';
@@ -879,17 +973,28 @@
         const ADMIN_SESSION_KEY = 'lsp_muk_admin_session_v1';
 
         const STORAGE_KEY = 'lsp_muk_admin_rekap_v1';
-        const SHEET_URL_STORAGE_KEY = 'lsp_muk_google_sheet_url_v1';
-        const DEFAULT_GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwa08GhWGzEpq2WJ2zX0DRvhzx6zRxd3EfCoHml_KVXAQtQeiNdyTboddb8ab-lohP4/exec';
+        const GDRIVE_STORAGE_KEY = 'lsp_muk_gdrive_links_v1';
+        const LOCKED_GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwa08GhWGzEpq2WJ2zX0DRvhzx6zRxd3EfCoHml_KVXAQtQeiNdyTboddb8ab-lohP4/exec';
+
+        const DEFAULT_GDRIVE_SCHEMAS = [
+            { id: 'drv-housekeeper', name: 'MUK Housekeeper', sector: 'Pekerja Domestik', url: '', note: 'Perangkat Asesmen & FR.IA Lengkap' },
+            { id: 'drv-caretaker', name: 'MUK Caretaker', sector: 'Pekerja Domestik', url: '', note: 'Perangkat Asesmen & FR.IA Lengkap' },
+            { id: 'drv-babysitter', name: 'MUK Babysitter', sector: 'Pekerja Domestik', url: '', note: 'Perangkat Asesmen & FR.IA Lengkap' },
+            { id: 'drv-sprint', name: 'Dokumen Sprint (HK / CT / Baby)', sector: 'Pekerja Domestik', url: '', note: 'Template Sprint Skema Domestik' },
+            { id: 'drv-verif-tuk', name: 'Verifikasi TUK & Tanda Terima Sertifikat', sector: 'Dokumen Umum', url: '', note: 'Formulir Administrasi TUK & Sertifikat' },
+            { id: 'drv-sawit', name: 'MUK Sektor Kelapa Sawit (Custom)', sector: 'Sektor Lain', url: '', note: 'Perangkat MUK Pemanen / Perawatan / Mandor Sawit' }
+        ];
+
+        let gdriveSchemas = [];
 
         const MUK_ITEMS_MASTER = [
             { id: 'housekeeper', name: 'MUK Housekeeper', short: 'Housekeeper' },
             { id: 'caretaker', name: 'MUK Caretaker', short: 'Caretaker' },
             { id: 'babysitter', name: 'MUK Babysitter', short: 'Babysitter' },
-            { id: 'sprint-housekeeper', name: 'Sprint Housekeeper', short: 'Spr. HK' },
-            { id: 'sprint-caretaker', name: 'Sprint Caretaker', short: 'Spr. CT' },
-            { id: 'sprint-baby', name: 'Sprint Baby', short: 'Spr. Baby' },
-            { id: 'verifikasi-tuk', name: 'Verifikasi TUK', short: 'Verif TUK' },
+            { id: 'sprint-housekeeper', name: 'Sprint Housekeeper', short: 'Sprint HK' },
+            { id: 'sprint-caretaker', name: 'Sprint Caretaker', short: 'Sprint CT' },
+            { id: 'sprint-baby', name: 'Sprint Baby', short: 'Sprint Baby' },
+            { id: 'verifikasi-tuk', name: 'Verifikasi TUK', short: 'Verif. TUK' },
             { id: 'tanda-terima-sertifikat', name: 'Form Tanda Terima Sertifikat', short: 'Tanda Terima' }
         ];
 
@@ -907,19 +1012,21 @@
         ];
 
         let orderRecords = [];
+        let activeStatusFilter = 'ALL';
+        let currentAdminView = 'dashboard';
+        let selectedRowIds = new Set();
+        let tableSortKey = 'tanggal';
+        let tableSortDir = 'desc';
+        let pendingDeleteId = null;
+
         let formQuantities = {};
         let formCustomItems = [{ id: 'f-cust-1', sector: 'Sektor Lain', name: '', qty: 0 }];
         let quickEditQuantities = {};
         let quickEditCustomItems = [];
-        let activeStatusFilter = 'ALL';
+
         let activePeriodPreset = 'ALL';
         let filterDateStart = '';
         let filterDateEnd = '';
-        let currentAdminView = 'dashboard';
-        let tableSortKey = 'tanggal';
-        let tableSortDir = 'desc';
-        let selectedRowIds = new Set();
-        let pendingDeleteId = null;
 
         function getTodayLocalISO() {
             const now = new Date();
@@ -932,67 +1039,107 @@
         function normalizedDateToISO(rawDate) {
             if (!rawDate) return getTodayLocalISO();
             const str = String(rawDate).trim();
-            if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
-            const parsed = new Date(str);
-            if (!isNaN(parsed.getTime())) {
-                const y = parsed.getFullYear();
-                const m = String(parsed.getMonth() + 1).padStart(2, '0');
-                const d = String(parsed.getDate()).padStart(2, '0');
+            if (/^\d{4}-\d{2}-\d{2}/.test(str)) return str.slice(0, 10);
+            const dt = new Date(str);
+            if (!isNaN(dt.getTime())) {
+                const y = dt.getFullYear();
+                const m = String(dt.getMonth() + 1).padStart(2, '0');
+                const d = String(dt.getDate()).padStart(2, '0');
                 return `${y}-${m}-${d}`;
             }
             return getTodayLocalISO();
         }
 
-        function formatTanggalDDMMMMYYYY(rawDate) {
-            const iso = normalizedDateToISO(rawDate);
-            const parts = iso.split('-');
-            if (parts.length !== 3) return iso;
-            const yyyy = parts[0];
-            const mmIdx = parseInt(parts[1], 10) - 1;
-            const dd = parts[2].padStart(2, '0');
-            const bulanName = BULAN_ID[mmIdx] || parts[1];
-            return `${dd}-${bulanName}-${yyyy}`;
+        function formatTanggalDDMMMMYYYY(isoStr) {
+            const clean = normalizedDateToISO(isoStr);
+            const parts = clean.split('-');
+            if (parts.length !== 3) return clean;
+            const y = parts[0];
+            const mIdx = parseInt(parts[1], 10) - 1;
+            const d = parts[2];
+            return `${d} ${BULAN_ID[mIdx] || parts[1]} ${y}`;
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            checkAdminAuthSession();
-            document.getElementById('year-now').textContent = new Date().getFullYear();
-            document.getElementById('input-tanggal').value = getTodayLocalISO();
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const colors = {
+                success: 'bg-emerald-600 text-white border-emerald-700',
+                error: 'bg-rose-600 text-white border-rose-700',
+                info: 'bg-slate-800 text-white border-slate-900'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                info: 'fa-circle-info'
+            };
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-xs font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-1');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
 
-            resetAdminFormQty();
-            renderAdminCustomInputs();
-            loadOrdersFromStorage();
-            updateSheetStatusUI();
-            refreshDashboard();
-
-            if (getGoogleSheetUrl() && isAdminAuthenticated()) {
-                syncFromGoogleSheet(false);
-            }
-        });
-
+        // Logika Autentikasi Login Admin
         function getStoredAdminPassword() {
-            return localStorage.getItem(ADMIN_PASS_STORAGE_KEY) || DEFAULT_ADMIN_PASS;
-        }
-
-        function isAdminAuthenticated() {
-            const localAuth = localStorage.getItem(ADMIN_SESSION_KEY) === ALLOWED_ADMIN_EMAIL;
-            const sessionAuth = sessionStorage.getItem(ADMIN_SESSION_KEY) === ALLOWED_ADMIN_EMAIL;
-            return localAuth || sessionAuth;
+            try {
+                return localStorage.getItem(ADMIN_PASS_STORAGE_KEY) || DEFAULT_ADMIN_PASS;
+            } catch (e) {
+                return DEFAULT_ADMIN_PASS;
+            }
         }
 
         function checkAdminAuthSession() {
             const overlay = document.getElementById('admin-login-overlay');
             if (!overlay) return;
-            if (isAdminAuthenticated()) {
-                overlay.classList.add('hidden');
-            } else {
-                overlay.classList.remove('hidden');
+            try {
+                const localAuth = localStorage.getItem(ADMIN_SESSION_KEY);
+                const sessionAuth = sessionStorage.getItem(ADMIN_SESSION_KEY);
+                if (localAuth === ALLOWED_ADMIN_EMAIL || sessionAuth === ALLOWED_ADMIN_EMAIL) {
+                    overlay.classList.add('hidden');
+                    return;
+                }
+            } catch (e) {}
+            overlay.classList.remove('hidden');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const email = (document.getElementById('login-email')?.value || '').trim().toLowerCase();
+            const pass = document.getElementById('login-password')?.value || '';
+            const remember = document.getElementById('login-remember')?.checked;
+            const errBox = document.getElementById('login-error-msg');
+
+            if (email !== ALLOWED_ADMIN_EMAIL) {
+                errBox.textContent = `Akses ditolak. Hanya email resmi ${ALLOWED_ADMIN_EMAIL} yang dapat masuk.`;
+                errBox.classList.remove('hidden');
+                return;
             }
+
+            if (pass !== getStoredAdminPassword()) {
+                errBox.textContent = 'Kata sandi / PIN Admin salah. Silakan coba lagi.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            errBox.classList.add('hidden');
+            try {
+                if (remember) localStorage.setItem(ADMIN_SESSION_KEY, ALLOWED_ADMIN_EMAIL);
+                else sessionStorage.setItem(ADMIN_SESSION_KEY, ALLOWED_ADMIN_EMAIL);
+            } catch (err) {}
+
+            document.getElementById('admin-login-overlay').classList.add('hidden');
+            document.getElementById('login-password').value = '';
+            showToast('Selamat datang, Admin Logistik LSP!', 'success');
         }
 
         function toggleLoginPasswordVisibility() {
             const input = document.getElementById('login-password');
             const icon = document.getElementById('login-eye-icon');
+            if (!input || !icon) return;
             if (input.type === 'password') {
                 input.type = 'text';
                 icon.className = 'fa-regular fa-eye-slash text-xs';
@@ -1002,48 +1149,13 @@
             }
         }
 
-        function handleAdminLogin(e) {
-            e.preventDefault();
-            const emailVal = (document.getElementById('login-email').value || '').trim().toLowerCase();
-            const passVal = document.getElementById('login-password').value || '';
-            const remember = document.getElementById('login-remember').checked;
-            const errBox = document.getElementById('login-error-msg');
-
-            if (emailVal !== ALLOWED_ADMIN_EMAIL) {
-                errBox.textContent = `Akses ditolak. Gunakan email resmi LSP (${ALLOWED_ADMIN_EMAIL}).`;
-                errBox.classList.remove('hidden');
-                return;
-            }
-
-            if (passVal !== getStoredAdminPassword()) {
-                errBox.textContent = 'Kata sandi / PIN Admin salah. Silakan periksa kembali.';
-                errBox.classList.remove('hidden');
-                return;
-            }
-
-            errBox.classList.add('hidden');
-            if (remember) {
-                localStorage.setItem(ADMIN_SESSION_KEY, ALLOWED_ADMIN_EMAIL);
-            } else {
-                sessionStorage.setItem(ADMIN_SESSION_KEY, ALLOWED_ADMIN_EMAIL);
-            }
-
-            document.getElementById('login-password').value = '';
-            document.getElementById('admin-login-overlay').classList.add('hidden');
-            showToast(`Selamat datang, Admin (${ALLOWED_ADMIN_EMAIL})!`, 'success');
-            if (getGoogleSheetUrl()) {
-                syncFromGoogleSheet(false);
-            }
-        }
-
         function logoutAdmin() {
-            localStorage.removeItem(ADMIN_SESSION_KEY);
-            sessionStorage.removeItem(ADMIN_SESSION_KEY);
-            document.getElementById('login-email').value = ALLOWED_ADMIN_EMAIL;
-            document.getElementById('login-password').value = '';
-            document.getElementById('login-error-msg').classList.add('hidden');
-            document.getElementById('admin-login-overlay').classList.remove('hidden');
-            closeMobileSidebarIfOpen();
+            try {
+                localStorage.removeItem(ADMIN_SESSION_KEY);
+                sessionStorage.removeItem(ADMIN_SESSION_KEY);
+            } catch (e) {}
+            const overlay = document.getElementById('admin-login-overlay');
+            if (overlay) overlay.classList.remove('hidden');
             showToast('Anda telah keluar dari sesi Admin.', 'info');
         }
 
@@ -1068,155 +1180,331 @@
                 showToast('Kata sandi lama tidak sesuai.', 'error');
                 return;
             }
+            if (newPass.length < 6) {
+                showToast('Kata sandi baru minimal 6 karakter.', 'error');
+                return;
+            }
             if (newPass !== confirmPass) {
                 showToast('Konfirmasi kata sandi baru tidak cocok.', 'error');
                 return;
             }
-            localStorage.setItem(ADMIN_PASS_STORAGE_KEY, newPass);
+
+            try {
+                localStorage.setItem(ADMIN_PASS_STORAGE_KEY, newPass);
+            } catch (err) {}
             closeChangePasswordModal();
             showToast('Kata sandi Admin berhasil diperbarui!', 'success');
         }
 
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const colors = {
-                success: 'bg-slate-900 text-white border-slate-700',
-                error: 'bg-red-600 text-white border-red-700',
-                info: 'bg-primary-700 text-white border-primary-800'
-            };
-            const icons = {
-                success: 'fa-circle-check text-emerald-400',
-                error: 'fa-circle-exclamation text-white',
-                info: 'fa-circle-info text-indigo-200'
-            };
-            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.success}`;
-            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.success}"></i><span>${escapeHtml(message)}</span>`;
-            container.appendChild(toast);
-            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
-            setTimeout(() => {
-                toast.classList.add('opacity-0', '-translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
-        }
-
+        // Navigasi Sidebar & Tampilan
         function toggleMobileSidebar() {
             const sidebar = document.getElementById('admin-sidebar');
             const backdrop = document.getElementById('sidebar-backdrop');
-            sidebar.classList.toggle('-translate-x-full');
-            backdrop.classList.toggle('hidden');
-        }
-
-        function closeMobileSidebarIfOpen() {
-            const sidebar = document.getElementById('admin-sidebar');
-            const backdrop = document.getElementById('sidebar-backdrop');
-            if (!sidebar.classList.contains('-translate-x-full')) {
+            if (!sidebar || !backdrop) return;
+            const isClosed = sidebar.classList.contains('-translate-x-full');
+            if (isClosed) {
+                sidebar.classList.remove('-translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
                 sidebar.classList.add('-translate-x-full');
                 backdrop.classList.add('hidden');
             }
         }
 
-        function switchAdminView(viewName) {
-            currentAdminView = viewName;
-            closeMobileSidebarIfOpen();
+        function closeMobileSidebarIfOpen() {
+            const sidebar = document.getElementById('admin-sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (sidebar) sidebar.classList.add('-translate-x-full');
+            if (backdrop) backdrop.classList.add('hidden');
+        }
 
-            const overviewEl = document.getElementById('section-overview');
-            const workspaceGrid = document.getElementById('workspace-grid');
-            const formCol = document.getElementById('section-form');
-            const rightCol = document.getElementById('workspace-right-col');
-            const rekapItemEl = document.getElementById('section-rekap-item');
-            const ordersPanel = document.getElementById('section-orders');
-            const cardsWrapper = document.getElementById('orders-cards-wrapper');
-            const tableWrapper = document.getElementById('orders-table-wrapper');
-            const bulkBar = document.getElementById('bulk-action-bar');
-            const backBtn = document.getElementById('btn-back-dashboard');
-            const breadcrumbLabel = document.getElementById('breadcrumb-current-label');
-
-            ['dashboard', 'form', 'orders'].forEach(key => {
-                const btn = document.getElementById(`nav-btn-${key}`);
+        function switchAdminView(view) {
+            currentAdminView = view;
+            const navIds = ['dashboard', 'form', 'orders', 'gdrive'];
+            navIds.forEach(id => {
+                const btn = document.getElementById(`nav-btn-${id}`);
                 if (!btn) return;
-                if (key === viewName) {
+                if (id === view) {
                     btn.className = 'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-sidebar-active text-white font-medium text-xs shadow-xs transition-colors';
                 } else {
                     btn.className = 'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sidebar-text hover:text-white hover:bg-sidebar-hover font-medium text-xs transition-colors';
                 }
             });
 
-            if (viewName === 'form') {
-                overviewEl.classList.add('hidden');
-                rightCol.classList.add('hidden');
-                formCol.classList.remove('hidden', 'lg:col-span-5', 'lg:sticky', 'lg:top-28');
-                formCol.classList.add('lg:col-span-8', 'lg:col-start-3');
-                breadcrumbLabel.textContent = 'Catat Pesanan Baru';
-            } else if (viewName === 'orders') {
-                overviewEl.classList.add('hidden');
-                formCol.classList.add('hidden');
-                rightCol.classList.remove('hidden', 'lg:col-span-7');
-                rightCol.classList.add('lg:col-span-12');
-                rekapItemEl.classList.add('hidden');
-                ordersPanel.classList.remove('hidden');
+            const secOverview = document.getElementById('section-overview');
+            const secForm = document.getElementById('section-form');
+            const secRekapItem = document.getElementById('section-rekap-item');
+            const secGdrive = document.getElementById('section-gdrive');
+            const workspaceGrid = document.getElementById('workspace-grid');
+            const rightCol = document.getElementById('workspace-right-col');
+            const cardsWrapper = document.getElementById('orders-cards-wrapper');
+            const tableWrapper = document.getElementById('orders-table-wrapper');
+            const bulkBar = document.getElementById('bulk-action-bar');
+            const backBtn = document.getElementById('btn-back-dashboard');
+            const breadcrumb = document.getElementById('breadcrumb-current-label');
+
+            if (secGdrive) secGdrive.classList.add('hidden');
+            if (workspaceGrid) workspaceGrid.classList.remove('hidden');
+
+            if (view === 'gdrive') {
+                secOverview.classList.add('hidden');
+                if (workspaceGrid) workspaceGrid.classList.add('hidden');
+                if (secGdrive) secGdrive.classList.remove('hidden');
+                breadcrumb.textContent = 'Arsip File MUK (Google Drive)';
+                renderDriveSchemas();
+            } else if (view === 'orders') {
+                secOverview.classList.add('hidden');
+                secForm.classList.add('hidden');
+                secRekapItem.classList.add('hidden');
+                rightCol.className = 'lg:col-span-12 space-y-6';
                 cardsWrapper.classList.add('hidden');
                 tableWrapper.classList.remove('hidden');
                 bulkBar.classList.remove('hidden');
                 bulkBar.classList.add('flex');
                 backBtn.classList.remove('hidden');
-                backBtn.classList.add('inline-flex');
-                breadcrumbLabel.textContent = 'Tabel Rekap Pesanan Asesor';
+                backBtn.classList.add('flex');
+                breadcrumb.textContent = 'Tabel Rekap Pesanan Asesor';
+            } else if (view === 'form') {
+                secOverview.classList.add('hidden');
+                secForm.classList.remove('hidden');
+                secForm.className = 'lg:col-span-12 max-w-2xl mx-auto w-full';
+                rightCol.classList.add('hidden');
+                breadcrumb.textContent = 'Catat Pesanan Baru';
             } else {
-                overviewEl.classList.remove('hidden');
-                formCol.classList.remove('hidden', 'lg:col-span-8', 'lg:col-start-3');
-                formCol.classList.add('lg:col-span-5', 'lg:sticky', 'lg:top-28');
-                rightCol.classList.remove('hidden', 'lg:col-span-12');
-                rightCol.classList.add('lg:col-span-7');
-                rekapItemEl.classList.remove('hidden');
-                ordersPanel.classList.remove('hidden');
+                secOverview.classList.remove('hidden');
+                secForm.classList.remove('hidden');
+                secForm.className = 'lg:col-span-5 lg:sticky lg:top-28';
+                secRekapItem.classList.remove('hidden');
+                rightCol.classList.remove('hidden');
+                rightCol.className = 'lg:col-span-7 space-y-6';
                 cardsWrapper.classList.remove('hidden');
                 tableWrapper.classList.add('hidden');
                 bulkBar.classList.add('hidden');
                 bulkBar.classList.remove('flex');
                 backBtn.classList.add('hidden');
-                backBtn.classList.remove('inline-flex');
-                breadcrumbLabel.textContent = 'Rekap Stok MUK';
+                backBtn.classList.remove('flex');
+                breadcrumb.textContent = 'Rekap Stok MUK';
             }
 
-            renderOrdersList();
+            closeMobileSidebarIfOpen();
+            if (view !== 'gdrive') renderOrdersList();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const yearEl = document.getElementById('year-now');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            const tglInput = document.getElementById('input-tanggal');
+            if (tglInput) tglInput.value = getTodayLocalISO();
+
+            checkAdminAuthSession();
+            resetAdminFormQty();
+            renderAdminCustomInputs();
+            loadOrdersFromStorage();
+            loadDriveSchemasFromStorage();
+            updateSheetStatusUI();
+            refreshDashboard();
+            syncFromGoogleSheet(false);
+        });
+
+        // Manajemen Link Google Drive per Skema MUK
+        function loadDriveSchemasFromStorage() {
+            try {
+                const raw = localStorage.getItem(GDRIVE_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : null;
+                gdriveSchemas = Array.isArray(parsed) && parsed.length > 0
+                    ? parsed
+                    : DEFAULT_GDRIVE_SCHEMAS.map(d => ({ ...d }));
+            } catch (e) {
+                gdriveSchemas = DEFAULT_GDRIVE_SCHEMAS.map(d => ({ ...d }));
+            }
+        }
+
+        function saveDriveSchemasToStorage() {
+            try {
+                localStorage.setItem(GDRIVE_STORAGE_KEY, JSON.stringify(gdriveSchemas));
+            } catch (e) {}
+            pushDriveSchemasToGoogleSheet();
+        }
+
+        function pushDriveSchemasToGoogleSheet() {
+            const url = getGoogleSheetUrl();
+            if (!url) return;
+            try {
+                fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'saveDriveLinks', driveLinks: gdriveSchemas })
+                });
+            } catch (e) {}
+        }
+
+        function renderDriveSchemas() {
+            const grid = document.getElementById('gdrive-schemas-grid');
+            if (!grid) return;
+
+            grid.innerHTML = gdriveSchemas.map(item => {
+                const hasUrl = Boolean(item.url && item.url.trim() !== '');
+                return `
+                    <div class="p-4 rounded-2xl border ${hasUrl ? 'border-sky-200 bg-white' : 'border-dashed border-slate-300 bg-slate-50/70'} flex flex-col justify-between gap-3 shadow-2xs transition-all hover:border-primary-300">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${hasUrl ? 'bg-sky-50 text-sky-700 border border-sky-100' : 'bg-slate-200/80 text-slate-600'}">
+                                    ${escapeHtml(item.sector || 'Skema MUK')}
+                                </span>
+                                <div class="flex items-center gap-1">
+                                    <button type="button" onclick="openEditDriveSchemaModal('${escapeHtml(item.id)}')" title="Atur / Ubah Link Drive"
+                                        class="p-1.5 rounded-lg bg-slate-100 hover:bg-primary-50 text-slate-600 hover:text-primary-600 text-xs transition-colors">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </button>
+                                    ${!item.id.startsWith('drv-') ? `
+                                    <button type="button" onclick="deleteDriveSchema('${escapeHtml(item.id)}')" title="Hapus Skema"
+                                        class="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 text-xs transition-colors">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>` : ''}
+                                </div>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-sm">${escapeHtml(item.name)}</h3>
+                            ${item.note ? `<p class="text-[11px] text-slate-500 mt-1">${escapeHtml(item.note)}</p>` : ''}
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100">
+                            ${hasUrl ? `
+                                <div class="flex items-center gap-2">
+                                    <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"
+                                        class="flex-1 py-2 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs text-center transition-colors flex items-center justify-center gap-1.5 shadow-2xs">
+                                        <i class="fa-brands fa-google-drive"></i>
+                                        <span>Buka File Drive</span>
+                                    </a>
+                                    <button type="button" onclick="copyDriveLink('${escapeHtml(item.url)}')" title="Salin Tautan Drive"
+                                        class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+                                        <i class="fa-regular fa-copy"></i>
+                                    </button>
+                                </div>
+                            ` : `
+                                <button type="button" onclick="openEditDriveSchemaModal('${escapeHtml(item.id)}')"
+                                    class="w-full py-2 px-3 rounded-xl bg-white hover:bg-primary-50 text-primary-600 border border-primary-200 font-semibold text-xs transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-link"></i>
+                                    <span>Tempel Link Google Drive</span>
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openAddDriveSchemaModal() {
+            document.getElementById('gdrive-modal-title').textContent = 'Tambah Skema & Link Google Drive';
+            document.getElementById('gdrive-edit-id').value = '';
+            document.getElementById('gdrive-schema-name').value = '';
+            document.getElementById('gdrive-schema-sector').value = 'Sektor Lain';
+            document.getElementById('gdrive-schema-url').value = '';
+            document.getElementById('gdrive-schema-note').value = '';
+            document.getElementById('gdrive-modal').classList.remove('hidden');
+        }
+
+        function openEditDriveSchemaModal(id) {
+            const item = gdriveSchemas.find(d => d.id === id);
+            if (!item) return;
+            document.getElementById('gdrive-modal-title').textContent = 'Atur Link Google Drive Skema MUK';
+            document.getElementById('gdrive-edit-id').value = item.id;
+            document.getElementById('gdrive-schema-name').value = item.name || '';
+            document.getElementById('gdrive-schema-sector').value = item.sector || '';
+            document.getElementById('gdrive-schema-url').value = item.url || '';
+            document.getElementById('gdrive-schema-note').value = item.note || '';
+            document.getElementById('gdrive-modal').classList.remove('hidden');
+        }
+
+        function closeDriveSchemaModal() {
+            document.getElementById('gdrive-modal').classList.add('hidden');
+        }
+
+        function saveDriveSchemaLink(e) {
+            e.preventDefault();
+            const editId = document.getElementById('gdrive-edit-id').value;
+            const name = document.getElementById('gdrive-schema-name').value.trim();
+            const sector = document.getElementById('gdrive-schema-sector').value.trim() || 'Skema MUK';
+            const url = document.getElementById('gdrive-schema-url').value.trim();
+            const note = document.getElementById('gdrive-schema-note').value.trim();
+
+            if (!name || !url) {
+                showToast('Nama skema dan tautan Google Drive wajib diisi.', 'error');
+                return;
+            }
+
+            if (editId) {
+                const idx = gdriveSchemas.findIndex(d => d.id === editId);
+                if (idx !== -1) {
+                    gdriveSchemas[idx] = { ...gdriveSchemas[idx], name, sector, url, note };
+                }
+            } else {
+                gdriveSchemas.push({
+                    id: 'custom-drv-' + Date.now(),
+                    name,
+                    sector,
+                    url,
+                    note
+                });
+            }
+
+            saveDriveSchemasToStorage();
+            closeDriveSchemaModal();
+            renderDriveSchemas();
+            showToast(`Tautan Google Drive untuk "${name}" berhasil disimpan!`, 'success');
+        }
+
+        function deleteDriveSchema(id) {
+            gdriveSchemas = gdriveSchemas.filter(d => d.id !== id);
+            saveDriveSchemasToStorage();
+            renderDriveSchemas();
+            showToast('Kartu tautan Google Drive dihapus.', 'info');
+        }
+
+        function copyDriveLink(url) {
+            const helper = document.getElementById('drive-clipboard-helper');
+            if (!helper) return;
+            helper.value = url;
+            helper.select();
+            helper.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('Tautan Google Drive berhasil disalin!', 'success');
+            } catch (e) {
+                showToast('Gagal menyalin tautan.', 'error');
+            }
         }
 
         function getGoogleSheetUrl() {
-            const customUrl = (localStorage.getItem(SHEET_URL_STORAGE_KEY) || '').trim();
-            return customUrl || DEFAULT_GOOGLE_SHEET_URL;
+            return LOCKED_GOOGLE_SHEET_URL;
         }
 
         function updateSheetStatusUI() {
             const url = getGoogleSheetUrl();
-            const statusText = document.getElementById('sheet-status-text');
-            const statusIcon = document.getElementById('sheet-status-icon');
-            const statusBtn = document.getElementById('btn-sheet-status');
+            const btn = document.getElementById('btn-sheet-status');
+            const icon = document.getElementById('sheet-status-icon');
+            const text = document.getElementById('sheet-status-text');
             const syncBtn = document.getElementById('btn-sync-now');
-            const syncDot = document.getElementById('sidebar-sync-dot');
-            const lastSyncLabel = document.getElementById('last-sync-label');
+            const dot = document.getElementById('sidebar-sync-dot');
+            const urlInput = document.getElementById('google-sheet-url-input');
 
+            if (urlInput) urlInput.value = url;
             if (url) {
-                statusText.textContent = 'Google Sheet Terhubung';
-                statusIcon.className = 'fa-solid fa-table text-emerald-600';
-                statusBtn.className = 'text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-3 py-2 rounded-xl transition-colors flex items-center gap-2';
-                syncBtn.classList.remove('hidden');
-                syncBtn.classList.add('flex');
-                syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-                lastSyncLabel.textContent = 'Database: Google Sheets Terhubung';
-            } else {
-                statusText.textContent = 'Hubungkan Google Sheet';
-                statusIcon.className = 'fa-solid fa-table text-slate-500';
-                statusBtn.className = 'text-xs font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 px-3 py-2 rounded-xl transition-colors flex items-center gap-2';
-                syncBtn.classList.add('hidden');
-                syncBtn.classList.remove('flex');
-                syncDot.className = 'w-2 h-2 rounded-full bg-slate-500';
-                lastSyncLabel.textContent = 'Penyimpanan: Lokal Browser';
+                if (btn) btn.className = 'text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-2 rounded-xl transition-colors flex items-center gap-2';
+                if (icon) icon.className = 'fa-solid fa-circle-check text-emerald-600';
+                if (text) text.textContent = 'Google Sheet Terhubung';
+                if (syncBtn) {
+                    syncBtn.classList.remove('hidden');
+                    syncBtn.classList.add('flex');
+                }
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
             }
         }
 
         function openSheetConfigModal() {
-            document.getElementById('google-sheet-url-input').value = getGoogleSheetUrl();
+            const urlInput = document.getElementById('google-sheet-url-input');
+            if (urlInput) urlInput.value = getGoogleSheetUrl();
             document.getElementById('sheet-config-modal').classList.remove('hidden');
         }
 
@@ -1224,111 +1512,135 @@
             document.getElementById('sheet-config-modal').classList.add('hidden');
         }
 
-        function saveGoogleSheetUrl() {
-            const url = document.getElementById('google-sheet-url-input').value.trim();
-            if (!url || !url.startsWith('http')) {
-                showToast('Masukkan Web App URL Google Apps Script yang valid.', 'error');
-                return;
-            }
-            localStorage.setItem(SHEET_URL_STORAGE_KEY, url);
-            updateSheetStatusUI();
-            closeSheetConfigModal();
-            syncFromGoogleSheet(true);
-        }
-
-        function disconnectGoogleSheet() {
-            localStorage.removeItem(SHEET_URL_STORAGE_KEY);
-            updateSheetStatusUI();
-            closeSheetConfigModal();
-            showToast('URL dikembalikan ke pengaturan bawaan Google Sheets LSP.', 'info');
-        }
-
-        async function syncFromGoogleSheet(notify = true) {
-            const url = getGoogleSheetUrl();
-            if (!url) return;
-            const spinIcon = document.getElementById('sync-spin-icon');
-            if (spinIcon) spinIcon.classList.add('fa-spin');
-
-            try {
-                const res = await fetch(url);
-                const data = await res.json();
-                if (data && data.status === 'success' && Array.isArray(data.records)) {
-                    orderRecords = data.records.map(r => ({
-                        ...r,
-                        tanggal: normalizedDateToISO(r.tanggal),
-                        items: r.items || {},
-                        customItems: Array.isArray(r.customItems) ? r.customItems : []
-                    }));
-                    saveOrdersToStorage();
-                    refreshDashboard();
-                    const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-                    document.getElementById('last-sync-label').textContent = `Tersinkron Google Sheet (${nowStr})`;
-                    if (notify) showToast(`Berhasil sinkron ${orderRecords.length} data dari Google Sheets.`, 'success');
-                }
-            } catch (err) {
-                if (notify) showToast('Gagal menarik data Google Sheets. Periksa izin akses Web App.', 'error');
-            } finally {
-                if (spinIcon) spinIcon.classList.remove('fa-spin');
-            }
-        }
-
-        async function pushRecordToGoogleSheet(record) {
-            const url = getGoogleSheetUrl();
-            if (!url) return;
-            try {
-                await fetch(url, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'upsert', record })
-                });
-            } catch (e) {
-                console.warn('Sync upsert gagal:', e);
-            }
-        }
-
-        async function deleteRecordFromGoogleSheet(id) {
-            const url = getGoogleSheetUrl();
-            if (!url) return;
-            try {
-                await fetch(url, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'delete', id })
-                });
-            } catch (e) {
-                console.warn('Sync delete gagal:', e);
-            }
-        }
-
         function loadOrdersFromStorage() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed)) {
-                        orderRecords = parsed.map(r => ({
-                            ...r,
-                            tanggal: normalizedDateToISO(r.tanggal),
-                            items: r.items || {},
-                            customItems: Array.isArray(r.customItems) ? r.customItems : []
-                        }));
-                        return;
-                    }
-                }
+                const parsed = raw ? JSON.parse(raw) : [];
+                orderRecords = Array.isArray(parsed) ? parsed : [];
             } catch (e) {
-                console.warn('Gagal membaca storage lokal:', e);
+                orderRecords = [];
             }
-            orderRecords = [];
         }
 
         function saveOrdersToStorage() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(orderRecords));
-            } catch (e) {
-                console.warn('Gagal menyimpan storage lokal:', e);
+            } catch (e) {}
+        }
+
+        function fetchViaJsonp(url) {
+            return new Promise((resolve, reject) => {
+                const cbName = 'lspMukJsonpCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+                const script = document.createElement('script');
+                const sep = url.includes('?') ? '&' : '?';
+                const timer = setTimeout(() => {
+                    cleanup();
+                    reject(new Error('Timeout koneksi JSONP'));
+                }, 12000);
+
+                function cleanup() {
+                    clearTimeout(timer);
+                    delete window[cbName];
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                }
+
+                window[cbName] = function(data) {
+                    cleanup();
+                    resolve(data);
+                };
+
+                script.onerror = function() {
+                    cleanup();
+                    reject(new Error('Gagal memuat script JSONP'));
+                };
+
+                script.src = `${url}${sep}callback=${cbName}&_t=${Date.now()}`;
+                document.body.appendChild(script);
+            });
+        }
+
+        async function syncFromGoogleSheet(showNotification = true) {
+            const url = getGoogleSheetUrl();
+            if (!url) return;
+
+            const spinIcon = document.getElementById('sync-spin-icon');
+            if (spinIcon) spinIcon.classList.add('fa-spin');
+
+            try {
+                let data = null;
+                try {
+                    const res = await fetch(`${url}?_t=${Date.now()}`, { redirect: 'follow' });
+                    const text = await res.text();
+                    data = JSON.parse(text);
+                } catch (fetchErr) {
+                    data = await fetchViaJsonp(url);
+                }
+
+                if (data && data.status === 'success' && Array.isArray(data.records)) {
+                    if (Array.isArray(data.driveLinks) && data.driveLinks.length > 0) {
+                        gdriveSchemas = data.driveLinks;
+                        try { localStorage.setItem(GDRIVE_STORAGE_KEY, JSON.stringify(gdriveSchemas)); } catch (e) {}
+                        if (currentAdminView === 'gdrive') renderDriveSchemas();
+                    }
+                    orderRecords = data.records.map(r => ({
+                        id: String(r.id || ('ORD-' + Date.now())),
+                        tanggal: normalizedDateToISO(r.tanggal),
+                        nama: String(r.nama || ''),
+                        hp: String(r.hp || ''),
+                        items: r.items || {},
+                        customItems: Array.isArray(r.customItems) ? r.customItems : [],
+                        metode: String(r.metode || 'Diambil di Kantor LSP'),
+                        alamat: String(r.alamat || ''),
+                        status: String(r.status || 'Menunggu Disiapkan'),
+                        catatan: String(r.catatan || '')
+                    }));
+                    saveOrdersToStorage();
+                    refreshDashboard();
+
+                    const label = document.getElementById('last-sync-label');
+                    if (label) {
+                        const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                        label.textContent = `Tersinkron Google Sheet (${now})`;
+                    }
+                    if (showNotification) {
+                        showToast(`Berhasil menarik ${orderRecords.length} data pesanan dari Google Sheets.`, 'success');
+                    }
+                } else if (showNotification) {
+                    showToast('Respons Google Sheets tidak valid. Pastikan akses Web App diatur ke Anyone.', 'error');
+                }
+            } catch (err) {
+                if (showNotification) {
+                    showToast('Gagal menarik data dari Google Sheets. Periksa koneksi internet atau izin deploy.', 'error');
+                }
+            } finally {
+                if (spinIcon) spinIcon.classList.remove('fa-spin');
             }
+        }
+
+        function pushRecordToGoogleSheet(record) {
+            const url = getGoogleSheetUrl();
+            if (!url) return;
+            try {
+                fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'upsert', record })
+                });
+            } catch (e) {}
+        }
+
+        function deleteRecordFromGoogleSheet(id) {
+            const url = getGoogleSheetUrl();
+            if (!url) return;
+            try {
+                fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'delete', id })
+                });
+            } catch (e) {}
         }
 
         // Form Input Admin (MUK Standar & Custom Sektor Lain)
@@ -1340,17 +1652,23 @@
 
         function renderAdminMukInputs() {
             const container = document.getElementById('admin-muk-inputs');
+            if (!container) return;
             container.innerHTML = '';
+
             MUK_ITEMS_MASTER.forEach(m => {
-                const qty = formQuantities[m.id] || 0;
+                const qty = parseInt(formQuantities[m.id], 10) || 0;
                 const row = document.createElement('div');
-                row.className = `flex items-center justify-between gap-2 p-2.5 rounded-xl border ${qty > 0 ? 'bg-primary-50/50 border-primary-300' : 'bg-slate-50 border-slate-200'}`;
+                row.id = `admin-muk-row-${m.id}`;
+                row.className = `flex items-center justify-between gap-2 px-3 py-2 rounded-xl border transition-colors ${
+                    qty > 0 ? 'bg-primary-50/70 border-primary-300' : 'bg-slate-50/70 border-slate-200'
+                }`;
                 row.innerHTML = `
                     <span class="text-xs font-medium text-slate-800 truncate">${escapeHtml(m.name)}</span>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="adjustAdminFormQty('${m.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center">-</button>
-                        <input type="number" min="0" value="${qty}" oninput="setAdminFormQty('${m.id}', this.value)" class="w-12 h-7 text-center bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900 outline-none">
-                        <button type="button" onclick="adjustAdminFormQty('${m.id}', 1)" class="w-7 h-7 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center">+</button>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="adjustAdminFormQty('${m.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center">-</button>
+                        <input type="number" id="admin-qty-${m.id}" min="0" value="${qty}" oninput="setAdminFormQty('${m.id}', this.value)"
+                            class="w-11 h-7 text-center bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900 outline-none">
+                        <button type="button" onclick="adjustAdminFormQty('${m.id}', 1)" class="w-7 h-7 rounded-lg bg-primary-500 hover:bg-primary-600 text-white text-xs font-bold flex items-center justify-center">+</button>
                     </div>
                 `;
                 container.appendChild(row);
@@ -1359,30 +1677,44 @@
 
         function adjustAdminFormQty(id, delta) {
             formQuantities[id] = Math.max(0, (parseInt(formQuantities[id], 10) || 0) + delta);
-            renderAdminMukInputs();
+            const inp = document.getElementById(`admin-qty-${id}`);
+            if (inp) inp.value = formQuantities[id];
+            const row = document.getElementById(`admin-muk-row-${id}`);
+            if (row) {
+                row.className = `flex items-center justify-between gap-2 px-3 py-2 rounded-xl border transition-colors ${
+                    formQuantities[id] > 0 ? 'bg-primary-50/70 border-primary-300' : 'bg-slate-50/70 border-slate-200'
+                }`;
+            }
         }
 
         function setAdminFormQty(id, val) {
-            const parsed = parseInt(val, 10);
-            formQuantities[id] = isNaN(parsed) || parsed < 0 ? 0 : parsed;
+            const num = parseInt(val, 10);
+            formQuantities[id] = isNaN(num) || num < 0 ? 0 : num;
+            const row = document.getElementById(`admin-muk-row-${id}`);
+            if (row) {
+                row.className = `flex items-center justify-between gap-2 px-3 py-2 rounded-xl border transition-colors ${
+                    formQuantities[id] > 0 ? 'bg-primary-50/70 border-primary-300' : 'bg-slate-50/70 border-slate-200'
+                }`;
+            }
         }
 
         function renderAdminCustomInputs() {
             const container = document.getElementById('admin-custom-inputs');
             if (!container) return;
             container.innerHTML = '';
-            formCustomItems.forEach((item, idx) => {
+
+            formCustomItems.forEach(item => {
                 const row = document.createElement('div');
-                row.className = 'flex items-center gap-2 p-2 rounded-xl bg-emerald-50/40 border border-emerald-200/80';
+                row.className = 'flex items-center gap-1.5';
                 row.innerHTML = `
-                    <input type="text" value="${escapeHtml(item.name)}" placeholder="Contoh: MUK Kelapa Sawit..."
-                        oninput="updateAdminCustomField('${item.id}', 'name', this.value)"
-                        class="flex-1 min-w-0 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 outline-none">
+                    <input type="text" value="${escapeHtml(item.name)}" placeholder="Contoh: MUK Pemanen Kelapa Sawit"
+                        oninput="updateAdminCustomItem('${item.id}', 'name', this.value)"
+                        class="flex-1 min-w-0 px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
                     <input type="number" min="0" value="${item.qty}"
-                        oninput="updateAdminCustomField('${item.id}', 'qty', this.value)"
-                        class="w-14 py-1.5 text-center bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900 outline-none">
+                        oninput="updateAdminCustomItem('${item.id}', 'qty', this.value)"
+                        class="w-12 py-1.5 text-center bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold text-slate-900 outline-none">
                     ${formCustomItems.length > 1 ? `
-                    <button type="button" onclick="removeAdminCustomRow('${item.id}')" class="w-7 h-7 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+                    <button type="button" onclick="removeAdminCustomRow('${item.id}')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg">
                         <i class="fa-solid fa-xmark text-xs"></i>
                     </button>` : ''}
                 `;
@@ -1391,7 +1723,12 @@
         }
 
         function addAdminCustomRow() {
-            formCustomItems.push({ id: 'f-cust-' + Date.now() + '-' + Math.floor(Math.random() * 1000), sector: 'Sektor Lain', name: '', qty: 0 });
+            formCustomItems.push({
+                id: 'f-cust-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                sector: 'Sektor Lain',
+                name: '',
+                qty: 0
+            });
             renderAdminCustomInputs();
         }
 
@@ -1400,7 +1737,7 @@
             renderAdminCustomInputs();
         }
 
-        function updateAdminCustomField(id, field, val) {
+        function updateAdminCustomItem(id, field, val) {
             const item = formCustomItems.find(c => c.id === id);
             if (!item) return;
             if (field === 'qty') {
@@ -1412,8 +1749,9 @@
         }
 
         function toggleAdminAlamat() {
-            const metode = document.getElementById('input-metode').value;
+            const metode = document.getElementById('input-metode')?.value;
             const box = document.getElementById('admin-alamat-box');
+            if (!box) return;
             if (metode === 'Mohon Kirim ke Alamat') box.classList.remove('hidden');
             else box.classList.add('hidden');
         }
@@ -1428,20 +1766,13 @@
             document.getElementById('input-catatan').value = '';
             toggleAdminAlamat();
             resetAdminFormQty();
-            formCustomItems = [{ id: 'f-cust-' + Date.now(), sector: 'Sektor Lain', name: '', qty: 0 }];
+            formCustomItems = [{ id: 'f-cust-1', sector: 'Sektor Lain', name: '', qty: 0 }];
             renderAdminCustomInputs();
         }
 
         function saveOrderRecord(e) {
             e.preventDefault();
-            const tanggal = normalizedDateToISO(document.getElementById('input-tanggal').value);
-            const status = document.getElementById('input-status').value;
-            const nama = document.getElementById('input-nama').value.trim();
-            const hp = document.getElementById('input-hp').value.trim();
-            const metode = document.getElementById('input-metode').value;
-            const alamat = document.getElementById('input-alamat').value.trim();
-            const catatan = document.getElementById('input-catatan').value.trim();
-
+            const nama = (document.getElementById('input-nama')?.value || '').trim();
             if (!nama) {
                 showToast('Nama asesor / pemohon wajib diisi.', 'error');
                 return;
@@ -1459,25 +1790,28 @@
 
             const customClean = formCustomItems
                 .filter(c => c.name.trim() !== '' && (parseInt(c.qty, 10) || 0) > 0)
-                .map(c => ({ sector: 'Sektor Lain', name: c.name.trim(), qty: parseInt(c.qty, 10) || 0 }));
+                .map(c => ({ sector: c.sector || 'Sektor Lain', name: c.name.trim(), qty: parseInt(c.qty, 10) }));
             customClean.forEach(c => { totalEks += c.qty; });
 
-            if (totalEks === 0) {
-                showToast('Pilih minimal 1 item MUK dengan jumlah lebih dari 0.', 'error');
+            if (totalEks <= 0) {
+                showToast('Pilih minimal 1 item MUK/dokumen dengan jumlah lebih dari 0.', 'error');
                 return;
             }
 
+            const metode = document.getElementById('input-metode')?.value || 'Diambil di Kantor LSP';
+            const alamat = metode === 'Mohon Kirim ke Alamat' ? (document.getElementById('input-alamat')?.value || '').trim() : '';
+
             const newRecord = {
                 id: 'ORD-' + Date.now(),
-                tanggal,
+                tanggal: normalizedDateToISO(document.getElementById('input-tanggal')?.value),
                 nama,
-                hp,
+                hp: (document.getElementById('input-hp')?.value || '').trim(),
                 items: itemsClean,
                 customItems: customClean,
                 metode,
-                alamat: metode === 'Mohon Kirim ke Alamat' ? alamat : '',
-                status,
-                catatan
+                alamat,
+                status: document.getElementById('input-status')?.value || 'Menunggu Disiapkan',
+                catatan: (document.getElementById('input-catatan')?.value || '').trim()
             };
 
             orderRecords.unshift(newRecord);
@@ -1485,13 +1819,13 @@
             pushRecordToGoogleSheet(newRecord);
             cancelEditMode();
             refreshDashboard();
-            showToast(`Pesanan ${nama} (${totalEks} eks) berhasil dicatat!`, 'success');
+            showToast(`Pesanan a.n. ${nama} berhasil dicatat!`, 'success');
         }
 
-        // Impor Otomatis dari Pesan WhatsApp
+        // Impor Otomatis Paste Pesan WhatsApp
         function openPasteModal() {
+            document.getElementById('raw-wa-input').value = '';
             document.getElementById('paste-modal').classList.remove('hidden');
-            document.getElementById('raw-wa-input').focus();
         }
 
         function closePasteModal() {
@@ -1499,50 +1833,42 @@
         }
 
         function parseWhatsAppText() {
-            const raw = document.getElementById('raw-wa-input').value;
-            if (!raw.trim()) {
+            const raw = (document.getElementById('raw-wa-input')?.value || '').trim();
+            if (!raw) {
                 showToast('Tempelkan teks pesan WhatsApp terlebih dahulu.', 'error');
                 return;
             }
 
-            const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-            let extractedNama = '';
-            let extractedHp = '';
-            let extractedMetode = 'Diambil di Kantor LSP';
-            let extractedAlamat = [];
-            let capturingAlamat = false;
+            const namaMatch = raw.match(/Nama\s*Asesor\s*:\s*\*?([^\*\n\r]+)\*?/i);
+            if (namaMatch) document.getElementById('input-nama').value = namaMatch[1].trim();
+
+            const hpMatch = raw.match(/No\.?\s*HP\s*(?:\/?\s*WA)?\s*:\s*([^\n\r]+)/i);
+            if (hpMatch) document.getElementById('input-hp').value = hpMatch[1].trim();
+
+            if (/Mohon\s*Kirim\s*ke\s*Alamat/i.test(raw)) {
+                document.getElementById('input-metode').value = 'Mohon Kirim ke Alamat';
+                toggleAdminAlamat();
+                const alamatBlockMatch = raw.match(/Metode\s*:\s*\*?Mohon\s*Kirim\s*ke\s*Alamat\*?\s*\n([\s\S]*?)(?:\n\s*\*CATATAN|\n━|$)/i);
+                if (alamatBlockMatch) {
+                    document.getElementById('input-alamat').value = alamatBlockMatch[1].trim();
+                }
+            } else {
+                document.getElementById('input-metode').value = 'Diambil di Kantor LSP';
+                toggleAdminAlamat();
+            }
+
+            const catatanMatch = raw.match(/\*?CATATAN\s*TAMBAHAN\*?\s*:\s*\n([\s\S]*?)(?:\n━|$)/i);
+            if (catatanMatch) document.getElementById('input-catatan').value = catatanMatch[1].trim();
 
             resetAdminFormQty();
             const parsedCustom = [];
+            const lines = raw.split(/\r?\n/);
 
             lines.forEach(line => {
-                const cleanLine = line.replace(/\*/g, '').trim();
-
-                if (/Nama Asesor|Pemohon\s*:/i.test(cleanLine)) {
-                    extractedNama = cleanLine.split(':').slice(1).join(':').trim();
-                    capturingAlamat = false;
-                } else if (/No\.?\s*HP|WA\s*:/i.test(cleanLine) && !capturingAlamat) {
-                    extractedHp = cleanLine.split(':').slice(1).join(':').trim();
-                } else if (/Metode\s*:/i.test(cleanLine)) {
-                    const mVal = cleanLine.split(':').slice(1).join(':').trim();
-                    if (/kirim/i.test(mVal)) {
-                        extractedMetode = 'Mohon Kirim ke Alamat';
-                        capturingAlamat = true;
-                    } else {
-                        extractedMetode = 'Diambil di Kantor LSP';
-                        capturingAlamat = false;
-                    }
-                } else if (/CATATAN TAMBAHAN|━━━/i.test(cleanLine)) {
-                    capturingAlamat = false;
-                } else if (capturingAlamat) {
-                    extractedAlamat.push(cleanLine);
-                }
-
-                // Cek item custom format: 1. [Sektor Lain] Nama Item — 5 eks
-                const customMatch = cleanLine.match(/^\d+\.\s*\[([^\]]+)\]\s*(.+?)\s*[—–-]\s*(\d+)\s*eks/i);
+                const customMatch = line.match(/^\d+\.\s*\[([^\]]+)\]\s*(.+?)\s*[—–-]\s*(\d+)\s*eks/i);
                 if (customMatch) {
                     parsedCustom.push({
-                        id: 'f-cust-' + Date.now() + '-' + parsedCustom.length,
+                        id: 'f-cust-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
                         sector: customMatch[1].trim(),
                         name: customMatch[2].trim(),
                         qty: parseInt(customMatch[3], 10) || 0
@@ -1550,46 +1876,28 @@
                     return;
                 }
 
-                // Cek item standar
-                const itemMatch = cleanLine.match(/^\d+\.\s*(.+?)\s*[—–-]\s*(\d+)\s*eks/i);
-                if (itemMatch) {
-                    const labelLower = itemMatch[1].toLowerCase();
-                    const qty = parseInt(itemMatch[2], 10) || 0;
-                    const found = MUK_ITEMS_MASTER.find(m =>
-                        labelLower.includes(m.name.toLowerCase()) ||
-                        labelLower.includes(m.short.toLowerCase()) ||
-                        labelLower.includes(m.name.toLowerCase().replace('muk ', 'skema '))
-                    );
-                    if (found) {
-                        formQuantities[found.id] = qty;
-                    } else if (qty > 0) {
-                        parsedCustom.push({
-                            id: 'f-cust-' + Date.now() + '-' + parsedCustom.length,
-                            sector: 'Sektor Lain',
-                            name: itemMatch[1].trim(),
-                            qty
-                        });
-                    }
+                const stdMatch = line.match(/^\d+\.\s*(.+?)\s*[—–-]\s*(\d+)\s*eks/i);
+                if (stdMatch) {
+                    const labelLower = stdMatch[1].trim().toLowerCase();
+                    const qty = parseInt(stdMatch[2], 10) || 0;
+                    MUK_ITEMS_MASTER.forEach(m => {
+                        if (labelLower.includes(m.name.toLowerCase()) || labelLower.includes(m.short.toLowerCase())) {
+                            formQuantities[m.id] = qty;
+                        }
+                    });
                 }
             });
 
-            if (extractedNama) document.getElementById('input-nama').value = extractedNama;
-            if (extractedHp) document.getElementById('input-hp').value = extractedHp;
-            document.getElementById('input-metode').value = extractedMetode;
-            toggleAdminAlamat();
-            if (extractedAlamat.length > 0) {
-                document.getElementById('input-alamat').value = extractedAlamat.join('\n');
+            if (parsedCustom.length > 0) {
+                formCustomItems = parsedCustom;
+            } else {
+                formCustomItems = [{ id: 'f-cust-1', sector: 'Sektor Lain', name: '', qty: 0 }];
             }
 
             renderAdminMukInputs();
-            formCustomItems = parsedCustom.length > 0
-                ? parsedCustom
-                : [{ id: 'f-cust-' + Date.now(), sector: 'Sektor Lain', name: '', qty: 0 }];
             renderAdminCustomInputs();
-
-            document.getElementById('raw-wa-input').value = '';
             closePasteModal();
-            showToast('Data pesan WA berhasil diekstrak ke form!', 'success');
+            showToast('Data pesan WA berhasil diekstrak ke formulir!', 'success');
         }
 
         // Filter Periode & Pencarian
@@ -1598,26 +1906,24 @@
             const today = new Date();
             const startInput = document.getElementById('filter-date-start');
             const endInput = document.getElementById('filter-date-end');
+            const badge = document.getElementById('active-period-badge');
 
             if (preset === 'ALL') {
                 filterDateStart = '';
                 filterDateEnd = '';
-                startInput.value = '';
-                endInput.value = '';
+                if (badge) badge.textContent = 'Periode: Semua Waktu';
             } else if (preset === 'TODAY') {
                 const iso = getTodayLocalISO();
                 filterDateStart = iso;
                 filterDateEnd = iso;
-                startInput.value = iso;
-                endInput.value = iso;
+                if (badge) badge.textContent = `Periode: Hari Ini (${formatTanggalDDMMMMYYYY(iso)})`;
             } else if (preset === 'THIS_MONTH') {
                 const y = today.getFullYear();
                 const m = String(today.getMonth() + 1).padStart(2, '0');
                 const lastDay = new Date(y, today.getMonth() + 1, 0).getDate();
                 filterDateStart = `${y}-${m}-01`;
                 filterDateEnd = `${y}-${m}-${String(lastDay).padStart(2, '0')}`;
-                startInput.value = filterDateStart;
-                endInput.value = filterDateEnd;
+                if (badge) badge.textContent = `Periode: ${BULAN_ID[today.getMonth()]} ${y}`;
             } else if (preset === 'LAST_MONTH') {
                 const prev = new Date(today.getFullYear(), today.getMonth() - 1, 1);
                 const y = prev.getFullYear();
@@ -1625,31 +1931,53 @@
                 const lastDay = new Date(y, prev.getMonth() + 1, 0).getDate();
                 filterDateStart = `${y}-${m}-01`;
                 filterDateEnd = `${y}-${m}-${String(lastDay).padStart(2, '0')}`;
-                startInput.value = filterDateStart;
-                endInput.value = filterDateEnd;
+                if (badge) badge.textContent = `Periode: ${BULAN_ID[prev.getMonth()]} ${y}`;
             }
+
+            if (startInput) startInput.value = filterDateStart;
+            if (endInput) endInput.value = filterDateEnd;
             refreshDashboard();
         }
 
         function onCustomDateRangeChange() {
-            filterDateStart = document.getElementById('filter-date-start').value;
-            filterDateEnd = document.getElementById('filter-date-end').value;
-            document.getElementById('filter-period-preset').value = (filterDateStart || filterDateEnd) ? 'CUSTOM' : 'ALL';
-            activePeriodPreset = document.getElementById('filter-period-preset').value;
+            filterDateStart = document.getElementById('filter-date-start')?.value || '';
+            filterDateEnd = document.getElementById('filter-date-end')?.value || '';
+            const presetEl = document.getElementById('filter-period-preset');
+            if (presetEl) presetEl.value = (filterDateStart || filterDateEnd) ? 'CUSTOM' : 'ALL';
+            const badge = document.getElementById('active-period-badge');
+            if (badge) {
+                if (filterDateStart || filterDateEnd) {
+                    badge.textContent = `Periode: ${filterDateStart || '...'} s/d ${filterDateEnd || '...'}`;
+                } else {
+                    badge.textContent = 'Periode: Semua Waktu';
+                }
+            }
             refreshDashboard();
         }
 
         function resetPeriodFilter() {
+            const presetEl = document.getElementById('filter-period-preset');
+            if (presetEl) presetEl.value = 'ALL';
             applyPeriodPreset('ALL');
-            document.getElementById('filter-period-preset').value = 'ALL';
         }
 
-        function setStatusFilter(val) {
-            activeStatusFilter = val;
+        function setStatusFilter(status) {
+            activeStatusFilter = status;
             renderOrdersList();
         }
 
-        function getRecordsInActivePeriod() {
+        function getRecordTotalEks(rec) {
+            let total = 0;
+            MUK_ITEMS_MASTER.forEach(m => {
+                total += parseInt(rec.items?.[m.id], 10) || 0;
+            });
+            (rec.customItems || []).forEach(c => {
+                total += parseInt(c.qty, 10) || 0;
+            });
+            return total;
+        }
+
+        function getDateFilteredRecords() {
             return orderRecords.filter(rec => {
                 const tgl = normalizedDateToISO(rec.tanggal);
                 if (filterDateStart && tgl < filterDateStart) return false;
@@ -1658,47 +1986,41 @@
             });
         }
 
-        function getFilteredOrders() {
-            const periodRecords = getRecordsInActivePeriod();
-            const q = (document.getElementById('filter-search')?.value || '').toLowerCase().trim();
-            const metodeFilter = document.getElementById('filter-metode')?.value || 'ALL';
+        function getFilteredRecords() {
+            const search = (document.getElementById('filter-search')?.value || '').trim().toLowerCase();
+            const metode = document.getElementById('filter-metode')?.value || 'ALL';
 
-            let list = periodRecords.filter(rec => {
+            const filtered = getDateFilteredRecords().filter(rec => {
                 if (activeStatusFilter !== 'ALL' && rec.status !== activeStatusFilter) return false;
-                if (metodeFilter !== 'ALL' && rec.metode !== metodeFilter) return false;
-                if (q) {
+                if (metode !== 'ALL' && rec.metode !== metode) return false;
+                if (search) {
                     const itemNames = MUK_ITEMS_MASTER
                         .filter(m => (rec.items?.[m.id] || 0) > 0)
-                        .map(m => m.name.toLowerCase())
+                        .map(m => `${m.name} ${m.short}`)
                         .join(' ');
-                    const customNames = (rec.customItems || []).map(c => `${c.sector} ${c.name}`.toLowerCase()).join(' ');
-                    const hay = `${rec.id} ${rec.nama} ${rec.hp} ${itemNames} ${customNames}`.toLowerCase();
-                    if (!hay.includes(q)) return false;
+                    const customNames = (rec.customItems || []).map(c => `${c.sector || ''} ${c.name}`).join(' ');
+                    const hay = `${rec.id} ${rec.nama} ${rec.hp} ${rec.alamat} ${rec.catatan} ${rec.status} ${itemNames} ${customNames}`.toLowerCase();
+                    if (!hay.includes(search)) return false;
                 }
                 return true;
             });
 
-            if (currentAdminView === 'orders') {
-                list = [...list].sort((a, b) => {
-                    let valA = '';
-                    let valB = '';
-                    if (tableSortKey === 'total') {
-                        valA = calcRecordTotalEks(a);
-                        valB = calcRecordTotalEks(b);
-                    } else if (tableSortKey === 'subject') {
-                        valA = getRecordSubjectSummary(a);
-                        valB = getRecordSubjectSummary(b);
-                    } else {
-                        valA = String(a[tableSortKey] || '').toLowerCase();
-                        valB = String(b[tableSortKey] || '').toLowerCase();
-                    }
-                    if (valA < valB) return tableSortDir === 'asc' ? -1 : 1;
-                    if (valA > valB) return tableSortDir === 'asc' ? 1 : -1;
-                    return 0;
-                });
-            }
-
-            return list;
+            return filtered.sort((a, b) => {
+                let valA, valB;
+                if (tableSortKey === 'total') {
+                    valA = getRecordTotalEks(a);
+                    valB = getRecordTotalEks(b);
+                } else if (tableSortKey === 'subject') {
+                    valA = Object.keys(a.items || {}).length + (a.customItems || []).length;
+                    valB = Object.keys(b.items || {}).length + (b.customItems || []).length;
+                } else {
+                    valA = String(a[tableSortKey] || '').toLowerCase();
+                    valB = String(b[tableSortKey] || '').toLowerCase();
+                }
+                if (valA < valB) return tableSortDir === 'asc' ? -1 : 1;
+                if (valA > valB) return tableSortDir === 'asc' ? 1 : -1;
+                return 0;
+            });
         }
 
         function toggleTableSort(key) {
@@ -1711,232 +2033,275 @@
             renderOrdersList();
         }
 
-        function calcRecordTotalEks(rec) {
-            let sum = 0;
-            MUK_ITEMS_MASTER.forEach(m => { sum += parseInt(rec.items?.[m.id], 10) || 0; });
-            (rec.customItems || []).forEach(c => { sum += parseInt(c.qty, 10) || 0; });
-            return sum;
-        }
-
-        function getRecordSubjectSummary(rec) {
-            const parts = [];
-            MUK_ITEMS_MASTER.forEach(m => {
-                const q = parseInt(rec.items?.[m.id], 10) || 0;
-                if (q > 0) parts.push(`${m.short} (${q})`);
-            });
-            (rec.customItems || []).forEach(c => {
-                const q = parseInt(c.qty, 10) || 0;
-                if (q > 0) parts.push(`[${c.sector}] ${c.name} (${q})`);
-            });
-            return parts.join(', ');
-        }
-
-        // Refresh KPI, Ringkasan Item, dan Daftar Pesanan
-        function refreshDashboard() {
-            const periodRecords = getRecordsInActivePeriod();
-            const badge = document.getElementById('active-period-badge');
-            if (filterDateStart && filterDateEnd) {
-                badge.textContent = `Periode: ${formatTanggalDDMMMMYYYY(filterDateStart)} s/d ${formatTanggalDDMMMMYYYY(filterDateEnd)}`;
-            } else if (filterDateStart) {
-                badge.textContent = `Mulai: ${formatTanggalDDMMMMYYYY(filterDateStart)}`;
-            } else if (filterDateEnd) {
-                badge.textContent = `Sampai: ${formatTanggalDDMMMMYYYY(filterDateEnd)}`;
-            } else {
-                badge.textContent = 'Periode: Semua Waktu';
+        function getStatusBadgeClass(status) {
+            switch (status) {
+                case 'Menunggu Disiapkan':
+                    return 'bg-amber-50 text-amber-700 border-amber-200';
+                case 'Sedang Dicetak / Packing':
+                    return 'bg-sky-50 text-sky-700 border-sky-200';
+                case 'Siap Diambil di LSP':
+                    return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+                case 'Sudah Dikirim (Kurir)':
+                    return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                case 'Selesai Diambil':
+                    return 'bg-teal-50 text-teal-700 border-teal-200';
+                default:
+                    return 'bg-slate-100 text-slate-700 border-slate-200';
             }
+        }
 
-            let menungguCount = 0;
-            let selesaiCount = 0;
-            let grandTotalEks = 0;
+        function refreshDashboard() {
+            const periodRecords = getDateFilteredRecords();
+            let menunggu = 0;
+            let selesai = 0;
+            let totalEksemplar = 0;
+
             const itemTotals = {};
-            const customTotalsMap = {};
-
             MUK_ITEMS_MASTER.forEach(m => { itemTotals[m.id] = 0; });
+            const customTotalsMap = {};
 
             periodRecords.forEach(rec => {
                 if (rec.status === 'Selesai Diambil' || rec.status === 'Sudah Dikirim (Kurir)') {
-                    selesaiCount++;
+                    selesai++;
                 } else {
-                    menungguCount++;
+                    menunggu++;
                 }
+
                 MUK_ITEMS_MASTER.forEach(m => {
                     const q = parseInt(rec.items?.[m.id], 10) || 0;
                     itemTotals[m.id] += q;
-                    grandTotalEks += q;
+                    totalEksemplar += q;
                 });
+
                 (rec.customItems || []).forEach(c => {
                     const q = parseInt(c.qty, 10) || 0;
-                    if (q > 0 && c.name) {
-                        grandTotalEks += q;
-                        const key = c.name.trim();
-                        customTotalsMap[key] = (customTotalsMap[key] || 0) + q;
-                    }
+                    totalEksemplar += q;
+                    const key = `[${c.sector || 'Sektor Lain'}] ${c.name}`;
+                    customTotalsMap[key] = (customTotalsMap[key] || 0) + q;
                 });
             });
 
             document.getElementById('stat-total-pesanan').textContent = periodRecords.length;
-            document.getElementById('stat-menunggu').textContent = menungguCount;
-            document.getElementById('stat-selesai').textContent = selesaiCount;
-            document.getElementById('stat-total-eksemplar').textContent = grandTotalEks;
+            document.getElementById('stat-menunggu').textContent = menunggu;
+            document.getElementById('stat-selesai').textContent = selesai;
+            document.getElementById('stat-total-eksemplar').textContent = totalEksemplar;
 
+            // Render Rekap Total Kebutuhan per Item MUK
             const summaryGrid = document.getElementById('item-summary-grid');
-            summaryGrid.innerHTML = '';
-            MUK_ITEMS_MASTER.forEach(m => {
-                const count = itemTotals[m.id] || 0;
-                const card = document.createElement('div');
-                card.className = 'p-3.5 rounded-xl bg-slate-50/90 border border-slate-200/80';
-                card.innerHTML = `
-                    <div class="text-[11px] font-medium text-slate-500 truncate mb-1" title="${escapeHtml(m.name)}">${escapeHtml(m.name)}</div>
-                    <div class="flex items-baseline gap-1">
-                        <span class="text-xl font-extrabold ${count > 0 ? 'text-emerald-600' : 'text-slate-400'}">${count}</span>
-                        <span class="text-[11px] text-slate-400 font-medium">eks</span>
-                    </div>
-                `;
-                summaryGrid.appendChild(card);
-            });
+            if (summaryGrid) {
+                summaryGrid.innerHTML = MUK_ITEMS_MASTER.map(m => {
+                    const count = itemTotals[m.id] || 0;
+                    return `
+                        <div class="p-3 rounded-xl border ${count > 0 ? 'bg-primary-50/50 border-primary-200' : 'bg-slate-50/70 border-slate-200/80'}">
+                            <div class="text-[11px] font-medium text-slate-500 truncate" title="${escapeHtml(m.name)}">${escapeHtml(m.short)}</div>
+                            <div class="mt-1 flex items-baseline gap-1">
+                                <span class="text-lg font-extrabold ${count > 0 ? 'text-primary-600' : 'text-slate-700'}">${count}</span>
+                                <span class="text-[10px] text-slate-400 font-medium">eks</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
 
-            const customEntries = Object.entries(customTotalsMap);
+            const customKeys = Object.keys(customTotalsMap);
             const customBox = document.getElementById('custom-summary-box');
             const customPills = document.getElementById('custom-summary-pills');
-            if (customEntries.length > 0) {
-                customBox.classList.remove('hidden');
-                customPills.innerHTML = customEntries.map(([name, qty]) =>
-                    `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">${escapeHtml(name)} <strong class="text-emerald-900">${qty} eks</strong></span>`
-                ).join('');
-            } else {
-                customBox.classList.add('hidden');
+            if (customBox && customPills) {
+                if (customKeys.length > 0) {
+                    customBox.classList.remove('hidden');
+                    customPills.innerHTML = customKeys.map(k => `
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">
+                            <span>${escapeHtml(k)}:</span>
+                            <strong>${customTotalsMap[k]} eks</strong>
+                        </span>
+                    `).join('');
+                } else {
+                    customBox.classList.add('hidden');
+                }
             }
 
             renderOrdersList();
         }
 
-        function getStatusBadgeClass(status) {
-            switch (status) {
-                case 'Menunggu Disiapkan': return 'bg-rose-600 text-white';
-                case 'Sedang Dicetak / Packing': return 'bg-amber-500 text-white';
-                case 'Siap Diambil di LSP': return 'bg-sky-600 text-white';
-                case 'Sudah Dikirim (Kurir)': return 'bg-indigo-600 text-white';
-                case 'Selesai Diambil': return 'bg-emerald-600 text-white';
-                default: return 'bg-slate-600 text-white';
-            }
-        }
-
         function renderOrdersList() {
-            const list = getFilteredOrders();
+            const list = getFilteredRecords();
             const cardsWrapper = document.getElementById('orders-cards-wrapper');
             const tableBody = document.getElementById('orders-table-body');
             const emptyState = document.getElementById('empty-orders-state');
 
-            cardsWrapper.innerHTML = '';
-            tableBody.innerHTML = '';
-
             if (list.length === 0) {
-                emptyState.classList.remove('hidden');
+                if (cardsWrapper) cardsWrapper.innerHTML = '';
+                if (tableBody) tableBody.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                updateSelectedCounter();
                 return;
             }
-            emptyState.classList.add('hidden');
 
-            list.forEach((rec, idx) => {
-                const totalEks = calcRecordTotalEks(rec);
-                const tglFormatted = formatTanggalDDMMMMYYYY(rec.tanggal);
-                const shortId = `#${String(idx + 1).padStart(3, '0')}`;
+            if (emptyState) emptyState.classList.add('hidden');
 
-                const itemPills = [];
-                MUK_ITEMS_MASTER.forEach(m => {
-                    const q = parseInt(rec.items?.[m.id], 10) || 0;
-                    if (q > 0) {
-                        itemPills.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium">${escapeHtml(m.short)} <strong class="text-primary-600">${q}</strong></span>`);
-                    }
-                });
-                (rec.customItems || []).forEach(c => {
-                    const q = parseInt(c.qty, 10) || 0;
-                    if (q > 0) {
-                        itemPills.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-medium">[${escapeHtml(c.sector || 'Sektor Lain')}] ${escapeHtml(c.name)} <strong>${q}</strong></span>`);
-                    }
-                });
+            // Render Mode Kartu (Dashboard Overview)
+            if (cardsWrapper) {
+                cardsWrapper.innerHTML = list.map(rec => {
+                    const totalEks = getRecordTotalEks(rec);
+                    const isKirim = rec.metode === 'Mohon Kirim ke Alamat';
+                    const badges = [];
 
-                // Render Kartu (Untuk Dashboard Overview)
-                const card = document.createElement('div');
-                card.className = 'p-4 rounded-2xl border border-slate-200 bg-white hover:border-primary-300 transition-all flex flex-col justify-between gap-3 shadow-2xs';
-                card.innerHTML = `
-                    <div>
-                        <div class="flex items-start justify-between gap-2 mb-1">
-                            <h3 class="font-bold text-slate-900 text-sm leading-snug">${escapeHtml(rec.nama)}</h3>
-                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold shrink-0">${totalEks} eks</span>
+                    MUK_ITEMS_MASTER.forEach(m => {
+                        const q = parseInt(rec.items?.[m.id], 10) || 0;
+                        if (q > 0) {
+                            badges.push(`<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium">${escapeHtml(m.short)}: <strong>${q}</strong></span>`);
+                        }
+                    });
+                    (rec.customItems || []).forEach(c => {
+                        const q = parseInt(c.qty, 10) || 0;
+                        if (q > 0) {
+                            badges.push(`<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-medium">[${escapeHtml(c.sector || 'Sektor Lain')}] ${escapeHtml(c.name)}: <strong>${q}</strong></span>`);
+                        }
+                    });
+
+                    return `
+                        <div class="p-4 rounded-2xl border border-slate-200/90 bg-white hover:border-primary-300 transition-all shadow-2xs flex flex-col justify-between gap-3">
+                            <div>
+                                <div class="flex items-start justify-between gap-2 mb-2">
+                                    <div>
+                                        <span class="text-[10px] font-bold text-slate-400">#${escapeHtml(rec.id)} &bull; ${formatTanggalDDMMMMYYYY(rec.tanggal)}</span>
+                                        <h3 class="font-bold text-slate-900 text-sm leading-snug">${escapeHtml(rec.nama)}</h3>
+                                        ${rec.hp ? `<p class="text-[11px] text-slate-500">${escapeHtml(rec.hp)}</p>` : ''}
+                                    </div>
+                                    <select onchange="quickChangeStatus('${escapeHtml(rec.id)}', this.value)"
+                                        class="text-[11px] font-bold px-2.5 py-1 rounded-lg border cursor-pointer outline-none ${getStatusBadgeClass(rec.status)}">
+                                        ${STATUS_LIST.map(st => `<option value="${st}" ${rec.status === st ? 'selected' : ''} class="bg-white text-slate-800">${st}</option>`).join('')}
+                                    </select>
+                                </div>
+
+                                <div class="flex flex-wrap gap-1.5 my-2.5">
+                                    ${badges.join('')}
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-600">
+                                    <span class="inline-flex items-center gap-1 font-semibold ${isKirim ? 'text-amber-700' : 'text-primary-700'}">
+                                        <i class="fa-solid ${isKirim ? 'fa-truck-fast' : 'fa-building-user'}"></i>
+                                        ${escapeHtml(rec.metode)}
+                                    </span>
+                                    <span>&bull; Total: <strong class="text-slate-900">${totalEks} eks</strong></span>
+                                </div>
+                                ${rec.catatan ? `<p class="mt-1.5 text-[11px] text-slate-500 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-100"><i class="fa-regular fa-note-sticky mr-1"></i>${escapeHtml(rec.catatan)}</p>` : ''}
+                            </div>
+
+                            <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1.5">
+                                <div class="flex items-center gap-1">
+                                    <button type="button" onclick="openDetailModal('${escapeHtml(rec.id)}')" title="Detail Pesanan"
+                                        class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs transition-colors">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </button>
+                                    <button type="button" onclick="editOrderRecord('${escapeHtml(rec.id)}')" title="Edit Pesanan"
+                                        class="p-2 rounded-lg bg-primary-50 hover:bg-primary-100 text-primary-700 text-xs transition-colors">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </button>
+                                    <button type="button" onclick="printShippingLabel('${escapeHtml(rec.id)}')" title="Cetak Label Pengiriman"
+                                        class="p-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs transition-colors">
+                                        <i class="fa-solid fa-tag"></i>
+                                    </button>
+                                    <button type="button" onclick="printBeritaAcara('${escapeHtml(rec.id)}')" title="Cetak Berita Acara Serah Terima"
+                                        class="p-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs transition-colors">
+                                        <i class="fa-solid fa-file-signature"></i>
+                                    </button>
+                                    <button type="button" onclick="openWhatsAppReply('${escapeHtml(rec.id)}')" title="Kirim Info Status ke WA Asesor"
+                                        class="p-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs transition-colors">
+                                        <i class="fa-brands fa-whatsapp"></i>
+                                    </button>
+                                </div>
+                                <button type="button" onclick="askDeleteOrder('${escapeHtml(rec.id)}')" title="Hapus Pesanan"
+                                    class="p-2 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 text-xs transition-colors">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
                         </div>
-                        <p class="text-[11px] text-slate-500 mb-2.5">${tglFormatted}${rec.hp ? ' &bull; ' + escapeHtml(rec.hp) : ''}</p>
-                        <div class="flex flex-wrap gap-1.5 mb-2.5">${itemPills.join('')}</div>
-                        <p class="text-xs text-slate-600"><span class="font-semibold">Metode:</span> ${escapeHtml(rec.metode)}</p>
-                        ${rec.catatan ? `<p class="text-[11px] text-slate-500 mt-1 italic">Catatan: ${escapeHtml(rec.catatan)}</p>` : ''}
-                    </div>
-                    <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
-                        <select onchange="quickUpdateStatus('${rec.id}', this.value)" class="px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50/70 text-[11px] font-semibold text-slate-800 outline-none cursor-pointer">
-                            ${STATUS_LIST.map(st => `<option value="${st}" ${rec.status === st ? 'selected' : ''}>${st}</option>`).join('')}
-                        </select>
-                        <div class="flex items-center gap-1 shrink-0">
-                            <button type="button" onclick="openWhatsAppReply('${rec.id}')" title="Kirim Balasan WA" class="w-7 h-7 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-600 flex items-center justify-center"><i class="fa-brands fa-whatsapp text-xs"></i></button>
-                            <button type="button" onclick="printShippingLabel('${rec.id}')" title="Cetak Label Alamat" class="w-7 h-7 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 flex items-center justify-center"><i class="fa-solid fa-print text-xs"></i></button>
-                            <button type="button" onclick="printHandoverReceipt('${rec.id}')" title="Cetak Berita Acara Serah Terima" class="w-7 h-7 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 flex items-center justify-center"><i class="fa-solid fa-file-signature text-xs"></i></button>
-                            <button type="button" onclick="openQuickEditModal('${rec.id}')" title="Edit & Update Status" class="w-7 h-7 rounded-lg bg-primary-50 hover:bg-primary-100 text-primary-600 flex items-center justify-center"><i class="fa-solid fa-pen-to-square text-xs"></i></button>
-                            <button type="button" onclick="askDeleteOrder('${rec.id}')" title="Hapus" class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center"><i class="fa-regular fa-trash-can text-xs"></i></button>
-                        </div>
-                    </div>
-                `;
-                cardsWrapper.appendChild(card);
+                    `;
+                }).join('');
+            }
 
-                // Render Baris Tabel Penuh (Untuk Menu Rekap Pesanan Asesor)
-                const isChecked = selectedRowIds.has(rec.id);
-                const tr = document.createElement('tr');
-                tr.className = `hover:bg-slate-50/90 transition-colors ${isChecked ? 'bg-primary-50/40' : ''}`;
-                tr.innerHTML = `
-                    <td class="py-3 px-3">
-                        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleRowSelection('${rec.id}', this.checked)" class="w-4 h-4 rounded border-slate-300 text-primary-600 focus:ring-primary-500 cursor-pointer">
-                    </td>
-                    <td class="py-3 px-3 whitespace-nowrap">
-                        <button type="button" onclick="openQuickEditModal('${rec.id}')" class="px-2.5 py-1 rounded-md text-[11px] font-bold shadow-2xs ${getStatusBadgeClass(rec.status)}">
-                            ${escapeHtml(rec.status)}
-                        </button>
-                    </td>
-                    <td class="py-3 px-3 font-semibold text-slate-600 whitespace-nowrap">${shortId}</td>
-                    <td class="py-3 px-3 max-w-xs">
-                        <div class="flex flex-wrap gap-1">${itemPills.join('')}</div>
-                    </td>
-                    <td class="py-3 px-3">
-                        <div class="font-bold text-slate-900">${escapeHtml(rec.nama)}</div>
-                        <div class="text-[11px] text-slate-400">${escapeHtml(rec.hp || '-')}</div>
-                    </td>
-                    <td class="py-3 px-3 whitespace-nowrap text-slate-700 font-medium">${tglFormatted}</td>
-                    <td class="py-3 px-3 whitespace-nowrap font-bold text-primary-600">${totalEks} eks</td>
-                    <td class="py-3 px-3 whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold ${rec.metode === 'Mohon Kirim ke Alamat' ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-slate-100 text-slate-700'}">
-                            ${rec.metode === 'Mohon Kirim ke Alamat' ? '<i class="fa-solid fa-truck text-[10px]"></i> Kirim Alamat' : 'Ambil di LSP'}
-                        </span>
-                    </td>
-                    <td class="py-3 px-3 text-right whitespace-nowrap">
-                        <div class="inline-flex items-center gap-1">
-                            <button type="button" onclick="openWhatsAppReply('${rec.id}')" title="Balas WhatsApp" class="w-7 h-7 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-600 flex items-center justify-center"><i class="fa-brands fa-whatsapp text-xs"></i></button>
-                            <button type="button" onclick="openDetailModal('${rec.id}')" title="Lihat Detail" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center"><i class="fa-regular fa-eye text-xs"></i></button>
-                            <button type="button" onclick="printShippingLabel('${rec.id}')" title="Cetak Label Alamat" class="w-7 h-7 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 flex items-center justify-center"><i class="fa-solid fa-print text-xs"></i></button>
-                            <button type="button" onclick="printHandoverReceipt('${rec.id}')" title="Cetak Berita Acara" class="w-7 h-7 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 flex items-center justify-center"><i class="fa-solid fa-file-signature text-xs"></i></button>
-                            <button type="button" onclick="openQuickEditModal('${rec.id}')" title="Edit & Status" class="w-7 h-7 rounded-lg bg-primary-50 hover:bg-primary-100 text-primary-600 flex items-center justify-center"><i class="fa-solid fa-pen-to-square text-xs"></i></button>
-                            <button type="button" onclick="askDeleteOrder('${rec.id}')" title="Hapus" class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center"><i class="fa-regular fa-trash-can text-xs"></i></button>
-                        </div>
-                    </td>
-                `;
-                tableBody.appendChild(tr);
-            });
+            // Render Mode Tabel Penuh
+            if (tableBody) {
+                tableBody.innerHTML = list.map(rec => {
+                    const totalEks = getRecordTotalEks(rec);
+                    const checked = selectedRowIds.has(rec.id) ? 'checked' : '';
+                    const itemPills = [];
 
-            updateSelectedCountUI();
+                    MUK_ITEMS_MASTER.forEach(m => {
+                        const q = parseInt(rec.items?.[m.id], 10) || 0;
+                        if (q > 0) itemPills.push(`${escapeHtml(m.short)} (${q})`);
+                    });
+                    (rec.customItems || []).forEach(c => {
+                        const q = parseInt(c.qty, 10) || 0;
+                        if (q > 0) itemPills.push(`[${escapeHtml(c.sector || 'Sektor Lain')}] ${escapeHtml(c.name)} (${q})`);
+                    });
+
+                    return `
+                        <tr class="hover:bg-slate-50/80 transition-colors">
+                            <td class="py-3 px-3">
+                                <input type="checkbox" ${checked} onchange="toggleRowSelection('${escapeHtml(rec.id)}', this.checked)"
+                                    class="w-4 h-4 rounded border-slate-300 text-primary-600 focus:ring-primary-500 cursor-pointer">
+                            </td>
+                            <td class="py-3 px-3">
+                                <select onchange="quickChangeStatus('${escapeHtml(rec.id)}', this.value)"
+                                    class="text-[11px] font-bold px-2 py-1 rounded-lg border cursor-pointer outline-none ${getStatusBadgeClass(rec.status)}">
+                                    ${STATUS_LIST.map(st => `<option value="${st}" ${rec.status === st ? 'selected' : ''} class="bg-white text-slate-800">${st}</option>`).join('')}
+                                </select>
+                            </td>
+                            <td class="py-3 px-3 font-mono text-[11px] text-slate-500">#${escapeHtml(rec.id)}</td>
+                            <td class="py-3 px-3 max-w-xs">
+                                <div class="text-xs text-slate-800 font-medium leading-relaxed">${itemPills.join(', ')}</div>
+                                ${rec.catatan ? `<div class="text-[10px] text-slate-400 mt-0.5">Catatan: ${escapeHtml(rec.catatan)}</div>` : ''}
+                            </td>
+                            <td class="py-3 px-3">
+                                <div class="font-bold text-slate-900">${escapeHtml(rec.nama)}</div>
+                                <div class="text-[11px] text-slate-500">${escapeHtml(rec.hp || '-')}</div>
+                            </td>
+                            <td class="py-3 px-3 whitespace-nowrap text-slate-600">${formatTanggalDDMMMMYYYY(rec.tanggal)}</td>
+                            <td class="py-3 px-3 font-bold text-primary-600 whitespace-nowrap">${totalEks} eks</td>
+                            <td class="py-3 px-3 whitespace-nowrap">
+                                <span class="text-[11px] font-semibold ${rec.metode === 'Mohon Kirim ke Alamat' ? 'text-amber-700' : 'text-slate-700'}">
+                                    ${escapeHtml(rec.metode)}
+                                </span>
+                            </td>
+                            <td class="py-3 px-3 text-right whitespace-nowrap">
+                                <div class="inline-flex items-center gap-1">
+                                    <button type="button" onclick="openDetailModal('${escapeHtml(rec.id)}')" title="Detail" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"><i class="fa-regular fa-eye"></i></button>
+                                    <button type="button" onclick="editOrderRecord('${escapeHtml(rec.id)}')" title="Edit" class="p-1.5 rounded-lg bg-primary-50 hover:bg-primary-100 text-primary-700"><i class="fa-solid fa-pen"></i></button>
+                                    <button type="button" onclick="printShippingLabel('${escapeHtml(rec.id)}')" title="Cetak Label" class="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700"><i class="fa-solid fa-tag"></i></button>
+                                    <button type="button" onclick="printBeritaAcara('${escapeHtml(rec.id)}')" title="Cetak Berita Acara" class="p-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700"><i class="fa-solid fa-file-signature"></i></button>
+                                    <button type="button" onclick="openWhatsAppReply('${escapeHtml(rec.id)}')" title="Balas WA" class="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700"><i class="fa-brands fa-whatsapp"></i></button>
+                                    <button type="button" onclick="askDeleteOrder('${escapeHtml(rec.id)}')" title="Hapus" class="p-1.5 rounded-lg hover:bg-rose-50 text-rose-500"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            updateSelectedCounter();
         }
 
+        function quickChangeStatus(id, newStatus) {
+            const idx = orderRecords.findIndex(r => r.id === id);
+            if (idx === -1) return;
+            orderRecords[idx].status = newStatus;
+            saveOrdersToStorage();
+            pushRecordToGoogleSheet(orderRecords[idx]);
+            refreshDashboard();
+            showToast(`Status pesanan #${id} diubah ke "${newStatus}".`, 'success');
+        }
+
+        // Seleksi Baris & Aksi Massal
         function toggleRowSelection(id, checked) {
             if (checked) selectedRowIds.add(id);
             else selectedRowIds.delete(id);
-            updateSelectedCountUI();
+            updateSelectedCounter();
         }
 
         function toggleSelectAllRows(checked) {
-            const list = getFilteredOrders();
+            const list = getFilteredRecords();
             if (checked) list.forEach(r => selectedRowIds.add(r.id));
             else selectedRowIds.clear();
             renderOrdersList();
@@ -1949,85 +2314,37 @@
             renderOrdersList();
         }
 
-        function updateSelectedCountUI() {
-            const countEl = document.getElementById('selected-row-count');
-            if (countEl) countEl.textContent = selectedRowIds.size;
+        function updateSelectedCounter() {
+            const el = document.getElementById('selected-row-count');
+            if (el) el.textContent = selectedRowIds.size;
         }
 
         function applyBulkStatus(newStatus) {
             if (!newStatus) return;
             if (selectedRowIds.size === 0) {
-                showToast('Centang minimal 1 baris pesanan terlebih dahulu.', 'error');
+                showToast('Centang minimal 1 pesanan terlebih dahulu.', 'error');
                 return;
             }
+            let updated = 0;
             orderRecords.forEach(rec => {
                 if (selectedRowIds.has(rec.id)) {
                     rec.status = newStatus;
                     pushRecordToGoogleSheet(rec);
+                    updated++;
                 }
             });
             saveOrdersToStorage();
             refreshDashboard();
-            showToast(`Status ${selectedRowIds.size} pesanan diperbarui ke "${newStatus}".`, 'success');
+            showToast(`${updated} pesanan diperbarui ke status "${newStatus}".`, 'success');
         }
 
-        function quickUpdateStatus(id, newStatus) {
-            const rec = orderRecords.find(r => r.id === id);
-            if (!rec) return;
-            rec.status = newStatus;
-            saveOrdersToStorage();
-            pushRecordToGoogleSheet(rec);
-            refreshDashboard();
-            showToast(`Status ${rec.nama} diubah menjadi "${newStatus}".`, 'success');
-        }
-
-        // Modal Detail & Edit Cepat
-        function openDetailModal(id) {
-            const rec = orderRecords.find(r => r.id === id);
-            if (!rec) return;
-            const totalEks = calcRecordTotalEks(rec);
-            const itemLines = [];
-            MUK_ITEMS_MASTER.forEach(m => {
-                const q = parseInt(rec.items?.[m.id], 10) || 0;
-                if (q > 0) itemLines.push(`<li>${escapeHtml(m.name)}: <strong>${q} eks</strong></li>`);
-            });
-            (rec.customItems || []).forEach(c => {
-                const q = parseInt(c.qty, 10) || 0;
-                if (q > 0) itemLines.push(`<li>[${escapeHtml(c.sector || 'Sektor Lain')}] ${escapeHtml(c.name)}: <strong>${q} eks</strong></li>`);
-            });
-
-            document.getElementById('detail-modal-body').innerHTML = `
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                    <div><span class="text-slate-400">Nama Asesor:</span> <strong class="text-slate-900">${escapeHtml(rec.nama)}</strong></div>
-                    <div><span class="text-slate-400">No. HP / WA:</span> <strong>${escapeHtml(rec.hp || '-')}</strong></div>
-                    <div><span class="text-slate-400">Tanggal Catat:</span> <strong>${formatTanggalDDMMMMYYYY(rec.tanggal)}</strong></div>
-                    <div><span class="text-slate-400">Status Logistik:</span> <span class="px-2 py-0.5 rounded text-[11px] font-bold ${getStatusBadgeClass(rec.status)}">${escapeHtml(rec.status)}</span></div>
-                </div>
-                <div>
-                    <p class="font-bold text-slate-800 mb-1">Rincian Perangkat MUK (${totalEks} Eksemplar):</p>
-                    <ul class="list-disc pl-5 space-y-1">${itemLines.join('')}</ul>
-                </div>
-                <div class="p-3 rounded-xl bg-amber-50/60 border border-amber-200/80">
-                    <div class="font-bold text-slate-800 mb-1">Metode: ${escapeHtml(rec.metode)}</div>
-                    ${rec.alamat ? `<pre class="whitespace-pre-wrap font-sans text-xs text-slate-700">${escapeHtml(rec.alamat)}</pre>` : ''}
-                    ${rec.catatan ? `<div class="mt-2 pt-2 border-t border-amber-200/60 text-slate-600"><strong>Catatan:</strong> ${escapeHtml(rec.catatan)}</div>` : ''}
-                </div>
-            `;
-            document.getElementById('btn-detail-print-label').onclick = () => printShippingLabel(rec.id);
-            document.getElementById('btn-detail-print-bast').onclick = () => printHandoverReceipt(rec.id);
-            document.getElementById('detail-modal').classList.remove('hidden');
-        }
-
-        function closeDetailModal() {
-            document.getElementById('detail-modal').classList.add('hidden');
-        }
-
-        function openQuickEditModal(id) {
+        // Modal Edit Cepat
+        function editOrderRecord(id) {
             const rec = orderRecords.find(r => r.id === id);
             if (!rec) return;
 
             document.getElementById('edit-order-id').value = rec.id;
-            document.getElementById('quick-edit-id-badge').textContent = rec.id;
+            document.getElementById('quick-edit-id-badge').textContent = `#${rec.id}`;
             document.getElementById('quick-edit-status').value = rec.status || 'Menunggu Disiapkan';
             document.getElementById('quick-edit-tanggal').value = normalizedDateToISO(rec.tanggal);
             document.getElementById('quick-edit-nama').value = rec.nama || '';
@@ -2041,8 +2358,13 @@
                 quickEditQuantities[m.id] = parseInt(rec.items?.[m.id], 10) || 0;
             });
 
-            quickEditCustomItems = Array.isArray(rec.customItems) && rec.customItems.length > 0
-                ? rec.customItems.map((c, i) => ({ id: 'qe-c-' + i, sector: c.sector || 'Sektor Lain', name: c.name || '', qty: parseInt(c.qty, 10) || 0 }))
+            quickEditCustomItems = Array.isArray(rec.customItems)
+                ? rec.customItems.map((c, idx) => ({
+                    id: 'qe-c-' + Date.now() + '-' + idx,
+                    sector: c.sector || 'Sektor Lain',
+                    name: c.name || '',
+                    qty: parseInt(c.qty, 10) || 0
+                }))
                 : [];
 
             toggleQuickEditAlamat();
@@ -2056,60 +2378,67 @@
         }
 
         function toggleQuickEditAlamat() {
-            const metode = document.getElementById('quick-edit-metode').value;
+            const metode = document.getElementById('quick-edit-metode')?.value;
             const box = document.getElementById('quick-edit-alamat-box');
+            if (!box) return;
             if (metode === 'Mohon Kirim ke Alamat') box.classList.remove('hidden');
             else box.classList.add('hidden');
         }
 
         function renderQuickEditMukInputs() {
             const container = document.getElementById('quick-edit-muk-inputs');
-            container.innerHTML = '';
-            MUK_ITEMS_MASTER.forEach(m => {
-                const qty = quickEditQuantities[m.id] || 0;
-                const div = document.createElement('div');
-                div.className = 'flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200';
-                div.innerHTML = `
-                    <span class="text-xs font-medium text-slate-800 truncate">${escapeHtml(m.short)}</span>
-                    <input type="number" min="0" value="${qty}" oninput="quickEditQuantities['${m.id}'] = Math.max(0, parseInt(this.value, 10) || 0)"
-                        class="w-14 py-1 text-center bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900 outline-none">
+            if (!container) return;
+            container.innerHTML = MUK_ITEMS_MASTER.map(m => {
+                const q = quickEditQuantities[m.id] || 0;
+                return `
+                    <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70">
+                        <span class="text-xs font-medium text-slate-800 truncate">${escapeHtml(m.short)}</span>
+                        <input type="number" min="0" value="${q}"
+                            oninput="quickEditQuantities['${m.id}'] = Math.max(0, parseInt(this.value, 10) || 0)"
+                            class="w-14 py-1 text-center bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900 outline-none">
+                    </div>
                 `;
-                container.appendChild(div);
-            });
+            }).join('');
         }
 
         function renderQuickEditCustomInputs() {
             const container = document.getElementById('quick-edit-custom-inputs');
-            container.innerHTML = '';
-            quickEditCustomItems.forEach(c => {
-                const div = document.createElement('div');
-                div.className = 'flex items-center gap-2 p-2 rounded-xl bg-emerald-50/40 border border-emerald-200';
-                div.innerHTML = `
+            if (!container) return;
+            if (quickEditCustomItems.length === 0) {
+                container.innerHTML = `<p class="text-[11px] text-slate-400 italic">Tidak ada item custom Sektor Lain.</p>`;
+                return;
+            }
+            container.innerHTML = quickEditCustomItems.map(c => `
+                <div class="flex items-center gap-1.5">
                     <input type="text" value="${escapeHtml(c.name)}" placeholder="Nama item custom..."
-                        oninput="updateQuickEditCustomField('${c.id}', 'name', this.value)"
-                        class="flex-1 px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 outline-none">
+                        oninput="updateQuickEditCustom('${c.id}', 'name', this.value)"
+                        class="flex-1 px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs text-slate-900 outline-none">
                     <input type="number" min="0" value="${c.qty}"
-                        oninput="updateQuickEditCustomField('${c.id}', 'qty', this.value)"
-                        class="w-14 py-1 text-center bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900 outline-none">
-                    <button type="button" onclick="removeQuickEditCustomRow('${c.id}')" class="w-7 h-7 rounded-lg bg-red-50 text-red-600 flex items-center justify-center">
+                        oninput="updateQuickEditCustom('${c.id}', 'qty', this.value)"
+                        class="w-14 py-1.5 text-center bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold text-slate-900 outline-none">
+                    <button type="button" onclick="removeQuickEditCustom('${c.id}')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg">
                         <i class="fa-solid fa-xmark text-xs"></i>
                     </button>
-                `;
-                container.appendChild(div);
-            });
+                </div>
+            `).join('');
         }
 
         function addQuickEditCustomRow() {
-            quickEditCustomItems.push({ id: 'qe-c-' + Date.now() + '-' + Math.floor(Math.random() * 1000), sector: 'Sektor Lain', name: '', qty: 0 });
+            quickEditCustomItems.push({
+                id: 'qe-c-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                sector: 'Sektor Lain',
+                name: '',
+                qty: 0
+            });
             renderQuickEditCustomInputs();
         }
 
-        function removeQuickEditCustomRow(id) {
+        function removeQuickEditCustom(id) {
             quickEditCustomItems = quickEditCustomItems.filter(c => c.id !== id);
             renderQuickEditCustomInputs();
         }
 
-        function updateQuickEditCustomField(id, field, val) {
+        function updateQuickEditCustom(id, field, val) {
             const item = quickEditCustomItems.find(c => c.id === id);
             if (!item) return;
             if (field === 'qty') item.qty = Math.max(0, parseInt(val, 10) || 0);
@@ -2134,15 +2463,17 @@
 
             const customClean = quickEditCustomItems
                 .filter(c => c.name.trim() !== '' && (parseInt(c.qty, 10) || 0) > 0)
-                .map(c => ({ sector: c.sector || 'Sektor Lain', name: c.name.trim(), qty: parseInt(c.qty, 10) || 0 }));
+                .map(c => ({ sector: c.sector || 'Sektor Lain', name: c.name.trim(), qty: parseInt(c.qty, 10) }));
             customClean.forEach(c => { totalEks += c.qty; });
 
-            if (totalEks === 0) {
-                showToast('Minimal harus ada 1 item MUK dengan jumlah > 0.', 'error');
+            if (totalEks <= 0) {
+                showToast('Minimal harus ada 1 item MUK dengan jumlah lebih dari 0.', 'error');
                 return;
             }
 
             const metode = document.getElementById('quick-edit-metode').value;
+            const alamat = metode === 'Mohon Kirim ke Alamat' ? document.getElementById('quick-edit-alamat').value.trim() : '';
+
             const updatedObj = {
                 ...orderRecords[idx],
                 tanggal: normalizedDateToISO(document.getElementById('quick-edit-tanggal').value),
@@ -2151,7 +2482,7 @@
                 items: itemsClean,
                 customItems: customClean,
                 metode,
-                alamat: metode === 'Mohon Kirim ke Alamat' ? document.getElementById('quick-edit-alamat').value.trim() : '',
+                alamat,
                 status: document.getElementById('quick-edit-status').value,
                 catatan: document.getElementById('quick-edit-catatan').value.trim()
             };
@@ -2161,7 +2492,7 @@
             pushRecordToGoogleSheet(updatedObj);
             closeQuickEditModal();
             refreshDashboard();
-            showToast('Perubahan pesanan berhasil disimpan!', 'success');
+            showToast(`Perubahan pesanan #${id} berhasil disimpan!`, 'success');
         }
 
         // Hapus Pesanan
@@ -2184,189 +2515,260 @@
             deleteRecordFromGoogleSheet(targetId);
             closeDeleteModal();
             refreshDashboard();
-            showToast('Catatan pesanan telah dihapus.', 'info');
+            showToast(`Pesanan #${targetId} telah dihapus.`, 'info');
         }
 
-        // Template Balasan WhatsApp Otomatis Sesuai Status
+        // Detail Modal & Template Balasan WA Otomatis
+        function openDetailModal(id) {
+            const rec = orderRecords.find(r => r.id === id);
+            if (!rec) return;
+
+            const body = document.getElementById('detail-modal-body');
+            const rows = [];
+            MUK_ITEMS_MASTER.forEach(m => {
+                const q = parseInt(rec.items?.[m.id], 10) || 0;
+                if (q > 0) rows.push(`<li class="flex justify-between py-1 border-b border-slate-100"><span>${escapeHtml(m.name)}</span><strong>${q} eks</strong></li>`);
+            });
+            (rec.customItems || []).forEach(c => {
+                const q = parseInt(c.qty, 10) || 0;
+                if (q > 0) rows.push(`<li class="flex justify-between py-1 border-b border-slate-100"><span>[${escapeHtml(c.sector || 'Sektor Lain')}] ${escapeHtml(c.name)}</span><strong>${q} eks</strong></li>`);
+            });
+
+            body.innerHTML = `
+                <div class="grid grid-cols-2 gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div><span class="text-slate-400 block">ID Pesanan</span><strong>#${escapeHtml(rec.id)}</strong></div>
+                    <div><span class="text-slate-400 block">Tanggal</span><strong>${formatTanggalDDMMMMYYYY(rec.tanggal)}</strong></div>
+                    <div><span class="text-slate-400 block">Asesor Pemohon</span><strong>${escapeHtml(rec.nama)}</strong></div>
+                    <div><span class="text-slate-400 block">No. HP / WA</span><strong>${escapeHtml(rec.hp || '-')}</strong></div>
+                </div>
+                <div>
+                    <span class="font-bold text-slate-800 block mb-1">Rincian Item (${getRecordTotalEks(rec)} Eksemplar):</span>
+                    <ul class="space-y-0.5">${rows.join('')}</ul>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+                    <div><span class="text-slate-400">Status:</span> <strong>${escapeHtml(rec.status)}</strong></div>
+                    <div><span class="text-slate-400">Metode:</span> <strong>${escapeHtml(rec.metode)}</strong></div>
+                    ${rec.alamat ? `<div class="whitespace-pre-line pt-1 text-slate-700">${escapeHtml(rec.alamat)}</div>` : ''}
+                    ${rec.catatan ? `<div class="pt-1 text-slate-600"><span class="text-slate-400">Catatan / Resi:</span> ${escapeHtml(rec.catatan)}</div>` : ''}
+                </div>
+            `;
+
+            document.getElementById('btn-detail-print-label').onclick = () => printShippingLabel(rec.id);
+            document.getElementById('btn-detail-print-bast').onclick = () => printBeritaAcara(rec.id);
+            document.getElementById('detail-modal').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
         function openWhatsAppReply(id) {
             const rec = orderRecords.find(r => r.id === id);
             if (!rec) return;
 
-            let phone = (rec.hp || '').replace(/[^0-9]/g, '');
+            let phone = String(rec.hp || '').replace(/\D/g, '');
             if (phone.startsWith('0')) phone = '62' + phone.slice(1);
             if (!phone) {
-                showToast('Nomor HP/WA asesor belum diisi pada pesanan ini.', 'error');
+                showToast('Nomor HP/WA asesor belum tercatat pada pesanan ini.', 'error');
                 return;
             }
 
-            const rincian = [];
+            const itemSummary = [];
             MUK_ITEMS_MASTER.forEach(m => {
                 const q = parseInt(rec.items?.[m.id], 10) || 0;
-                if (q > 0) rincian.push(`• ${m.name}: ${q} eks`);
+                if (q > 0) itemSummary.push(`- ${m.name} (${q} eks)`);
             });
             (rec.customItems || []).forEach(c => {
                 const q = parseInt(c.qty, 10) || 0;
-                if (q > 0) rincian.push(`• [${c.sector || 'Sektor Lain'}] ${c.name}: ${q} eks`);
+                if (q > 0) itemSummary.push(`- [${c.sector || 'Sektor Lain'}] ${c.name} (${q} eks)`);
             });
 
-            let statusInfo = '';
+            let statusNotice = '';
             if (rec.status === 'Siap Diambil di LSP') {
-                statusInfo = `Permohonan stok MUK Anda sudah *SIAP DIAMBIL* di Kantor LSP.`;
+                statusNotice = `Permohonan stok MUK Anda sudah *SIAP DIAMBIL* di Kantor LSP.`;
             } else if (rec.status === 'Sudah Dikirim (Kurir)') {
-                statusInfo = `Permohonan stok MUK Anda *SUDAH DIKIRIM* via ekspedisi.${rec.catatan ? `\n*Info Pengiriman / Resi:* ${rec.catatan}` : ''}`;
+                statusNotice = `Paket stok MUK Anda *SUDAH DIKIRIM* melalui kurir.${rec.catatan ? `\nInfo Pengiriman / Resi: *${rec.catatan}*` : ''}`;
             } else if (rec.status === 'Sedang Dicetak / Packing') {
-                statusInfo = `Permohonan stok MUK Anda saat ini sedang dalam tahap *PENCETAKAN & PACKING* oleh tim logistik LSP.`;
+                statusNotice = `Permohonan stok MUK Anda saat ini sedang dalam tahap *PENCETAKAN / PACKING* oleh tim logistik LSP.`;
             } else if (rec.status === 'Selesai Diambil') {
-                statusInfo = `Terima kasih, dokumen MUK telah tercatat *SELESAI DIAMBIL*.`;
+                statusNotice = `Terima kasih, dokumen stok MUK Anda telah tercatat *SELESAI DIAMBIL / DITERIMA*.`;
             } else {
-                statusInfo = `Permohonan stok MUK Anda telah kami terima dan berstatus *MENUNGGU DISIAPKAN*.`;
+                statusNotice = `Permohonan stok MUK Anda telah kami terima dan berstatus *${rec.status}*.`;
             }
 
-            const msg = `Halo Bapak/Ibu *${rec.nama}*,\n\n${statusInfo}\n\n*Rincian Perangkat MUK (${calcRecordTotalEks(rec)} eks):*\n${rincian.join('\n')}\n\nSalam Kompeten,\n*Admin Logistik LSP Ratu Kompetensi Indonesia*`;
+            let msg = `Halo Bapak/Ibu *${rec.nama}*,\n\n`;
+            msg += `${statusNotice}\n\n`;
+            msg += `*Rincian Pesanan (#${rec.id}):*\n${itemSummary.join('\n')}\n\n`;
+            msg += `Salam Kompeten,\n*Admin Logistik LSP*`;
+
             window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
         }
 
-        // Cetak Label Pengiriman Paket (Sesuai Format PAKET KIRIM.pdf)
+        // Cetak Label Pengiriman Paket (PAKET KIRIM)
         function printShippingLabel(id) {
             const rec = orderRecords.find(r => r.id === id);
             if (!rec) return;
 
-            const totalEks = calcRecordTotalEks(rec);
-            const rowsHtml = [];
+            const itemLines = [];
             MUK_ITEMS_MASTER.forEach(m => {
                 const q = parseInt(rec.items?.[m.id], 10) || 0;
-                if (q > 0) rowsHtml.push(`<tr><td style="padding:5px 8px;border:1px solid #cbd5e1;">${escapeHtml(m.name)}</td><td style="padding:5px 8px;border:1px solid #cbd5e1;text-align:right;font-weight:700;">${q} eks</td></tr>`);
+                if (q > 0) itemLines.push(`${escapeHtml(m.name)} (${q} eks)`);
             });
             (rec.customItems || []).forEach(c => {
                 const q = parseInt(c.qty, 10) || 0;
-                if (q > 0) rowsHtml.push(`<tr><td style="padding:5px 8px;border:1px solid #cbd5e1;">[${escapeHtml(c.sector || 'Sektor Lain')}] ${escapeHtml(c.name)}</td><td style="padding:5px 8px;border:1px solid #cbd5e1;text-align:right;font-weight:700;">${q} eks</td></tr>`);
+                if (q > 0) itemLines.push(`[${escapeHtml(c.sector || 'Sektor Lain')}] ${escapeHtml(c.name)} (${q} eks)`);
             });
 
-            const alamatHtml = rec.alamat
-                ? escapeHtml(rec.alamat).replace(/\n/g, '<br>')
-                : `<strong>PENERIMA :</strong> ${escapeHtml(rec.nama)}<br><strong>Metode :</strong> ${escapeHtml(rec.metode)}<br><strong>Tlp/Hp :</strong> ${escapeHtml(rec.hp || '-')}`;
+            const win = window.open('', '_blank', 'width=800,height=650');
+            if (!win) {
+                showToast('Pop-up diblokir browser. Izinkan pop-up untuk mencetak label.', 'error');
+                return;
+            }
 
-            const win = window.open('', '_blank', 'width=900,height=720');
-            win.document.write(`<!DOCTYPE html><html><head><title>PAKET KIRIM - ${escapeHtml(rec.nama)}</title>
-                <style>
-                    body { font-family: Arial, Helvetica, sans-serif; margin: 20px; color: #0f172a; }
-                    .label-box { border: 3px solid #0f172a; padding: 18px; max-width: 780px; margin: auto; }
-                    .top-grid { display: flex; justify-content: space-between; gap: 16px; border-bottom: 2px solid #0f172a; padding-bottom: 14px; }
-                    .sender { flex: 1; font-size: 12px; line-height: 1.5; }
-                    .fragile { border: 3px solid #dc2626; color: #dc2626; padding: 10px 14px; text-align: center; font-weight: 900; min-width: 210px; }
-                    .recipient { margin-top: 14px; padding: 14px; border: 2px solid #0f172a; background: #f8fafc; font-size: 14px; line-height: 1.6; }
-                    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; }
-                    .footer-bar { margin-top: 14px; padding-top: 10px; border-top: 2px solid #0f172a; display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
-                    .dok-negara { border: 2px solid #dc2626; color: #dc2626; font-weight: 900; padding: 4px 10px; letter-spacing: 1px; }
-                    @media print { body { margin: 0; } }
-                </style></head><body>
-                <div class="label-box">
-                    <div class="top-grid">
-                        <div class="sender">
-                            <div style="font-weight:900;font-size:13px;text-decoration:underline;">PENGIRIM:</div>
-                            <div style="font-weight:800;margin-top:4px;">LSP Pekerja Domestik Ratu Kompetensi Indonesia</div>
-                            <div style="font-weight:800;">LSP INSTRUKTUR Ratu Kompetensi Indonesia</div>
-                            <div style="margin-top:4px;font-weight:700;">LSP RATU KOMPETENSI INDONESIA</div>
-                            <div>Telp/WA: 082241714511 / 087781088466 / 0813-8832-6646</div>
+            win.document.write(`
+                <!DOCTYPE html>
+                <html lang="id">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Label Pengiriman - ${escapeHtml(rec.nama)}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 24px; color: #111; }
+                        .label-box { border: 2px solid #000; border-radius: 10px; padding: 20px; max-width: 620px; margin: 0 auto; }
+                        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #000; padding-bottom: 12px; margin-bottom: 14px; }
+                        .badge { background: #000; color: #fff; font-weight: bold; padding: 6px 12px; font-size: 14px; letter-spacing: 1px; }
+                        .section-title { font-size: 11px; text-transform: uppercase; color: #555; font-weight: bold; margin-bottom: 4px; }
+                        .recipient { font-size: 15px; line-height: 1.5; white-space: pre-line; border: 1px dashed #666; padding: 12px; border-radius: 6px; margin-bottom: 14px; }
+                        .items { font-size: 13px; line-height: 1.5; }
+                        .footer { margin-top: 16px; padding-top: 10px; border-top: 1px solid #ccc; font-size: 11px; display: flex; justify-content: space-between; }
+                        @media print { body { padding: 0; } }
+                    </style>
+                </head>
+                <body>
+                    <div class="label-box">
+                        <div class="header">
+                            <div>
+                                <div style="font-weight:bold; font-size:16px;">LOGISTIK MUK &mdash; LSP</div>
+                                <div style="font-size:12px; color:#444;">Pengirim: Bagian Administrasi & Logistik LSP</div>
+                            </div>
+                            <div class="badge">PAKET KIRIM</div>
                         </div>
-                        <div class="fragile">
-                            <div style="font-size:20px;letter-spacing:1px;">FRAGILE</div>
-                            <div style="font-size:13px;margin:2px 0;">DO NOT FOLD</div>
-                            <div style="font-size:11px;color:#0f172a;margin-top:4px;">LOGISTIK STOK MUK LSP<br>JANGAN DILIPAT / DITEKUK</div>
+                        <div class="section-title">Kepada Yth. Penerima:</div>
+                        <div class="recipient">${escapeHtml(rec.alamat || `PENERIMA: ${rec.nama}\nTelp/HP: ${rec.hp || '-'}`)}</div>
+                        <div class="section-title">Isi Paket (${getRecordTotalEks(rec)} Eksemplar):</div>
+                        <div class="items">${itemLines.join(' &bull; ')}</div>
+                        <div class="footer">
+                            <span>No. Order: #${escapeHtml(rec.id)}</span>
+                            <span>Tanggal: ${formatTanggalDDMMMMYYYY(rec.tanggal)}</span>
                         </div>
                     </div>
-                    <div style="text-align:center;font-weight:900;font-size:18px;letter-spacing:2px;margin-top:12px;">PAKET KIRIM</div>
-                    <div class="recipient">
-                        <div style="font-size:11px;font-weight:800;color:#475569;margin-bottom:4px;">KEPADA / TUJUAN PENERIMA:</div>
-                        ${alamatHtml}
-                    </div>
-                    <div style="margin-top:14px;">
-                        <div style="font-size:12px;font-weight:800;">ISI PAKET / RINCIAN PERANGKAT MUK (${totalEks} EKSEMPLAR):</div>
-                        <table>${rowsHtml.join('')}</table>
-                        ${rec.catatan ? `<div style="margin-top:8px;font-size:12px;"><strong>Catatan:</strong> ${escapeHtml(rec.catatan)}</div>` : ''}
-                    </div>
-                    <div class="footer-bar">
-                        <span class="dok-negara">DOKUMEN NEGARA</span>
-                        <span>Pengirim: Admin Logistik LSP (WA: 0813-8832-6646) &bull; Tgl: ${formatTanggalDDMMMMYYYY(rec.tanggal)}</span>
-                    </div>
-                </div>
-                <script>window.onload = function() { window.print(); };<\/script>
-            </body></html>`);
+                    <script>window.onload = function() { window.print(); };<\/script>
+                </body>
+                </html>
+            `);
             win.document.close();
         }
 
         // Cetak Berita Acara Serah Terima Dokumen (BAST)
-        function printHandoverReceipt(id) {
+        function printBeritaAcara(id) {
             const rec = orderRecords.find(r => r.id === id);
             if (!rec) return;
 
-            const totalEks = calcRecordTotalEks(rec);
             const rows = [];
             let no = 1;
             MUK_ITEMS_MASTER.forEach(m => {
                 const q = parseInt(rec.items?.[m.id], 10) || 0;
                 if (q > 0) {
-                    rows.push(`<tr><td style="border:1px solid #334155;padding:6px;text-align:center;">${no++}</td><td style="border:1px solid #334155;padding:6px;">${escapeHtml(m.name)}</td><td style="border:1px solid #334155;padding:6px;text-align:center;font-weight:700;">${q} Eksemplar</td></tr>`);
+                    rows.push(`<tr><td style="text-align:center;">${no++}</td><td>${escapeHtml(m.name)}</td><td style="text-align:center;">${q} Eksemplar</td></tr>`);
                 }
             });
             (rec.customItems || []).forEach(c => {
                 const q = parseInt(c.qty, 10) || 0;
                 if (q > 0) {
-                    rows.push(`<tr><td style="border:1px solid #334155;padding:6px;text-align:center;">${no++}</td><td style="border:1px solid #334155;padding:6px;">[${escapeHtml(c.sector || 'Sektor Lain')}] ${escapeHtml(c.name)}</td><td style="border:1px solid #334155;padding:6px;text-align:center;font-weight:700;">${q} Eksemplar</td></tr>`);
+                    rows.push(`<tr><td style="text-align:center;">${no++}</td><td>[${escapeHtml(c.sector || 'Sektor Lain')}] ${escapeHtml(c.name)}</td><td style="text-align:center;">${q} Eksemplar</td></tr>`);
                 }
             });
 
             const win = window.open('', '_blank', 'width=850,height=750');
-            win.document.write(`<!DOCTYPE html><html><head><title>Berita Acara Serah Terima MUK - ${escapeHtml(rec.nama)}</title>
-                <style>
-                    body { font-family: Arial, Helvetica, sans-serif; margin: 28px; color: #0f172a; font-size: 13px; line-height: 1.5; }
-                    .header { text-align: center; border-bottom: 3px double #0f172a; padding-bottom: 10px; margin-bottom: 18px; }
-                    table { width: 100%; border-collapse: collapse; margin: 14px 0; }
-                    th { background: #f1f5f9; border: 1px solid #334155; padding: 7px; }
-                    .sign-grid { display: flex; justify-content: space-between; margin-top: 36px; text-align: center; }
-                    .sign-col { width: 42%; }
-                </style></head><body>
-                <div class="header">
-                    <div style="font-size:16px;font-weight:800;">LSP RATU KOMPETENSI INDONESIA</div>
-                    <div style="font-size:12px;">Bagian Administrasi & Logistik Materi Uji Kompetensi (MUK)</div>
-                </div>
-                <div style="text-align:center;font-weight:800;font-size:15px;text-decoration:underline;margin-bottom:14px;">BERITA ACARA SERAH TERIMA DOKUMEN MUK</div>
-                <p>Pada hari ini, tanggal <strong>${formatTanggalDDMMMMYYYY(rec.tanggal)}</strong>, telah dilakukan serah terima perangkat Materi Uji Kompetensi (MUK) dan dokumen uji kompetensi dengan rincian sebagai berikut:</p>
-                <div style="margin:10px 0;">
-                    <div><strong>Nama Asesor Penerima:</strong> ${escapeHtml(rec.nama)}</div>
-                    <div><strong>No. HP / WhatsApp:</strong> ${escapeHtml(rec.hp || '-')}</div>
-                    <div><strong>Metode Penyerahan:</strong> ${escapeHtml(rec.metode)}</div>
-                </div>
-                <table>
-                    <thead><tr><th style="width:45px;">No</th><th>Nama Perangkat MUK / Dokumen</th><th style="width:140px;">Jumlah</th></tr></thead>
-                    <tbody>
-                        ${rows.join('')}
-                        <tr><td colspan="2" style="border:1px solid #334155;padding:7px;text-align:right;font-weight:800;">TOTAL KESELURUHAN</td><td style="border:1px solid #334155;padding:7px;text-align:center;font-weight:800;">${totalEks} Eksemplar</td></tr>
-                    </tbody>
-                </table>
-                <p>Demikian berita acara serah terima ini dibuat untuk dipergunakan sebagaimana mestinya dalam pelaksanaan uji kompetensi.</p>
-                <div class="sign-grid">
-                    <div class="sign-col">
-                        <div>Yang Menyerahkan,</div>
-                        <div style="font-weight:700;">Admin Logistik LSP</div>
-                        <div style="height:65px;"></div>
-                        <div>( ........................................ )</div>
+            if (!win) {
+                showToast('Pop-up diblokir browser. Izinkan pop-up untuk mencetak Berita Acara.', 'error');
+                return;
+            }
+
+            win.document.write(`
+                <!DOCTYPE html>
+                <html lang="id">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Berita Acara Serah Terima MUK - ${escapeHtml(rec.nama)}</title>
+                    <style>
+                        body { font-family: 'Times New Roman', Times, serif; padding: 32px; color: #111; line-height: 1.5; }
+                        .kop { text-align: center; border-bottom: 3px double #000; padding-bottom: 10px; margin-bottom: 20px; }
+                        .kop h2 { margin: 0; font-size: 18px; text-transform: uppercase; }
+                        .kop p { margin: 2px 0 0; font-size: 12px; }
+                        .title { text-align: center; margin-bottom: 18px; }
+                        .title h3 { margin: 0; text-decoration: underline; font-size: 15px; }
+                        .title span { font-size: 12px; }
+                        table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
+                        th, td { border: 1px solid #000; padding: 7px 10px; }
+                        th { background: #f2f2f2; }
+                        .ttd { width: 100%; margin-top: 36px; display: flex; justify-content: space-between; text-align: center; font-size: 13px; }
+                        .ttd div { width: 42%; }
+                    </style>
+                </head>
+                <body>
+                    <div class="kop">
+                        <h2>LEMBAGA SERTIFIKASI PROFESI (LSP)</h2>
+                        <p>Berita Acara Serah Terima Materi Uji Kompetensi (MUK) & Dokumen Administrasi</p>
                     </div>
-                    <div class="sign-col">
-                        <div>Yang Menerima,</div>
-                        <div style="font-weight:700;">Asesor Kompetensi</div>
-                        <div style="height:65px;"></div>
-                        <div>( <strong>${escapeHtml(rec.nama)}</strong> )</div>
+                    <div class="title">
+                        <h3>BERITA ACARA SERAH TERIMA DOKUMEN MUK</h3>
+                        <span>Nomor: BAST/${escapeHtml(rec.id)}</span>
                     </div>
-                </div>
-                <script>window.onload = function() { window.print(); };<\/script>
-            </body></html>`);
+                    <p style="font-size:13px;">Pada tanggal <strong>${formatTanggalDDMMMMYYYY(rec.tanggal)}</strong>, telah dilakukan serah terima perangkat Materi Uji Kompetensi (MUK) dari Bagian Logistik LSP kepada Asesor Kompetensi:</p>
+                    <table style="border:none; margin:8px 0;">
+                        <tr><td style="border:none; width:160px; padding:2px 0;">Nama Asesor</td><td style="border:none; padding:2px 0;">: <strong>${escapeHtml(rec.nama)}</strong></td></tr>
+                        <tr><td style="border:none; padding:2px 0;">No. HP / WA</td><td style="border:none; padding:2px 0;">: ${escapeHtml(rec.hp || '-')}</td></tr>
+                        <tr><td style="border:none; padding:2px 0;">Metode Penyerahan</td><td style="border:none; padding:2px 0;">: ${escapeHtml(rec.metode)}</td></tr>
+                    </table>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width:45px;">No</th>
+                                <th>Nama Perangkat MUK / Dokumen</th>
+                                <th style="width:140px;">Jumlah</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rows.join('')}
+                            <tr>
+                                <th colspan="2" style="text-align:right;">Total Keseluruhan</th>
+                                <th>${getRecordTotalEks(rec)} Eksemplar</th>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="font-size:13px;">Demikian Berita Acara Serah Terima ini dibuat untuk dipergunakan sebagaimana mestinya.</p>
+                    <div class="ttd">
+                        <div>
+                            <p>Pihak Pertama,<br>Admin / Logistik LSP</p>
+                            <br><br><br>
+                            <p>( ........................................ )</p>
+                        </div>
+                        <div>
+                            <p>Pihak Kedua,<br>Asesor Penerima</p>
+                            <br><br><br>
+                            <p><strong>( ${escapeHtml(rec.nama)} )</strong></p>
+                        </div>
+                    </div>
+                    <script>window.onload = function() { window.print(); };<\/script>
+                </body>
+                </html>
+            `);
             win.document.close();
         }
 
-        // Cetak Daftar List Pesanan (A4 Landscape)
+        // Cetak List Pesanan Resmi (Mendukung Filter Aktif / Baris Terpilih)
         function printOrderList() {
-            let list = getFilteredOrders();
+            let list = getFilteredRecords();
             if (selectedRowIds.size > 0) {
                 list = list.filter(r => selectedRowIds.has(r.id));
             }
@@ -2376,88 +2778,127 @@
             }
 
             const itemTotals = {};
-            const customTotals = {};
             MUK_ITEMS_MASTER.forEach(m => { itemTotals[m.id] = 0; });
-            let grandTotal = 0;
+            const customTotals = {};
+            let grandTotalEks = 0;
 
-            const rowsHtml = list.map((rec, i) => {
-                const total = calcRecordTotalEks(rec);
-                grandTotal += total;
-                MUK_ITEMS_MASTER.forEach(m => { itemTotals[m.id] += parseInt(rec.items?.[m.id], 10) || 0; });
-                (rec.customItems || []).forEach(c => {
-                    const q = parseInt(c.qty, 10) || 0;
-                    if (q > 0 && c.name) {
-                        const key = `[${c.sector || 'Sektor Lain'}] ${c.name.trim()}`;
-                        customTotals[key] = (customTotals[key] || 0) + q;
+            const rowsHtml = list.map((rec, idx) => {
+                const details = [];
+                MUK_ITEMS_MASTER.forEach(m => {
+                    const q = parseInt(rec.items?.[m.id], 10) || 0;
+                    if (q > 0) {
+                        itemTotals[m.id] += q;
+                        details.push(`${escapeHtml(m.short)}: <strong>${q}</strong>`);
                     }
                 });
-                return `<tr>
-                    <td style="border:1px solid #334155;padding:6px;text-align:center;">&#9744;</td>
-                    <td style="border:1px solid #334155;padding:6px;text-align:center;">${i + 1}</td>
-                    <td style="border:1px solid #334155;padding:6px;white-space:nowrap;">${formatTanggalDDMMMMYYYY(rec.tanggal)}</td>
-                    <td style="border:1px solid #334155;padding:6px;"><strong>${escapeHtml(rec.nama)}</strong><br><span style="font-size:10px;">${escapeHtml(rec.hp || '-')}</span></td>
-                    <td style="border:1px solid #334155;padding:6px;">${escapeHtml(getRecordSubjectSummary(rec))}</td>
-                    <td style="border:1px solid #334155;padding:6px;text-align:center;font-weight:700;">${total} eks</td>
-                    <td style="border:1px solid #334155;padding:6px;">${escapeHtml(rec.metode)}</td>
-                    <td style="border:1px solid #334155;padding:6px;">${escapeHtml(rec.status)}</td>
-                </tr>`;
+                (rec.customItems || []).forEach(c => {
+                    const q = parseInt(c.qty, 10) || 0;
+                    if (q > 0) {
+                        const key = `[${c.sector || 'Sektor Lain'}] ${c.name}`;
+                        customTotals[key] = (customTotals[key] || 0) + q;
+                        details.push(`${escapeHtml(key)}: <strong>${q}</strong>`);
+                    }
+                });
+                const totalRow = getRecordTotalEks(rec);
+                grandTotalEks += totalRow;
+
+                return `
+                    <tr>
+                        <td style="text-align:center;">${idx + 1}</td>
+                        <td style="text-align:center; font-size:15px;">&#9744;</td>
+                        <td>${formatTanggalDDMMMMYYYY(rec.tanggal)}</td>
+                        <td><strong>${escapeHtml(rec.nama)}</strong><br><span style="font-size:10px; color:#555;">${escapeHtml(rec.hp || '-')}</span></td>
+                        <td>${details.join(', ')}</td>
+                        <td style="text-align:center;"><strong>${totalRow}</strong></td>
+                        <td>${escapeHtml(rec.metode)}${rec.alamat ? `<br><span style="font-size:10px; color:#444;">${escapeHtml(rec.alamat)}</span>` : ''}</td>
+                        <td>${escapeHtml(rec.status)}</td>
+                    </tr>
+                `;
             }).join('');
 
-            const summaryBadgesList = MUK_ITEMS_MASTER
+            const summaryItems = MUK_ITEMS_MASTER
                 .filter(m => itemTotals[m.id] > 0)
-                .map(m => `<span style="display:inline-block;border:1px solid #334155;padding:4px 8px;margin:2px;font-size:11px;">${escapeHtml(m.name)}: <strong>${itemTotals[m.id]} eks</strong></span>`);
-
-            Object.entries(customTotals).forEach(([label, qty]) => {
-                summaryBadgesList.push(`<span style="display:inline-block;border:1px solid #059669;background:#ecfdf5;padding:4px 8px;margin:2px;font-size:11px;">${escapeHtml(label)}: <strong>${qty} eks</strong></span>`);
+                .map(m => `${escapeHtml(m.name)}: <strong>${itemTotals[m.id]} eks</strong>`);
+            Object.keys(customTotals).forEach(k => {
+                summaryItems.push(`${escapeHtml(k)}: <strong>${customTotals[k]} eks</strong>`);
             });
 
-            const summaryBadges = summaryBadgesList.join('');
-
             const win = window.open('', '_blank', 'width=1050,height=750');
-            win.document.write(`<!DOCTYPE html><html><head><title>Daftar List Pesanan MUK LSP</title>
-                <style>
-                    @page { size: A4 landscape; margin: 14mm; }
-                    body { font-family: Arial, Helvetica, sans-serif; color: #0f172a; font-size: 12px; }
-                    .top-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 12px; }
-                    table { width: 100%; border-collapse: collapse; }
-                    th { background: #f1f5f9; border: 1px solid #334155; padding: 7px 6px; text-align: left; font-size: 11px; }
-                    td { font-size: 11px; vertical-align: top; }
-                </style></head><body>
-                <div class="top-header">
-                    <div>
-                        <div style="font-size:15px;font-weight:800;">DAFTAR LIST PESANAN STOK MUK & DOKUMEN LSP</div>
-                        <div style="font-size:11px;color:#475569;">LSP Ratu Kompetensi Indonesia &bull; Total: ${list.length} Pesanan (${grandTotal} Eksemplar)</div>
+            if (!win) {
+                showToast('Pop-up diblokir browser. Izinkan pop-up untuk mencetak list pesanan.', 'error');
+                return;
+            }
+
+            win.document.write(`
+                <!DOCTYPE html>
+                <html lang="id">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Daftar List Pesanan Stok MUK LSP</title>
+                    <style>
+                        @page { size: A4 landscape; margin: 14mm; }
+                        body { font-family: Arial, sans-serif; color: #111; font-size: 11px; }
+                        .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #111; padding-bottom: 8px; margin-bottom: 12px; }
+                        .header h2 { margin: 0; font-size: 16px; }
+                        table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+                        th, td { border: 1px solid #444; padding: 6px 8px; vertical-align: top; }
+                        th { background: #f1f5f9; font-weight: bold; text-align: left; }
+                        .summary-box { border: 1px solid #444; background: #f8fafc; padding: 10px; border-radius: 6px; margin-bottom: 18px; }
+                        .signs { display: flex; justify-content: space-between; margin-top: 24px; text-align: center; }
+                        .signs div { width: 220px; }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <div>
+                            <h2>DAFTAR LIST PERMOHONAN & PENYIAPAN STOK MUK LSP</h2>
+                            <div>Dicetak pada: ${formatTanggalDDMMMMYYYY(getTodayLocalISO())} &bull; Total: ${list.length} Pesanan (${grandTotalEks} Eksemplar)</div>
+                        </div>
+                        <div style="font-weight:bold;">DOKUMEN LOGISTIK LSP</div>
                     </div>
-                    <div style="text-align:right;font-size:11px;">Dicetak: ${formatTanggalDDMMMMYYYY(getTodayLocalISO())}</div>
-                </div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th style="width:28px;text-align:center;">Cek</th>
-                            <th style="width:32px;text-align:center;">No</th>
-                            <th style="width:115px;">Tanggal</th>
-                            <th style="width:160px;">Nama Asesor</th>
-                            <th>Rincian Kebutuhan Stok MUK</th>
-                            <th style="width:75px;text-align:center;">Total</th>
-                            <th style="width:120px;">Metode</th>
-                            <th style="width:120px;">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>${rowsHtml}</tbody>
-                </table>
-                <div style="margin-top:12px;">
-                    <strong>Akumulasi Kebutuhan Item MUK:</strong><br>${summaryBadges}
-                </div>
-                <script>window.onload = function() { window.print(); };<\/script>
-            </body></html>`);
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width:28px; text-align:center;">No</th>
+                                <th style="width:32px; text-align:center;">Cek</th>
+                                <th style="width:95px;">Tanggal</th>
+                                <th style="width:145px;">Asesor Pemohon</th>
+                                <th>Rincian Kebutuhan MUK & Dokumen</th>
+                                <th style="width:55px; text-align:center;">Total</th>
+                                <th style="width:175px;">Metode / Alamat</th>
+                                <th style="width:110px;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rowsHtml}</tbody>
+                    </table>
+                    <div class="summary-box">
+                        <strong>Rekap Total Kebutuhan Item:</strong><br>
+                        <div style="margin-top:4px; line-height:1.6;">${summaryItems.join(' &nbsp;|&nbsp; ') || '-'}</div>
+                    </div>
+                    <div class="signs">
+                        <div>
+                            <p>Petugas Logistik / Gudang,</p>
+                            <br><br><br>
+                            <p>( ........................................ )</p>
+                        </div>
+                        <div>
+                            <p>Mengetahui, Koordinator LSP</p>
+                            <br><br><br>
+                            <p>( ........................................ )</p>
+                        </div>
+                    </div>
+                    <script>window.onload = function() { window.print(); };<\/script>
+                </body>
+                </html>
+            `);
             win.document.close();
         }
 
-        // Export Excel (.xlsx)
+        // Export Excel (.xlsx) & Export PDF
         function exportToExcel() {
-            const list = getFilteredOrders();
+            const list = getFilteredRecords();
             if (list.length === 0) {
-                showToast('Tidak ada data pesanan untuk diekspor.', 'error');
+                showToast('Tidak ada data untuk diekspor ke Excel.', 'error');
                 return;
             }
             if (typeof XLSX === 'undefined') {
@@ -2466,37 +2907,43 @@
             }
 
             const rows = list.map((rec, i) => {
-                const rowObj = {
+                const customText = (rec.customItems || [])
+                    .map(c => `[${c.sector || 'Sektor Lain'}] ${c.name} (${c.qty} eks)`)
+                    .join('; ');
+                return {
                     'No': i + 1,
                     'ID Pesanan': rec.id,
                     'Tanggal': formatTanggalDDMMMMYYYY(rec.tanggal),
                     'Nama Asesor': rec.nama,
-                    'No. HP / WA': rec.hp || '-'
+                    'No. HP / WA': rec.hp || '-',
+                    'MUK Housekeeper': rec.items?.['housekeeper'] || 0,
+                    'MUK Caretaker': rec.items?.['caretaker'] || 0,
+                    'MUK Babysitter': rec.items?.['babysitter'] || 0,
+                    'Sprint Housekeeper': rec.items?.['sprint-housekeeper'] || 0,
+                    'Sprint Caretaker': rec.items?.['sprint-caretaker'] || 0,
+                    'Sprint Baby': rec.items?.['sprint-baby'] || 0,
+                    'Verifikasi TUK': rec.items?.['verifikasi-tuk'] || 0,
+                    'Form Tanda Terima Sertifikat': rec.items?.['tanda-terima-sertifikat'] || 0,
+                    'Custom Sektor Lain': customText || '-',
+                    'Total Eksemplar': getRecordTotalEks(rec),
+                    'Metode': rec.metode,
+                    'Alamat Pengiriman': rec.alamat || '-',
+                    'Status': rec.status,
+                    'Catatan / Resi': rec.catatan || '-'
                 };
-                MUK_ITEMS_MASTER.forEach(m => {
-                    rowObj[m.name] = parseInt(rec.items?.[m.id], 10) || 0;
-                });
-                rowObj['Custom Sektor Lain'] = (rec.customItems || []).map(c => `[${c.sector}] ${c.name} (${c.qty} eks)`).join('; ');
-                rowObj['Total Eksemplar'] = calcRecordTotalEks(rec);
-                rowObj['Metode'] = rec.metode;
-                rowObj['Alamat Pengiriman'] = rec.alamat || '-';
-                rowObj['Status Logistik'] = rec.status;
-                rowObj['Catatan'] = rec.catatan || '-';
-                return rowObj;
             });
 
             const ws = XLSX.utils.json_to_sheet(rows);
             const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, 'Rekap_MUK');
-            XLSX.writeFile(wb, `Rekap_Stok_MUK_LSP_${getTodayLocalISO()}.xlsx`);
-            showToast('File Excel (.xlsx) berhasil diunduh!', 'success');
+            XLSX.utils.book_append_sheet(wb, ws, 'Rekap_Stok_MUK');
+            XLSX.writeFile(wb, `Rekap_Logistik_MUK_${getTodayLocalISO()}.xlsx`);
+            showToast('File Excel berhasil diunduh!', 'success');
         }
 
-        // Export Laporan PDF
         function exportToPDF() {
-            const list = getFilteredOrders();
+            const list = getFilteredRecords();
             if (list.length === 0) {
-                showToast('Tidak ada data pesanan untuk diekspor ke PDF.', 'error');
+                showToast('Tidak ada data untuk diekspor ke PDF.', 'error');
                 return;
             }
             if (!window.jspdf || !window.jspdf.jsPDF) {
@@ -2507,36 +2954,52 @@
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
 
-            doc.setFontSize(13);
-            doc.text('LAPORAN REKAP LOGISTIK STOK MUK - LSP RATU KOMPETENSI INDONESIA', 14, 15);
+            doc.setFontSize(14);
+            doc.text('LAPORAN REKAPITULASI PERMOHONAN & LOGISTIK STOK MUK LSP', 14, 15);
             doc.setFontSize(9);
             doc.text(`Tanggal Cetak: ${formatTanggalDDMMMMYYYY(getTodayLocalISO())} | Total Pesanan: ${list.length}`, 14, 21);
 
-            const bodyRows = list.map((rec, i) => [
-                i + 1,
-                formatTanggalDDMMMMYYYY(rec.tanggal),
-                rec.nama,
-                getRecordSubjectSummary(rec),
-                `${calcRecordTotalEks(rec)} eks`,
-                rec.metode,
-                rec.status
-            ]);
+            const bodyRows = list.map((rec, i) => {
+                const itemsStr = [];
+                MUK_ITEMS_MASTER.forEach(m => {
+                    const q = parseInt(rec.items?.[m.id], 10) || 0;
+                    if (q > 0) itemsStr.push(`${m.short}: ${q}`);
+                });
+                (rec.customItems || []).forEach(c => {
+                    const q = parseInt(c.qty, 10) || 0;
+                    if (q > 0) itemsStr.push(`[${c.sector || 'Sektor Lain'}] ${c.name}: ${q}`);
+                });
+
+                return [
+                    i + 1,
+                    formatTanggalDDMMMMYYYY(rec.tanggal),
+                    rec.nama,
+                    itemsStr.join(', '),
+                    `${getRecordTotalEks(rec)} eks`,
+                    rec.metode,
+                    rec.status
+                ];
+            });
 
             doc.autoTable({
-                startY: 26,
+                startY: 25,
                 head: [['No', 'Tanggal', 'Nama Asesor', 'Rincian Stok MUK', 'Total', 'Metode', 'Status']],
                 body: bodyRows,
                 styles: { fontSize: 8, cellPadding: 2.5 },
                 headStyles: { fillColor: [114, 103, 239] }
             });
 
-            doc.save(`Laporan_Rekap_MUK_LSP_${getTodayLocalISO()}.pdf`);
-            showToast('Laporan PDF berhasil diunduh!', 'success');
+            doc.save(`Laporan_Logistik_MUK_${getTodayLocalISO()}.pdf`);
+            showToast('File PDF berhasil diunduh!', 'success');
         }
 
-        function escapeHtml(text) {
-            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
-            return String(text || '').replace(/[&<>"']/g, m => map[m]);
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
     </script>
 </body>
