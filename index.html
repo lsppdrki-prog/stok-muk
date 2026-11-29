@@ -85,40 +85,46 @@
     </header>
 
     <!-- Main Content -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 lg:pb-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             
             <!-- Kolom Kiri: Form Input (7 Kolom di Desktop) -->
             <div class="lg:col-span-7 space-y-5">
                 
-                <!-- Card 1: Konfigurasi Nomor WhatsApp Tujuan -->
-                <section class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-5">
+                <!-- Card 1: Informasi Tujuan Admin & Status Koneksi -->
+                <section class="bg-gradient-to-r from-emerald-50/90 via-white to-primary-50/60 rounded-2xl border border-emerald-200/80 shadow-2xs p-4 sm:p-5">
                     <div class="flex items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
-                            <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center shrink-0">
-                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm shadow-emerald-500/20">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
                             </span>
                             <div>
-                                <h2 class="font-bold text-slate-900 text-sm">Tujuan Admin / Logistik MUK LSP</h2>
-                                <p class="text-xs text-slate-500">Nomor resmi Admin LSP terkunci otomatis: <strong class="text-slate-700">+62 813-8832-6646</strong></p>
+                                <div class="flex items-center gap-2">
+                                    <h2 class="font-bold text-slate-900 text-sm">Logistik MUK LSP</h2>
+                                    <span class="inline-flex items-center gap-1 text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>Online
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-0.5">Otomatis tercatat ke database & diteruskan ke WA Admin (<strong class="text-slate-800">+62 813-8832-6646</strong>)</p>
                             </div>
                         </div>
-                        <span id="wa-saved-badge" class="text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-lg shrink-0">
-                            <i class="fa-solid fa-lock mr-1"></i>Terkunci
-                        </span>
                     </div>
                     <input type="hidden" id="wa-destination" value="6281388326646">
-                    <p id="error-wa" class="hidden text-xs text-red-600 mt-1.5 font-medium"><i class="fa-solid fa-circle-exclamation mr-1"></i>Nomor WhatsApp tujuan wajib diisi dengan format 628xxx.</p>
                 </section>
 
                 <!-- Card 2: Informasi Asesor / Pemohon -->
                 <section class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-5 sm:p-6">
-                    <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
-                        <span class="w-8 h-8 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center font-bold text-xs">1</span>
-                        <div>
-                            <h2 class="font-bold text-slate-900 text-sm sm:text-base">Data Asesor / Pemohon</h2>
-                            <p class="text-xs text-slate-500">Isi nama asesor pemohon permohonan stok MUK & dokumen</p>
+                    <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center font-bold text-xs">1</span>
+                            <div>
+                                <h2 class="font-bold text-slate-900 text-sm sm:text-base">Data Asesor / Pemohon</h2>
+                                <p class="text-xs text-slate-500">Identitas otomatis tersimpan di perangkat untuk pengisian berikutnya</p>
+                            </div>
                         </div>
+                        <span id="saved-profile-badge" class="hidden text-[11px] font-semibold text-primary-700 bg-primary-50 px-2.5 py-1 rounded-lg border border-primary-100">
+                            <i class="fa-solid fa-user-check mr-1"></i>Tersimpan
+                        </span>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
@@ -127,20 +133,26 @@
                             <label for="nama-pemohon" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                                 Nama Asesor / Pemohon <span class="text-red-500">*</span>
                             </label>
-                            <input type="text" id="nama-pemohon" placeholder="Contoh: Khaeron, SH." 
-                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 focus:bg-white transition-all outline-none"
-                                oninput="updatePreview()">
-                            <p id="error-nama" class="hidden text-xs text-red-600 mt-1">Nama asesor / pemohon wajib diisi.</p>
+                            <div class="relative">
+                                <i class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                <input type="text" id="nama-pemohon" placeholder="Contoh: Khaeron, SH." 
+                                    class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 focus:bg-white transition-all outline-none"
+                                    oninput="handleProfileInput()">
+                            </div>
+                            <p id="error-nama" class="hidden text-xs text-red-600 mt-1 font-medium"><i class="fa-solid fa-circle-exclamation mr-1"></i>Nama asesor / pemohon wajib diisi.</p>
                         </div>
 
-                        <!-- Nomor HP / WA Pemohon (Opsional) -->
+                        <!-- Nomor HP / WA Pemohon -->
                         <div>
                             <label for="hp-pemohon" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                                No. HP / WA Pemohon <span class="text-slate-400 font-normal normal-case">(Opsional)</span>
+                                No. HP / WA Asesor <span class="text-slate-400 font-normal normal-case">(Untuk info resi/siap ambil)</span>
                             </label>
-                            <input type="tel" id="hp-pemohon" placeholder="Contoh: 081234567890" 
-                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 focus:bg-white transition-all outline-none"
-                                oninput="updatePreview()">
+                            <div class="relative">
+                                <i class="fa-solid fa-phone absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                <input type="tel" id="hp-pemohon" placeholder="Contoh: 081234567890" 
+                                    class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 focus:bg-white transition-all outline-none"
+                                    oninput="handleProfileInput()">
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -151,22 +163,50 @@
                         <div class="flex items-center gap-3">
                             <span class="w-8 h-8 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center font-bold text-xs">2</span>
                             <div>
-                                <h2 class="font-bold text-slate-900 text-sm sm:text-base">Daftar Permohonan Stok MUK <span class="text-red-500">*</span></h2>
-                                <p class="text-xs text-slate-500">Tentukan jumlah eksemplar/paket untuk setiap item yang dibutuhkan</p>
+                                <h2 class="font-bold text-slate-900 text-sm sm:text-base">Pilih Stok MUK & Dokumen <span class="text-red-500">*</span></h2>
+                                <p class="text-xs text-slate-500">Gunakan paket cepat atau atur jumlah per item di bawah</p>
                             </div>
                         </div>
                         <button type="button" onclick="resetQuantities()" class="text-xs font-semibold text-slate-600 hover:text-red-600 bg-slate-100 hover:bg-red-50 px-3 py-1.5 rounded-xl transition-colors">
-                            <i class="fa-solid fa-eraser mr-1"></i>Nol-kan Jumlah
+                            <i class="fa-solid fa-eraser mr-1"></i>Nol-kan Semua
                         </button>
                     </div>
 
-                    <!-- Container Daftar Item MUK & Dokumen -->
-                    <div class="flex flex-wrap items-center gap-1.5 mb-3">
-                        <button type="button" id="sector-tab-ALL" onclick="setSectorFilter('ALL')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary-600 text-white transition-colors">Semua</button>
-                        <button type="button" id="sector-tab-DOMESTIK" onclick="setSectorFilter('DOMESTIK')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Pekerja Domestik</button>
-                        <button type="button" id="sector-tab-CUSTOM" onclick="setSectorFilter('CUSTOM')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Sektor Lain (Custom)</button>
+                    <!-- Paket Cepat 1-Klik -->
+                    <div class="mb-4 p-3 rounded-xl bg-primary-50/60 border border-primary-100">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-primary-800 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-bolt text-amber-500"></i>
+                            <span>Isi Cepat Paket Uji (1-Klik +5 Set Lengkap):</span>
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="applyQuickBundle('housekeeper')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-primary-600 hover:text-white text-slate-700 border border-primary-200 text-xs font-semibold shadow-2xs transition-all">
+                                + Paket Housekeeper
+                            </button>
+                            <button type="button" onclick="applyQuickBundle('caretaker')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-primary-600 hover:text-white text-slate-700 border border-primary-200 text-xs font-semibold shadow-2xs transition-all">
+                                + Paket Caretaker
+                            </button>
+                            <button type="button" onclick="applyQuickBundle('babysitter')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-primary-600 hover:text-white text-slate-700 border border-primary-200 text-xs font-semibold shadow-2xs transition-all">
+                                + Paket Babysitter
+                            </button>
+                        </div>
                     </div>
-                    <div id="muk-items-container" class="space-y-3">
+
+                    <!-- Filter Kategori & Pencarian Item -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" id="sector-tab-ALL" onclick="setSectorFilter('ALL')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary-600 text-white transition-colors">Semua</button>
+                            <button type="button" id="sector-tab-DOMESTIK" onclick="setSectorFilter('DOMESTIK')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Pekerja Domestik</button>
+                            <button type="button" id="sector-tab-CUSTOM" onclick="setSectorFilter('CUSTOM')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Sektor Lain (Custom)</button>
+                        </div>
+                        <div class="relative sm:w-52">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="muk-search-input" oninput="renderMukRows()" placeholder="Cari item MUK..."
+                                class="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:ring-2 focus:ring-primary-500 focus:bg-white outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Container Daftar Item MUK & Dokumen -->
+                    <div id="muk-items-container" class="space-y-2.5">
                         <!-- Baris item akan di-render melalui JavaScript -->
                     </div>
 
@@ -332,11 +372,50 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 py-5 mt-10">
+    <footer class="bg-white border-t border-slate-200 py-5 mt-10 mb-16 lg:mb-0">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
             &copy; <span id="year-now"></span> Form Permohonan Stok Materi Uji Kompetensi (MUK) &bull; Asesor Kompetensi LSP
         </div>
     </footer>
+
+    <!-- Sticky Bottom Action Bar khusus Mobile/Tablet -->
+    <div class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 shadow-[0_-4px_16px_rgba(15,23,42,0.08)]">
+        <div class="max-w-xl mx-auto flex items-center justify-between gap-3">
+            <div>
+                <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Total Permohonan</span>
+                <div class="text-sm font-extrabold text-slate-900">
+                    <span id="mobile-total-eksemplar" class="text-primary-600">0</span> Eksemplar
+                    <span class="text-xs font-normal text-slate-500">(<span id="mobile-total-jenis">0</span> jenis)</span>
+                </div>
+            </div>
+            <button type="button" onclick="sendToWhatsApp()"
+                class="px-4 py-2.5 bg-whatsapp-500 hover:bg-whatsapp-600 active:scale-[0.98] text-white font-semibold text-xs sm:text-sm rounded-xl shadow-md shadow-emerald-500/25 flex items-center gap-2 shrink-0">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span>Kirim ke WA</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Sukses Terkirim -->
+    <div id="success-sent-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 text-center space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Permohonan Siap Dikirim!</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Data permohonan telah dicatat ke database logistik LSP dan diteruskan ke jendela <strong>WhatsApp Admin</strong>.
+            </p>
+            <div class="pt-2 flex flex-col gap-2">
+                <button type="button" onclick="closeSuccessModal()" class="w-full py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold">
+                    Selesai & Tutup
+                </button>
+                <button type="button" onclick="closeSuccessModal(); resetQuantities();" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+                    Buat Permohonan Baru Lagi
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Hidden textarea untuk fallback copy clipboard -->
     <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
@@ -346,7 +425,7 @@
         const LOCKED_ADMIN_WA = '6281388326646';
 
         // Web App URL Google Apps Script yang dikunci permanen untuk GitHub Pages
-        const LOCKED_GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwa08GhWGzEpq2WJ2zX0DRvhzx6zRxd3EfCoHml_KVXAQtQeiNdyTboddb8ab-lohP4/exec';
+        const LOCKED_GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwzeNohXJxV1_681mSzBNJWcWWsbQmmqPF6_M7xG63GgPL2NbNs2dMzCUThizQEKMh3/exec';
 
         // Daftar item MUK & Dokumen standar (Pekerja Domestik & Dokumen Umum)
         const DEFAULT_MUK_LIST = [
@@ -365,6 +444,8 @@
             'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
         ];
 
+        const ADVISOR_PROFILE_KEY = 'lsp_muk_advisor_profile_v1';
+
         let mukItems = DEFAULT_MUK_LIST.map(item => ({ ...item }));
         let customMukItems = [{ id: 'custom-1', sector: 'Sektor Lain', name: '', qty: 0 }];
         let activeSectorFilter = 'ALL';
@@ -379,10 +460,59 @@
                 timeEl.textContent = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
             }
 
+            loadSavedAdvisorProfile();
             renderMukRows();
             renderCustomMukRows();
             updatePreview();
         });
+
+        function loadSavedAdvisorProfile() {
+            try {
+                const raw = localStorage.getItem(ADVISOR_PROFILE_KEY);
+                if (!raw) return;
+                const prof = JSON.parse(raw);
+                if (prof.nama) document.getElementById('nama-pemohon').value = prof.nama;
+                if (prof.hp) document.getElementById('hp-pemohon').value = prof.hp;
+                if (prof.alamat) document.getElementById('alamat-pengiriman').value = prof.alamat;
+                if (prof.nama || prof.hp) {
+                    document.getElementById('saved-profile-badge')?.classList.remove('hidden');
+                }
+            } catch (e) {}
+        }
+
+        function handleProfileInput() {
+            try {
+                const prof = {
+                    nama: (document.getElementById('nama-pemohon')?.value || '').trim(),
+                    hp: (document.getElementById('hp-pemohon')?.value || '').trim(),
+                    alamat: (document.getElementById('alamat-pengiriman')?.value || '').trim()
+                };
+                localStorage.setItem(ADVISOR_PROFILE_KEY, JSON.stringify(prof));
+                const badge = document.getElementById('saved-profile-badge');
+                if (badge) {
+                    if (prof.nama) badge.classList.remove('hidden');
+                    else badge.classList.add('hidden');
+                }
+            } catch (e) {}
+            updatePreview();
+        }
+
+        function applyQuickBundle(schemeKey) {
+            const sprintMap = {
+                housekeeper: 'sprint-housekeeper',
+                caretaker: 'sprint-caretaker',
+                babysitter: 'sprint-baby'
+            };
+            const targetIds = [schemeKey, sprintMap[schemeKey], 'verifikasi-tuk', 'tanda-terima-sertifikat'];
+            targetIds.forEach(id => {
+                const item = mukItems.find(m => m.id === id);
+                if (item) item.qty = (parseInt(item.qty, 10) || 0) + 5;
+            });
+            setSectorFilter('ALL');
+            renderMukRows();
+            updatePreview();
+            showToast(`Paket lengkap ${schemeKey.toUpperCase()} (+5 set) ditambahkan!`, 'success');
+        }
 
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
@@ -438,25 +568,32 @@
             const container = document.getElementById('muk-items-container');
             if (!container) return;
             container.innerHTML = '';
+            const searchQuery = (document.getElementById('muk-search-input')?.value || '').trim().toLowerCase();
 
             const visibleItems = mukItems.filter(item => {
-                if (activeSectorFilter === 'ALL') return true;
-                if (activeSectorFilter === 'DOMESTIK') return item.sector === 'DOMESTIK';
+                if (activeSectorFilter === 'DOMESTIK' && item.sector !== 'DOMESTIK') return false;
+                if (searchQuery && !item.name.toLowerCase().includes(searchQuery) && !item.badge.toLowerCase().includes(searchQuery)) return false;
                 return true;
             });
+
+            if (visibleItems.length === 0) {
+                container.innerHTML = `<div class="p-4 text-center text-xs text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">Item MUK tidak ditemukan. Gunakan bagian <strong>Sektor Lain (Custom)</strong> di bawah jika perlu menambah skema baru.</div>`;
+                updateSummaryTotals();
+                return;
+            }
 
             visibleItems.forEach(item => {
                 const isSelected = item.qty > 0;
                 const row = document.createElement('div');
                 row.id = `muk-card-${item.id}`;
-                row.className = `flex items-center justify-between gap-3 p-3.5 rounded-xl border transition-all ${
+                row.className = `flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 p-3.5 rounded-xl border transition-all ${
                     isSelected
-                        ? 'bg-emerald-50/70 border-emerald-400 shadow-2xs'
+                        ? 'bg-emerald-50/75 border-emerald-400 shadow-2xs'
                         : 'bg-slate-50/70 border-slate-200 hover:border-slate-300'
                 }`;
 
                 row.innerHTML = `
-                    <div class="min-w-0">
+                    <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-center gap-1.5">
                             <span class="font-semibold text-xs sm:text-sm text-slate-900">${escapeHtml(item.name)}</span>
                             <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md ${
@@ -466,15 +603,19 @@
                             }">${escapeHtml(item.badge)}</span>
                         </div>
                     </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="adjustMukQty('${item.id}', -1)"
+                    <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+                        <button type="button" onclick="adjustMukQty('${item.id}', 5)" title="Tambah cepat +5"
+                            class="px-2 h-9 rounded-xl bg-primary-50 hover:bg-primary-100 text-primary-700 border border-primary-200 font-bold text-[11px] transition-all">
+                            +5
+                        </button>
+                        <button type="button" onclick="adjustMukQty('${item.id}', -1)" aria-label="Kurangi ${escapeHtml(item.name)}"
                             class="w-9 h-9 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 active:scale-95 text-slate-700 font-bold text-sm flex items-center justify-center transition-all">
                             <i class="fa-solid fa-minus text-xs"></i>
                         </button>
-                        <input type="number" id="qty-input-${item.id}" min="0" value="${item.qty}"
+                        <input type="number" id="qty-input-${item.id}" min="0" value="${item.qty}" aria-label="Jumlah ${escapeHtml(item.name)}"
                             oninput="setMukQty('${item.id}', this.value)"
                             class="w-14 h-9 text-center bg-white border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:ring-2 focus:ring-primary-500 outline-none">
-                        <button type="button" onclick="adjustMukQty('${item.id}', 1)"
+                        <button type="button" onclick="adjustMukQty('${item.id}', 1)" aria-label="Tambah ${escapeHtml(item.name)}"
                             class="w-9 h-9 rounded-xl bg-primary-600 hover:bg-primary-700 active:scale-95 text-white font-bold text-sm flex items-center justify-center shadow-xs transition-all">
                             <i class="fa-solid fa-plus text-xs"></i>
                         </button>
@@ -649,8 +790,12 @@
 
             const jenisEl = document.getElementById('total-jenis');
             const eksEl = document.getElementById('total-eksemplar');
+            const mobJenisEl = document.getElementById('mobile-total-jenis');
+            const mobEksEl = document.getElementById('mobile-total-eksemplar');
             if (jenisEl) jenisEl.textContent = totalJenis;
             if (eksEl) eksEl.textContent = totalEks;
+            if (mobJenisEl) mobJenisEl.textContent = totalJenis;
+            if (mobEksEl) mobEksEl.textContent = totalEks;
         }
 
         function toggleAlamatPengiriman() {
@@ -837,7 +982,12 @@
 
             setTimeout(() => {
                 window.open(waUrl, '_blank', 'noopener,noreferrer');
+                document.getElementById('success-sent-modal')?.classList.remove('hidden');
             }, 350);
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('success-sent-modal')?.classList.add('hidden');
         }
 
         function copyMessageText() {
