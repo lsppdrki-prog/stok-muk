@@ -807,14 +807,14 @@
         const LOCKED_GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwzeNohXJxV1_681mSzBNJWcWWsbQmmqPF6_M7xG63GgPL2NbNs2dMzCUThizQEKMh3/exec';
 
         const MUK_ITEMS_MASTER = [
-            { id: 'housekeeper', name: 'MUK Housekeeper', short: 'Housekeeper' },
-            { id: 'caretaker', name: 'MUK Caretaker', short: 'Caretaker' },
-            { id: 'babysitter', name: 'MUK Babysitter', short: 'Babysitter' },
-            { id: 'sprint-housekeeper', name: 'Sprint Housekeeper', short: 'Sprint HK' },
-            { id: 'sprint-caretaker', name: 'Sprint Caretaker', short: 'Sprint CT' },
-            { id: 'sprint-baby', name: 'Sprint Baby', short: 'Sprint Baby' },
-            { id: 'verifikasi-tuk', name: 'Verifikasi TUK', short: 'Verif. TUK' },
-            { id: 'tanda-terima-sertifikat', name: 'Form Tanda Terima Sertifikat', short: 'Tanda Terima' }
+            { id: 'housekeeper', name: 'MUK Housekeeper', short: 'Housekeeper', notaLabel: 'Skema Housekeeper' },
+            { id: 'caretaker', name: 'MUK Caretaker', short: 'Caretaker', notaLabel: 'Skema Caretaker' },
+            { id: 'babysitter', name: 'MUK Babysitter', short: 'Babysitter', notaLabel: 'Skema Babysitter' },
+            { id: 'sprint-housekeeper', name: 'Sprint Housekeeper', short: 'Sprint HK', notaLabel: 'Sprint Housekeeper' },
+            { id: 'sprint-caretaker', name: 'Sprint Caretaker', short: 'Sprint CT', notaLabel: 'Sprint Caretaker' },
+            { id: 'sprint-baby', name: 'Sprint Baby', short: 'Sprint Baby', notaLabel: 'Sprint Baby' },
+            { id: 'verifikasi-tuk', name: 'Verifikasi TUK', short: 'Verif. TUK', notaLabel: 'Verifikasi TUK' },
+            { id: 'tanda-terima-sertifikat', name: 'Form Tanda Terima Sertifikat', short: 'Tanda Terima', notaLabel: 'Form Tanda Terima Sertifikat' }
         ];
 
         const STATUS_LIST = [
@@ -1032,6 +1032,13 @@
             return `${d} ${BULAN_ID[monthIdx]} ${y}`;
         }
 
+        function formatTanggalDash(isoStr) {
+            const iso = normalizedDateToISO(isoStr);
+            const [y, m, d] = iso.split('-');
+            const monthIdx = Math.max(0, Math.min(11, parseInt(m, 10) - 1));
+            return `${d}-${BULAN_ID[monthIdx]}-${y}`;
+        }
+
         function getRecordTotalEks(rec) {
             let total = 0;
             MUK_ITEMS_MASTER.forEach(m => {
@@ -1202,7 +1209,6 @@
                 if (showNotification) showToast('Respon Google Sheets tidak valid.', 'error');
                 return;
             }
-            // Gabungkan data dari Google Sheets dengan data lokal berdasarkan ID agar tidak hilang
             const mergedMap = new Map();
             data.records.forEach(r => { if (r && r.id) mergedMap.set(String(r.id), r); });
             orderRecords.forEach(localRec => {
@@ -1280,7 +1286,6 @@
                 if (syncIcon) syncIcon.classList.remove('fa-spin');
                 applySyncedSheetPayload(parsed, showNotification);
             } catch (err) {
-                // Fallback otomatis ke JSONP jika fetch terkena pembatasan CORS/sandbox
                 syncFromGoogleSheetJsonp(showNotification);
             }
         }
@@ -1822,7 +1827,7 @@
                                 <div class="flex items-center gap-1">
                                     <button type="button" onclick="openDetailModal('${escapeHtml(rec.id)}')" title="Detail Pesanan" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs transition-colors"><i class="fa-regular fa-eye"></i></button>
                                     <button type="button" onclick="editOrderRecord('${escapeHtml(rec.id)}')" title="Edit Pesanan" class="p-2 rounded-lg bg-primary-50 hover:bg-primary-100 text-primary-700 text-xs transition-colors"><i class="fa-solid fa-pen"></i></button>
-                                    <button type="button" onclick="printShippingLabel('${escapeHtml(rec.id)}')" title="Cetak Label Pengiriman" class="p-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs transition-colors"><i class="fa-solid fa-tag"></i></button>
+                                    <button type="button" onclick="printShippingLabel('${escapeHtml(rec.id)}')" title="Cetak Nota Label MUK" class="p-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs transition-colors"><i class="fa-solid fa-tag"></i></button>
                                     <button type="button" onclick="printBeritaAcara('${escapeHtml(rec.id)}')" title="Cetak Berita Acara Serah Terima" class="p-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs transition-colors"><i class="fa-solid fa-file-signature"></i></button>
                                     <button type="button" onclick="openWhatsAppReply('${escapeHtml(rec.id)}')" title="Kirim Info Status ke WA Asesor" class="p-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs transition-colors"><i class="fa-brands fa-whatsapp"></i></button>
                                 </div>
@@ -1897,7 +1902,7 @@
                                 <div class="inline-flex items-center gap-1 bg-slate-50 p-1 rounded-xl border border-slate-200/80">
                                     <button type="button" onclick="openDetailModal('${escapeHtml(rec.id)}')" title="Lihat Detail" class="w-7 h-7 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/60 flex items-center justify-center transition-colors"><i class="fa-regular fa-eye text-[11px]"></i></button>
                                     <button type="button" onclick="editOrderRecord('${escapeHtml(rec.id)}')" title="Edit Pesanan" class="w-7 h-7 rounded-lg bg-white hover:bg-primary-50 text-primary-600 border border-slate-200/60 flex items-center justify-center transition-colors"><i class="fa-solid fa-pen text-[11px]"></i></button>
-                                    <button type="button" onclick="printShippingLabel('${escapeHtml(rec.id)}')" title="Cetak Label Pengiriman" class="w-7 h-7 rounded-lg bg-white hover:bg-amber-50 text-amber-600 border border-slate-200/60 flex items-center justify-center transition-colors"><i class="fa-solid fa-tag text-[11px]"></i></button>
+                                    <button type="button" onclick="printShippingLabel('${escapeHtml(rec.id)}')" title="Cetak Nota Label MUK" class="w-7 h-7 rounded-lg bg-white hover:bg-amber-50 text-amber-600 border border-slate-200/60 flex items-center justify-center transition-colors"><i class="fa-solid fa-tag text-[11px]"></i></button>
                                     <button type="button" onclick="printBeritaAcara('${escapeHtml(rec.id)}')" title="Cetak Berita Acara" class="w-7 h-7 rounded-lg bg-white hover:bg-sky-50 text-sky-600 border border-slate-200/60 flex items-center justify-center transition-colors"><i class="fa-solid fa-file-signature text-[11px]"></i></button>
                                     <button type="button" onclick="openWhatsAppReply('${escapeHtml(rec.id)}')" title="Kirim Info Status ke WA" class="w-7 h-7 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></button>
                                     <button type="button" onclick="askDeleteOrder('${escapeHtml(rec.id)}')" title="Hapus Pesanan" class="w-7 h-7 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 flex items-center justify-center transition-colors"><i class="fa-solid fa-trash-can text-[11px]"></i></button>
@@ -2147,7 +2152,7 @@
             `;
 
             document.getElementById('detail-modal-footer').innerHTML = `
-                <button type="button" onclick="printShippingLabel('${escapeHtml(rec.id)}')" class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">Cetak Label</button>
+                <button type="button" onclick="printShippingLabel('${escapeHtml(rec.id)}')" class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">Cetak Nota Label</button>
                 <button type="button" onclick="printBeritaAcara('${escapeHtml(rec.id)}')" class="px-3 py-1.5 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 text-xs font-semibold">Berita Acara</button>
                 <button type="button" onclick="openWhatsAppReply('${escapeHtml(rec.id)}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Balas WA</button>
                 <button type="button" onclick="closeDetailModal()" class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-800 text-xs font-semibold">Tutup</button>
@@ -2222,57 +2227,368 @@
         }
 
         // ==========================================
-        // 10. CETAK LABEL, BERITA ACARA, LIST & EKSPOR
+        // 10. CETAK NOTA LABEL MUK, BERITA ACARA, LIST & EKSPOR
         // ==========================================
         function printShippingLabel(id) {
             const rec = orderRecords.find(r => r.id === id);
             if (!rec) return;
 
-            const itemTags = [];
+            const totalEks = getRecordTotalEks(rec);
+            const isKirim = rec.metode === 'Mohon Kirim ke Alamat';
+            const statusBadgeText = isKirim ? 'PAKET KIRIM' : 'AMBIL DI LSP';
+            const tglDash = formatTanggalDash(rec.tanggal);
+
+            const tableRows = [];
             MUK_ITEMS_MASTER.forEach(m => {
                 const q = parseInt(rec.items?.[m.id], 10) || 0;
-                if (q > 0) itemTags.push(`${m.short}: ${q} eks`);
+                if (q > 0) {
+                    tableRows.push(`
+                        <tr>
+                            <td class="item-name">${escapeHtml(m.notaLabel || m.name)}</td>
+                            <td class="item-qty">${q} eks</td>
+                        </tr>
+                    `);
+                }
             });
             (rec.customItems || []).forEach(c => {
                 const q = parseInt(c.qty, 10) || 0;
-                if (q > 0) itemTags.push(`${c.name}: ${q} eks`);
+                if (q > 0) {
+                    tableRows.push(`
+                        <tr>
+                            <td class="item-name">[${escapeHtml(c.sector || 'Sektor Lain')}] ${escapeHtml(c.name)}</td>
+                            <td class="item-qty">${q} eks</td>
+                        </tr>
+                    `);
+                }
             });
 
-            const win = window.open('', '_blank', 'width=720,height=520');
+            const recipientMethodBlock = isKirim
+                ? `<div class="method-tag">MOHON KIRIM KE ALAMAT</div>
+                   ${rec.alamat ? `<div class="recipient-addr">${escapeHtml(rec.alamat)}</div>` : ''}`
+                : `<div class="method-tag">DIAMBIL LANGSUNG DI KANTOR LSP</div>`;
+
+            const win = window.open('', '_blank', 'width=820,height=780');
             if (!win) {
                 showToast('Pop-up diblokir browser. Izinkan pop-up untuk mencetak.', 'error');
                 return;
             }
             win.document.write(`
-                <!DOCTYPE html><html><head><title>Label Pengiriman - ${escapeHtml(rec.nama)}</title>
-                <style>
-                    body { font-family: Arial, sans-serif; padding: 20px; }
-                    .box { border: 2px solid #111; border-radius: 10px; padding: 18px; max-width: 540px; margin: auto; }
-                    .hdr { display: flex; justify-content: space-between; border-bottom: 2px solid #111; padding-bottom: 10px; margin-bottom: 12px; }
-                    .badge { background: #111; color: #fff; padding: 4px 10px; font-weight: bold; font-size: 13px; border-radius: 4px; }
-                    .sec { margin-bottom: 12px; font-size: 13px; line-height: 1.5; }
-                    .items { background: #f3f4f6; padding: 10px; border-radius: 6px; font-size: 12px; font-weight: bold; }
-                    @media print { button { display: none; } }
-                </style></head><body>
-                <div class="box">
-                    <div class="hdr">
-                        <div><strong>LOGISTIK MATERI UJI KOMPETENSI (MUK)</strong><br><small>Lembaga Sertifikasi Profesi (LSP)</small></div>
-                        <span class="badge">PAKET KIRIM</span>
+                <!DOCTYPE html>
+                <html lang="id">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Label Pengiriman MUK - ${escapeHtml(rec.nama)}</title>
+                    <style>
+                        * { box-sizing: border-box; }
+                        body {
+                            font-family: Arial, Helvetica, sans-serif;
+                            background: #f1f5f9;
+                            margin: 0;
+                            padding: 24px;
+                            color: #111827;
+                        }
+                        .nota-wrapper {
+                            max-width: 620px;
+                            margin: 0 auto;
+                            background: #ffffff;
+                            border: 2.5px solid #111827;
+                            border-radius: 10px;
+                            padding: 18px 20px;
+                            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+                        }
+                        .top-header {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: flex-start;
+                            gap: 12px;
+                            border-bottom: 2px solid #111827;
+                            padding-bottom: 12px;
+                            margin-bottom: 14px;
+                        }
+                        .sender-block {
+                            flex: 1;
+                        }
+                        .sender-tag {
+                            display: inline-block;
+                            font-size: 10px;
+                            font-weight: 800;
+                            letter-spacing: 0.6px;
+                            text-transform: uppercase;
+                            background: #111827;
+                            color: #ffffff;
+                            padding: 2px 7px;
+                            border-radius: 3px;
+                            margin-bottom: 6px;
+                        }
+                        .lsp-grid {
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            gap: 10px;
+                            margin-top: 2px;
+                        }
+                        .lsp-org {
+                            border-left: 3px solid #111827;
+                            padding-left: 8px;
+                        }
+                        .lsp-org-title {
+                            font-size: 11px;
+                            font-weight: 800;
+                            text-transform: uppercase;
+                            line-height: 1.25;
+                            color: #111827;
+                        }
+                        .lsp-org-sub {
+                            font-size: 10px;
+                            color: #374151;
+                            line-height: 1.35;
+                            margin-top: 2px;
+                        }
+                        .doc-meta-box {
+                            text-align: right;
+                            shrink: 0;
+                            min-width: 145px;
+                        }
+                        .doc-title {
+                            font-size: 12px;
+                            font-weight: 800;
+                            text-transform: uppercase;
+                            color: #111827;
+                        }
+                        .doc-subtitle {
+                            font-size: 10px;
+                            color: #4b5563;
+                            margin-bottom: 6px;
+                        }
+                        .status-pill {
+                            display: inline-block;
+                            background: ${isKirim ? '#b45309' : '#111827'};
+                            color: #ffffff;
+                            font-size: 11px;
+                            font-weight: 800;
+                            padding: 4px 10px;
+                            border-radius: 4px;
+                            letter-spacing: 0.5px;
+                            text-transform: uppercase;
+                        }
+                        .date-line {
+                            font-size: 11px;
+                            font-weight: 700;
+                            margin-top: 5px;
+                            color: #111827;
+                        }
+                        .recipient-box {
+                            border: 1.8px solid #111827;
+                            border-radius: 6px;
+                            padding: 11px 14px;
+                            margin-bottom: 14px;
+                            background: #f9fafb;
+                        }
+                        .recipient-header {
+                            font-size: 10px;
+                            font-weight: 800;
+                            text-transform: uppercase;
+                            letter-spacing: 0.5px;
+                            color: #4b5563;
+                            margin-bottom: 4px;
+                        }
+                        .recipient-name {
+                            font-size: 15px;
+                            font-weight: 800;
+                            color: #111827;
+                            margin: 2px 0;
+                        }
+                        .recipient-phone {
+                            font-size: 12px;
+                            font-weight: 700;
+                            color: #1f2937;
+                            margin-bottom: 6px;
+                        }
+                        .method-tag {
+                            display: inline-block;
+                            font-size: 11px;
+                            font-weight: 800;
+                            padding: 3px 8px;
+                            border: 1.5px solid #111827;
+                            border-radius: 4px;
+                            background: #ffffff;
+                            color: #111827;
+                        }
+                        .recipient-addr {
+                            font-size: 12px;
+                            line-height: 1.45;
+                            margin-top: 6px;
+                            white-space: pre-line;
+                            color: #111827;
+                        }
+                        .items-header {
+                            font-size: 11px;
+                            font-weight: 800;
+                            text-transform: uppercase;
+                            letter-spacing: 0.4px;
+                            margin-bottom: 6px;
+                            color: #111827;
+                        }
+                        .items-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-bottom: 12px;
+                            font-size: 12px;
+                        }
+                        .items-table td {
+                            border: 1px solid #111827;
+                            padding: 6px 10px;
+                        }
+                        .items-table tr:nth-child(even) {
+                            background: #f9fafb;
+                        }
+                        .item-name {
+                            font-weight: 600;
+                            color: #111827;
+                        }
+                        .item-qty {
+                            width: 95px;
+                            text-align: right;
+                            font-weight: 800;
+                            color: #111827;
+                        }
+                        .total-row td {
+                            background: #e5e7eb !important;
+                            font-weight: 800;
+                            font-size: 12px;
+                        }
+                        .note-box {
+                            border: 1px dashed #374151;
+                            border-radius: 5px;
+                            padding: 8px 10px;
+                            font-size: 11.5px;
+                            margin-bottom: 12px;
+                            background: #fffbeb;
+                        }
+                        .footer-strip {
+                            border-top: 2px solid #111827;
+                            padding-top: 10px;
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            gap: 10px;
+                            flex-wrap: wrap;
+                        }
+                        .admin-sign {
+                            font-size: 10.5px;
+                            color: #374151;
+                            line-height: 1.4;
+                        }
+                        .warning-badges {
+                            display: flex;
+                            align-items: center;
+                            gap: 6px;
+                            flex-wrap: wrap;
+                        }
+                        .warn-pill {
+                            border: 1.5px solid #111827;
+                            padding: 3px 7px;
+                            font-size: 9.5px;
+                            font-weight: 800;
+                            text-transform: uppercase;
+                            letter-spacing: 0.3px;
+                            border-radius: 3px;
+                            text-align: center;
+                            line-height: 1.2;
+                        }
+                        .warn-pill.danger {
+                            border-color: #991b1b;
+                            color: #991b1b;
+                            background: #fef2f2;
+                        }
+                        .print-actions {
+                            text-align: center;
+                            margin-top: 18px;
+                        }
+                        .btn-print {
+                            background: #111827;
+                            color: #ffffff;
+                            border: none;
+                            padding: 10px 22px;
+                            border-radius: 8px;
+                            font-size: 13px;
+                            font-weight: 700;
+                            cursor: pointer;
+                        }
+                        .btn-print:hover { background: #1f2937; }
+                        @media print {
+                            body { background: #ffffff; padding: 0; }
+                            .nota-wrapper { box-shadow: none; max-width: 100%; }
+                            .print-actions { display: none; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="nota-wrapper">
+                        <!-- HEADER PENGIRIM & STATUS -->
+                        <div class="top-header">
+                            <div class="sender-block">
+                                <span class="sender-tag">PENGIRIM</span>
+                                <div class="lsp-grid">
+                                    <div class="lsp-org">
+                                        <div class="lsp-org-title">LSP Pekerja Domestik<br>Ratu Kompetensi Indonesia</div>
+                                        <div class="lsp-org-sub">LSP RATU KOMPETENSI INDONESIA<br>Telp/WA: 082241714511 / 087781088466</div>
+                                    </div>
+                                    <div class="lsp-org">
+                                        <div class="lsp-org-title">LSP Instruktur<br>Ratu Kompetensi Indonesia</div>
+                                        <div class="lsp-org-sub">Divisi Logistik & Perangkat Uji Kompetensi</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="doc-meta-box">
+                                <div class="doc-title">LOGISTIK STOK MUK LSP</div>
+                                <div class="doc-subtitle">Dokumen Materi Uji Kompetensi</div>
+                                <div class="status-pill">${statusBadgeText}</div>
+                                <div class="date-line">Tgl: ${escapeHtml(tglDash)}</div>
+                            </div>
+                        </div>
+
+                        <!-- KOTAK TUJUAN PENERIMA -->
+                        <div class="recipient-box">
+                            <div class="recipient-header">KEPADA / TUJUAN PENERIMA:</div>
+                            <div class="recipient-name">PENERIMA : ${escapeHtml(rec.nama)}</div>
+                            <div class="recipient-phone">Tlp/Hp: ${escapeHtml(rec.hp || '-')}</div>
+                            ${recipientMethodBlock}
+                        </div>
+
+                        <!-- TABEL RINCIAN PERANGKAT MUK -->
+                        <div class="items-header">ISI PAKET / RINCIAN PERANGKAT MUK (${totalEks} EKSEMPLAR):</div>
+                        <table class="items-table">
+                            <tbody>
+                                ${tableRows.join('')}
+                                <tr class="total-row">
+                                    <td>TOTAL KESELURUHAN PERANGKAT MUK</td>
+                                    <td class="item-qty">${totalEks} eks</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- CATATAN UJK -->
+                        ${rec.catatan ? `<div class="note-box"><strong>Catatan:</strong> ${escapeHtml(rec.catatan)}</div>` : ''}
+
+                        <!-- FOOTER PENGIRIM & PERINGATAN DOKUMEN -->
+                        <div class="footer-strip">
+                            <div class="admin-sign">
+                                <strong>Pengirim: Admin Logistik LSP (WA: 0813-8832-6646)</strong><br>
+                                <span>ID Pesanan: #${escapeHtml(rec.id)}</span>
+                            </div>
+                            <div class="warning-badges">
+                                <div class="warn-pill">DOKUMEN NEGARA</div>
+                                <div class="warn-pill danger">FRAGILE<br>DO NOT FOLD</div>
+                                <div class="warn-pill">JANGAN<br>DILIPAT/DITEKUK</div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="sec">
-                        <strong>KEPADA YTH:</strong><br>
-                        <span style="font-size:16px;font-weight:bold;">${escapeHtml(rec.nama)}</span><br>
-                        ${rec.hp ? `Telp/WA: ${escapeHtml(rec.hp)}<br>` : ''}
-                        <div style="margin-top:6px;white-space:pre-line;">${escapeHtml(rec.alamat || 'Diambil langsung di Kantor LSP')}</div>
+
+                    <div class="print-actions">
+                        <button type="button" class="btn-print" onclick="window.print()">Cetak Nota / Simpan PDF</button>
                     </div>
-                    <div class="items">ISI PAKET (${getRecordTotalEks(rec)} Eksemplar):<br>${escapeHtml(itemTags.join(' | '))}</div>
-                    <div style="margin-top:12px;font-size:11px;color:#444;display:flex;justify-content:space-between;">
-                        <span>ID: #${escapeHtml(rec.id)}</span>
-                        <span>Tanggal: ${formatTanggalDDMMMMYYYY(rec.tanggal)}</span>
-                    </div>
-                </div>
-                <div style="text-align:center;margin-top:16px;"><button onclick="window.print()" style="padding:8px 18px;font-weight:bold;cursor:pointer;">Cetak Label</button></div>
-                </body></html>
+                </body>
+                </html>
             `);
             win.document.close();
         }
