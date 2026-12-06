@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Form Permohonan Stok MUK - Sistem Logistik LSP</title>
+    <!-- Favicon Copy Machine -->
+    <link rel="icon" type="image/png" href="copy-machine.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -51,8 +53,26 @@
     <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-primary-500 text-white flex items-center justify-center shadow-md shadow-primary-500/25 shrink-0">
-                    <i class="fa-solid fa-clipboard-check text-lg"></i>
+                <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 p-1.5 flex items-center justify-center shadow-sm shrink-0">
+                    <img src="copy-machine.png" alt="Ikon Mesin Cetak MUK" class="w-full h-full object-contain"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <svg viewBox="0 0 64 64" class="w-full h-full hidden" aria-hidden="true">
+                        <path d="M18 8 L48 3 L49 7 L19 12 Z" fill="#e5e7eb"/>
+                        <rect x="13" y="7" width="38" height="17" rx="3" fill="#4b454c"/>
+                        <rect x="17" y="13" width="11" height="5" rx="1" fill="#bae6fd"/>
+                        <circle cx="33" cy="14" r="1.4" fill="#d1d5db"/><circle cx="37" cy="14" r="1.4" fill="#d1d5db"/><circle cx="41" cy="14" r="1.4" fill="#d1d5db"/>
+                        <circle cx="33" cy="18" r="1.4" fill="#d1d5db"/><circle cx="37" cy="18" r="1.4" fill="#d1d5db"/><circle cx="41" cy="18" r="1.4" fill="#d1d5db"/>
+                        <circle cx="46" cy="16" r="2.6" fill="#f87171"/>
+                        <rect x="13" y="24" width="38" height="33" rx="2" fill="#e5e7eb"/>
+                        <rect x="46" y="24" width="5" height="33" fill="#d1d5db"/>
+                        <line x1="13" y1="35" x2="51" y2="35" stroke="#cbd5e1" stroke-width="1.2"/>
+                        <line x1="13" y1="46" x2="51" y2="46" stroke="#cbd5e1" stroke-width="1.2"/>
+                        <path d="M25 35 L39 35 L41 31 L23 31 Z" fill="#4b454c"/>
+                        <path d="M25 46 L39 46 L41 42 L23 42 Z" fill="#4b454c"/>
+                        <path d="M25 57 L39 57 L41 53 L23 53 Z" fill="#4b454c"/>
+                        <path d="M16 57 L22 57 L21 61 L17 61 Z" fill="#4b454c"/>
+                        <path d="M42 57 L48 57 L47 61 L43 61 Z" fill="#4b454c"/>
+                    </svg>
                 </div>
                 <div>
                     <h1 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">Form Permohonan Stok MUK</h1>
@@ -196,6 +216,7 @@
                         <div class="flex flex-wrap items-center gap-1.5">
                             <button type="button" id="sector-tab-ALL" onclick="setSectorFilter('ALL')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary-600 text-white transition-colors">Semua</button>
                             <button type="button" id="sector-tab-DOMESTIK" onclick="setSectorFilter('DOMESTIK')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Pekerja Domestik</button>
+                            <button type="button" id="sector-tab-SAWIT" onclick="setSectorFilter('SAWIT')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Kelapa Sawit</button>
                             <button type="button" id="sector-tab-CUSTOM" onclick="setSectorFilter('CUSTOM')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Sektor Lain (Custom)</button>
                         </div>
                         <div class="relative sm:w-52">
@@ -292,7 +313,7 @@
                         </div>
                         <textarea id="alamat-pengiriman" rows="4" placeholder="PENERIMA : Bapak. KHAERON SH.&#10;Alamat   : Perumahan cempaka wangi regency, Blok A No. 21, Jln. Sultan Agung Tirtayasa Cempaka, Kec. Talun, Kab. Cirebon, Jawa Barat.&#10;Tlp/Hp   : 0888 0873 6052"
                             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 focus:bg-white transition-all outline-none resize-y leading-relaxed"
-                            oninput="updatePreview()"></textarea>
+                            oninput="handleProfileInput()"></textarea>
                         <p class="text-[11px] text-slate-500 mt-1">Cantumkan Nama Penerima, Alamat Lengkap, dan Nomor Telp/HP aktif yang bisa dihubungi kurir.</p>
                         <p id="error-alamat" class="hidden text-xs text-red-600 mt-1">Detail penerima dan alamat lengkap pengiriman wajib diisi jika memilih opsi dikirim.</p>
                     </div>
@@ -423,11 +444,9 @@
     <script>
         // Nomor WhatsApp resmi Admin / Logistik MUK LSP yang dikunci permanen
         const LOCKED_ADMIN_WA = '6281388326646';
-
-        // Web App URL Google Apps Script yang dikunci permanen untuk GitHub Pages
+        // Web App URL Google Apps Script yang dikunci permanen
         const LOCKED_GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwzeNohXJxV1_681mSzBNJWcWWsbQmmqPF6_M7xG63GgPL2NbNs2dMzCUThizQEKMh3/exec';
-
-        // Daftar item MUK & Dokumen standar (Pekerja Domestik & Dokumen Umum)
+        // Daftar item MUK & Dokumen standar (Pekerja Domestik, Sektor Kelapa Sawit & Dokumen Umum)
         const DEFAULT_MUK_LIST = [
             { id: 'housekeeper', name: 'MUK Housekeeper', sector: 'DOMESTIK', badge: 'Pekerja Domestik', qty: 0 },
             { id: 'caretaker', name: 'MUK Caretaker', sector: 'DOMESTIK', badge: 'Pekerja Domestik', qty: 0 },
@@ -435,6 +454,10 @@
             { id: 'sprint-housekeeper', name: 'Sprint Housekeeper', sector: 'DOMESTIK', badge: 'Pekerja Domestik', qty: 0 },
             { id: 'sprint-caretaker', name: 'Sprint Caretaker', sector: 'DOMESTIK', badge: 'Pekerja Domestik', qty: 0 },
             { id: 'sprint-baby', name: 'Sprint Baby', sector: 'DOMESTIK', badge: 'Pekerja Domestik', qty: 0 },
+            { id: 'sawit-penanaman', name: 'MUK Pelaksana Penanaman', sector: 'SAWIT', badge: 'Sektor Kelapa Sawit', qty: 0 },
+            { id: 'sawit-panen', name: 'MUK Pelaksanaan Panen', sector: 'SAWIT', badge: 'Sektor Kelapa Sawit', qty: 0 },
+            { id: 'sawit-pemeliharaan', name: 'MUK Pemeliharaan Kelapa Sawit', sector: 'SAWIT', badge: 'Sektor Kelapa Sawit', qty: 0 },
+            { id: 'sawit-kerani', name: 'MUK Kerani Perkebunan Kelapa Sawit', sector: 'SAWIT', badge: 'Sektor Kelapa Sawit', qty: 0 },
             { id: 'verifikasi-tuk', name: 'Verifikasi TUK', sector: 'UMUM', badge: 'Dokumen Umum', qty: 0 },
             { id: 'tanda-terima-sertifikat', name: 'Form Tanda Terima Sertifikat', sector: 'UMUM', badge: 'Dokumen Umum', qty: 0 }
         ];
@@ -542,7 +565,7 @@
 
         function setSectorFilter(filter) {
             activeSectorFilter = filter;
-            ['ALL', 'DOMESTIK', 'CUSTOM'].forEach(key => {
+            ['ALL', 'DOMESTIK', 'SAWIT', 'CUSTOM'].forEach(key => {
                 const btn = document.getElementById(`sector-tab-${key}`);
                 if (!btn) return;
                 if (key === filter) {
@@ -572,6 +595,7 @@
 
             const visibleItems = mukItems.filter(item => {
                 if (activeSectorFilter === 'DOMESTIK' && item.sector !== 'DOMESTIK') return false;
+                if (activeSectorFilter === 'SAWIT' && item.sector !== 'SAWIT') return false;
                 if (searchQuery && !item.name.toLowerCase().includes(searchQuery) && !item.badge.toLowerCase().includes(searchQuery)) return false;
                 return true;
             });
@@ -592,15 +616,17 @@
                         : 'bg-slate-50/70 border-slate-200 hover:border-slate-300'
                 }`;
 
+                const badgeStyle = item.sector === 'DOMESTIK'
+                    ? 'bg-primary-50 text-primary-700 border border-primary-100'
+                    : (item.sector === 'SAWIT'
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        : 'bg-slate-200/80 text-slate-600');
+
                 row.innerHTML = `
                     <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-center gap-1.5">
                             <span class="font-semibold text-xs sm:text-sm text-slate-900">${escapeHtml(item.name)}</span>
-                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md ${
-                                item.sector === 'DOMESTIK'
-                                    ? 'bg-primary-50 text-primary-700 border border-primary-100'
-                                    : 'bg-slate-200/80 text-slate-600'
-                            }">${escapeHtml(item.badge)}</span>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md ${badgeStyle}">${escapeHtml(item.badge)}</span>
                         </div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0 ml-auto">
@@ -847,7 +873,8 @@
 
             mukItems.forEach(item => {
                 if (item.qty > 0) {
-                    itemLines.push(`${no++}. ${item.name} — ${item.qty} eks`);
+                    const prefix = item.sector === 'SAWIT' ? '[Sektor Kelapa Sawit] ' : '';
+                    itemLines.push(`${no++}. ${prefix}${item.name} — ${item.qty} eks`);
                     grandTotal += item.qty;
                 }
             });
@@ -941,12 +968,22 @@
             // Susun objek rekap untuk disimpan otomatis ke Google Sheets
             if (LOCKED_GOOGLE_SHEET_WEBAPP_URL && LOCKED_GOOGLE_SHEET_WEBAPP_URL.startsWith('http')) {
                 const itemsMap = {};
+                const sawitCustomList = [];
                 mukItems.forEach(item => {
-                    if (item.qty > 0) itemsMap[item.id] = item.qty;
+                    if (item.qty > 0) {
+                        if (item.sector === 'SAWIT') {
+                            sawitCustomList.push({ sector: 'Sektor Kelapa Sawit', name: item.name, qty: item.qty });
+                        } else {
+                            itemsMap[item.id] = item.qty;
+                        }
+                    }
                 });
-                const cleanCustom = customMukItems
-                    .filter(c => c.name.trim() !== '' && c.qty > 0)
-                    .map(c => ({ sector: c.sector, name: c.name.trim(), qty: c.qty }));
+                const cleanCustom = [
+                    ...sawitCustomList,
+                    ...customMukItems
+                        .filter(c => c.name.trim() !== '' && c.qty > 0)
+                        .map(c => ({ sector: c.sector, name: c.name.trim(), qty: c.qty }))
+                ];
 
                 const payload = {
                     action: 'upsert',
