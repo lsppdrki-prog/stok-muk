@@ -56,6 +56,426 @@
         .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
     </style>
+<style id="bento-emerald-soft-ui-patch">
+  :root {
+    --em-50: #f0fdf4;
+    --em-100: #dcfce7;
+    --em-200: #bbf7d0;
+    --em-500: #10b981;
+    --em-600: #059669;
+    --em-700: #047857;
+    --em-800: #065f46;
+    --em-900: #064e3b;
+    --line-soft: #e2e8f0;
+    --line-mid: #cbd5e1;
+    --line-hover: rgba(16, 185, 129, 0.45);
+    --surface: #ffffff;
+    --surface-sub: #f8fafc;
+    --canvas: #f1f5f9;
+    --radius-card: 1rem;
+    --radius-ctrl: 0.75rem;
+  }
+
+  /* Polyfill utilitas Tailwind v4 yang tidak ada di CDN v3 */
+  .shadow-2xs { box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.03) !important; }
+  .backdrop-blur-xs { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .w-13 { width: 3.25rem; }
+  .h-13 { height: 3.25rem; }
+
+  /* 1. Kanvas Sejuk & Tipografi Nyaman di Mata (60-30-10) */
+  body {
+    background-color: var(--canvas) !important;
+    color: #1e293b;
+  }
+
+  :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--em-600) !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14) !important;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.45);
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(5, 150, 105, 0.55);
+  }
+
+  /* 2. Login Screen (Soft Outlined Bento + Eye-Comfort Emerald) */
+  #admin-login-screen {
+    background:
+      radial-gradient(circle at 18% 20%, rgba(16, 185, 129, 0.09), transparent 45%),
+      radial-gradient(circle at 82% 80%, rgba(148, 163, 184, 0.12), transparent 45%),
+      var(--canvas) !important;
+  }
+
+  #admin-login-screen > div {
+    background-color: var(--surface) !important;
+    border: 1px solid var(--line-soft) !important;
+    border-radius: 1.25rem !important;
+    box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08) !important;
+    padding: 0.875rem !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  #admin-login-screen > div > div:first-child {
+    background: linear-gradient(135deg, #064e3b 0%, #047857 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(16, 185, 129, 0.25) !important;
+    border-radius: var(--radius-card) !important;
+    padding: 1.15rem 1.25rem !important;
+  }
+
+  #admin-login-screen > div > div:first-child .text-primary-300 {
+    color: #a7f3d0 !important;
+  }
+
+  #admin-login-screen > div > div:first-child .text-slate-300 {
+    color: #d1fae5 !important;
+  }
+
+  #admin-login-screen form {
+    background-color: var(--surface-sub);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-card);
+    padding: 1.25rem !important;
+  }
+
+  #admin-login-screen #login-email,
+  #admin-login-screen #login-password {
+    background-color: var(--surface) !important;
+    border: 1px solid var(--line-mid) !important;
+    border-radius: var(--radius-ctrl) !important;
+  }
+
+  #admin-login-screen #login-email:focus,
+  #admin-login-screen #login-password:focus {
+    border-color: var(--em-600) !important;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12) !important;
+  }
+
+  #admin-login-screen form code {
+    background-color: var(--em-50) !important;
+    color: var(--em-700) !important;
+    border: 1px solid var(--em-200);
+  }
+
+  #admin-login-screen #login-remember {
+    accent-color: var(--em-600);
+  }
+
+  #admin-login-screen button[type="submit"] {
+    background-color: var(--em-600) !important;
+    border: 1px solid var(--em-700) !important;
+    border-radius: var(--radius-ctrl) !important;
+    box-shadow: 0 4px 12px -2px rgba(5, 150, 105, 0.25) !important;
+  }
+
+  #admin-login-screen button[type="submit"]:hover {
+    background-color: var(--em-700) !important;
+  }
+
+  /* 3. Sidebar & Header (Clean Soft Outlined) */
+  #admin-sidebar {
+    background-color: var(--surface) !important;
+    color: #475569 !important;
+    border-right: 1px solid var(--line-soft) !important;
+  }
+
+  #admin-sidebar > div:first-child {
+    border-bottom: 1px solid var(--line-soft) !important;
+  }
+
+  #admin-sidebar > div:first-child .text-white {
+    color: #0f172a !important;
+  }
+
+  #admin-sidebar > div:first-child > div > div:first-child {
+    border: 1px solid var(--line-soft);
+    box-shadow: none !important;
+  }
+
+  #admin-sidebar nav button {
+    border: 1px solid transparent;
+    border-radius: var(--radius-ctrl) !important;
+    color: #475569 !important;
+  }
+
+  #admin-sidebar nav button:hover {
+    background-color: var(--surface-sub) !important;
+    border-color: var(--line-soft) !important;
+    color: #0f172a !important;
+  }
+
+  #admin-sidebar nav button.bg-primary-600 {
+    background-color: var(--em-50) !important;
+    color: var(--em-800) !important;
+    border: 1px solid var(--em-200) !important;
+    box-shadow: none !important;
+  }
+
+  #admin-sidebar > div:last-child {
+    border-top: 1px solid var(--line-soft) !important;
+    background-color: var(--surface-sub);
+  }
+
+  #admin-sidebar > div:last-child .text-emerald-400 {
+    color: var(--em-700) !important;
+  }
+
+  header {
+    background-color: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line-soft) !important;
+  }
+
+  #breadcrumb-current-label,
+  #sheet-sync-status-label {
+    color: var(--em-700) !important;
+  }
+
+  #btn-sync-sheet {
+    background-color: var(--em-600) !important;
+    border: 1px solid var(--em-700) !important;
+    border-radius: var(--radius-ctrl) !important;
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.18) !important;
+  }
+  #btn-sync-sheet:hover {
+    background-color: var(--em-700) !important;
+  }
+
+  header button[onclick="logoutAdmin()"] {
+    background-color: var(--surface) !important;
+    border: 1px solid var(--line-mid) !important;
+    border-radius: var(--radius-ctrl) !important;
+  }
+
+  /* 4. Bento Grid Cards (Soft Outlined 1px #e2e8f0, Enak di Mata) */
+  #section-overview > div,
+  #section-analytics,
+  #section-advisor-chart,
+  #section-form,
+  #section-rekap-item,
+  #section-orders,
+  #section-gdrive {
+    background-color: var(--surface) !important;
+    border: 1px solid var(--line-soft) !important;
+    border-radius: var(--radius-card) !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  #section-overview > div:hover {
+    border-color: var(--line-hover) !important;
+    box-shadow: 0 6px 16px -6px rgba(5, 150, 105, 0.10) !important;
+  }
+
+  #section-overview { gap: 1rem !important; }
+  #admin-workspace-grid { gap: 1.25rem !important; }
+  @media (min-width: 1280px) {
+    #section-overview { gap: 1.15rem !important; }
+    #admin-workspace-grid { gap: 1.35rem !important; }
+    #orders-cards-wrapper {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+
+  #item-summary-grid > div,
+  #analytics-charts-body > div,
+  #orders-cards-wrapper > div,
+  #gdrive-schemas-grid > div {
+    background-color: var(--surface) !important;
+    border: 1px solid var(--line-soft) !important;
+    border-radius: 0.9rem !important;
+    box-shadow: none !important;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+  }
+
+  #orders-cards-wrapper > div:hover,
+  #gdrive-schemas-grid > div:hover {
+    border-color: var(--line-hover) !important;
+    background-color: #fcfefd !important;
+  }
+
+  /* 5. Filter Pills, Input & Kontrol Netral (Hanya Elemen Aktif yang Emerald) */
+  #status-quick-pills button,
+  #period-btn-ALL,
+  #period-btn-TODAY,
+  #period-btn-THIS_MONTH,
+  #period-btn-LAST_MONTH,
+  #admin-sec-tab-ALL,
+  #admin-sec-tab-DOMESTIK,
+  #admin-sec-tab-SAWIT {
+    background-color: var(--surface) !important;
+    border: 1px solid var(--line-mid) !important;
+    color: #475569 !important;
+    border-radius: var(--radius-ctrl) !important;
+    box-shadow: none !important;
+  }
+
+  #status-quick-pills button:hover,
+  #period-btn-ALL:hover,
+  #period-btn-TODAY:hover,
+  #period-btn-THIS_MONTH:hover,
+  #period-btn-LAST_MONTH:hover {
+    background-color: var(--surface-sub) !important;
+    color: #0f172a !important;
+  }
+
+  #status-quick-pills button.bg-primary-600,
+  #period-btn-ALL.bg-primary-600,
+  #period-btn-TODAY.bg-primary-600,
+  #period-btn-THIS_MONTH.bg-primary-600,
+  #period-btn-LAST_MONTH.bg-primary-600,
+  #admin-sec-tab-ALL.bg-primary-600,
+  #admin-sec-tab-DOMESTIK.bg-primary-600,
+  #admin-sec-tab-SAWIT.bg-primary-600 {
+    background-color: var(--em-50) !important;
+    border: 1px solid var(--em-500) !important;
+    color: var(--em-800) !important;
+  }
+
+  #status-quick-pills button.bg-primary-600 span:last-child {
+    background-color: var(--em-600) !important;
+    color: #ffffff !important;
+  }
+
+  #section-orders input[type="text"],
+  #section-orders input[type="date"],
+  #section-orders select:not(#bulk-status-select),
+  #section-form input,
+  #section-form select,
+  #section-form textarea {
+    background-color: var(--surface) !important;
+    border: 1px solid var(--line-mid) !important;
+    border-radius: var(--radius-ctrl) !important;
+  }
+
+  #section-orders input:focus,
+  #section-orders select:not(#bulk-status-select):focus,
+  #section-form input:focus,
+  #section-form select:focus,
+  #section-form textarea:focus {
+    border-color: var(--em-600) !important;
+  }
+
+  /* Bar Periode Netral (Tidak Bertumpuk Hijau) */
+  #section-orders .bg-slate-50.border {
+    background-color: var(--surface-sub) !important;
+    border: 1px solid var(--line-soft) !important;
+    border-radius: var(--radius-ctrl) !important;
+  }
+
+  /* Bar Aksi Massal Halus + Perbaikan Kontras #bulk-status-select */
+  #bulk-action-bar {
+    background-color: var(--surface-sub) !important;
+    border: 1px solid var(--line-soft) !important;
+    border-radius: var(--radius-ctrl) !important;
+  }
+
+  #bulk-status-select,
+  #admin-order-form button[type="submit"] {
+    background-color: var(--em-600) !important;
+    border: 1px solid var(--em-700) !important;
+    color: #ffffff !important;
+    border-radius: var(--radius-ctrl) !important;
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.16) !important;
+  }
+  #bulk-status-select:hover,
+  #admin-order-form button[type="submit"]:hover {
+    background-color: var(--em-700) !important;
+  }
+
+  #orders-filtered-badge {
+    background-color: var(--em-50) !important;
+    color: var(--em-800) !important;
+    border: 1px solid var(--em-200) !important;
+  }
+
+  /* Switcher Kartu / Tabel */
+  [aria-label="Pilih Mode Tampilan"] {
+    background-color: var(--surface-sub) !important;
+    border: 1px solid var(--line-soft) !important;
+    border-radius: var(--radius-ctrl) !important;
+  }
+  #view-toggle-cards.text-primary-600,
+  #view-toggle-table.text-primary-600 {
+    background-color: var(--em-600) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  /* Selaraskan warna angka total (eks) agar tidak ungu */
+  #orders-table-body td.text-primary-600,
+  #item-summary-grid span.text-primary-600,
+  #orders-cards-wrapper span.text-primary-700 {
+    color: var(--em-700) !important;
+  }
+  #orders-cards-wrapper span.bg-primary-50 {
+    background-color: var(--em-50) !important;
+    border: 1px solid var(--em-200);
+  }
+
+  /* 6. Tabel Desktop: Sticky Header Netral, Zebra Halus, Spasi Lega */
+  #orders-table-wrapper {
+    border: 1px solid var(--line-soft) !important;
+    border-radius: 0.9rem !important;
+  }
+  #orders-table-wrapper > div {
+    max-height: min(68vh, 660px);
+    overflow-y: auto;
+  }
+  #orders-table-wrapper thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--surface-sub) !important;
+    color: #475569 !important;
+    border-bottom: 1px solid var(--line-soft) !important;
+  }
+  #orders-table-wrapper thead th[data-sort-active="true"] {
+    color: var(--em-800) !important;
+    background-color: var(--em-50) !important;
+  }
+  #orders-table-body tr:nth-child(even) {
+    background-color: #fafbfc;
+  }
+  #orders-table-body tr:hover {
+    background-color: #f4fbf7 !important;
+  }
+  #orders-table-body tr:has(input[type="checkbox"]:checked) {
+    background-color: var(--em-50) !important;
+  }
+  #orders-table-body td {
+    padding-top: 0.85rem !important;
+    padding-bottom: 0.85rem !important;
+  }
+
+  /* Modal Soft Outlined */
+  #paste-wa-modal > div,
+  #quick-edit-modal > div,
+  #detail-order-modal > div,
+  #delete-confirm-modal > div,
+  #change-password-modal > div,
+  #gdrive-modal > div,
+  #qr-confirm-modal > div {
+    border: 1px solid var(--line-mid) !important;
+    border-radius: 1.125rem !important;
+    box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.16) !important;
+  }
+
+  /* Loading Shimmer State Saat Sinkronisasi Sheet */
+  .is-syncing #section-overview h3,
+  .is-syncing #orders-cards-wrapper,
+  .is-syncing #orders-table-body {
+    opacity: 0.55;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+</style>
+
 </head>
 <body class="bg-[#f4f7fa] text-slate-800 antialiased min-h-screen flex flex-col">
 
@@ -3188,5 +3608,547 @@
                 .replace(/'/g, '&#39;');
         }
     </script>
+<script id="admin-high-priority-ux-patch">
+(function () {
+  // 1. Definisi printBeritaAcara (Perbaikan Tombol BAST)
+  window.printBeritaAcara = function (id) {
+    const rec = (typeof orderRecords !== 'undefined' ? orderRecords : []).find(r => r.id === id);
+    if (!rec) {
+      if (typeof showToast === 'function') showToast('Data pesanan tidak ditemukan.', 'error');
+      return;
+    }
+
+    const itemsList = getRecordItemsSummaryList(rec);
+    const totalEks = getRecordTotalEks(rec);
+    const isKirim = rec.metode === 'Mohon Kirim ke Alamat';
+    const qrUrl = buildQrConfirmUrl(rec);
+
+    const win = window.open('', '_blank', 'width=820,height=940');
+    if (!win) {
+      showToast('Izinkan popup browser untuk mencetak Berita Acara (BAST).', 'error');
+      return;
+    }
+
+    win.document.write(`
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="UTF-8">
+        <title>BAST MUK - ${escapeHtml(rec.nama)}</title>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>
+        <style>
+          * { box-sizing: border-box; }
+          body { font-family: Arial, Helvetica, sans-serif; margin: 22px; color: #0f172a; line-height: 1.5; font-size: 12.5px; }
+          .sheet { max-width: 740px; margin: 0 auto; border: 2px solid #0f172a; padding: 24px 28px; }
+          .kop { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px double #0f172a; padding-bottom: 10px; margin-bottom: 16px; }
+          .kop h2 { margin: 0; font-size: 15.5px; text-transform: uppercase; }
+          .kop p { margin: 2px 0; font-size: 11px; color: #334155; }
+          .badge { border: 2px solid #047857; color: #047857; background: #ecfdf5; padding: 5px 12px; font-weight: bold; font-size: 12px; text-align: center; }
+          .title { text-align: center; font-size: 14.5px; font-weight: bold; text-decoration: underline; margin: 10px 0 4px; }
+          .subtitle { text-align: center; font-size: 11.5px; color: #475569; margin-bottom: 16px; }
+          .party-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; margin: 10px 0 14px; }
+          table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; }
+          th, td { border: 1px solid #0f172a; padding: 6px 10px; }
+          th { background: #f1f5f9; text-align: left; }
+          .sign-grid { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 26px; gap: 16px; }
+          .sign-col { width: 34%; text-align: center; }
+          .sign-space { height: 60px; }
+          .qr-wrap { width: 26%; text-align: center; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px; }
+          @media print { body { margin: 0; } }
+        </style>
+      </head>
+      <body>
+        <div class="sheet">
+          <div class="kop">
+            <div>
+              <h2>LSP RATU KOMPETENSI INDONESIA</h2>
+              <p>Divisi Logistik & Pengendalian Materi Uji Kompetensi (MUK)</p>
+              <p>Telp/WA Admin: 0813-8832-6646</p>
+            </div>
+            <div class="badge">BERITA ACARA<br>SERAH TERIMA</div>
+          </div>
+
+          <div class="title">BERITA ACARA SERAH TERIMA PERANGKAT MUK</div>
+          <div class="subtitle">Nomor Dokumen: <strong>BAST/${escapeHtml(rec.id)}</strong> &bull; Tanggal: <strong>${escapeHtml(formatDateIndoLong(rec.tanggal))}</strong></div>
+
+          <p>Pada hari ini, <strong>${escapeHtml(formatDateIndoLong(rec.tanggal))}</strong>, telah dilakukan serah terima perangkat Materi Uji Kompetensi (MUK) antara:</p>
+          <div class="party-box">
+            <div><strong>Pihak Pertama (Penyerah):</strong> Admin Logistik LSP Ratu Kompetensi Indonesia</div>
+            <div><strong>Pihak Kedua (Penerima):</strong> ${escapeHtml(rec.nama)} (No. HP/WA: ${escapeHtml(rec.hp || '-')})</div>
+            <div><strong>Metode Penyerahan:</strong> ${escapeHtml(rec.metode)}${isKirim && rec.alamat ? ` — ${escapeHtml(rec.alamat)}` : ''}</div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th style="width:42px; text-align:center;">No</th>
+                <th>Nama Skema / Perangkat MUK</th>
+                <th style="width:110px; text-align:right;">Jumlah</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${itemsList.map((it, idx) => `
+                <tr>
+                  <td style="text-align:center;">${idx + 1}</td>
+                  <td>${escapeHtml(it.fullLabel)}</td>
+                  <td style="text-align:right; font-weight:bold;">${it.qty} eks</td>
+                </tr>
+              `).join('')}
+              <tr style="background:#f8fafc;">
+                <th colspan="2" style="text-align:right;">TOTAL PERANGKAT DISERAHKAN</th>
+                <th style="text-align:right;">${totalEks} eks</th>
+              </tr>
+            </tbody>
+          </table>
+
+          ${rec.catatan ? `<p><strong>Catatan / Resi:</strong> ${escapeHtml(rec.catatan)}</p>` : ''}
+          <p>Demikian Berita Acara Serah Terima ini dibuat untuk dipergunakan sebagaimana mestinya. Perangkat telah diperiksa dalam kondisi lengkap dan baik.</p>
+
+          <div class="sign-grid">
+            <div class="sign-col">
+              Pihak Pertama,<br><strong>Admin Logistik LSP</strong>
+              <div class="sign-space"></div>
+              ( ...................................... )
+            </div>
+            <div class="qr-wrap">
+              <div id="bast-qr-box" style="display:inline-block;"></div>
+              <div style="font-size:9px; color:#475569; margin-top:4px;">Scan Konfirmasi Terima</div>
+            </div>
+            <div class="sign-col">
+              Pihak Kedua,<br><strong>Asesor / Penerima</strong>
+              <div class="sign-space"></div>
+              ( <strong>${escapeHtml(rec.nama)}</strong> )
+            </div>
+          </div>
+        </div>
+        <script>
+          new QRCode(document.getElementById('bast-qr-box'), {
+            text: ${JSON.stringify(qrUrl)},
+            width: 78,
+            height: 78,
+            correctLevel: QRCode.CorrectLevel.L
+          });
+          setTimeout(function() { window.print(); }, 450);
+        <\/script>
+      </body>
+      </html>
+    `);
+    win.document.close();
+  };
+
+  // 2. Perbaikan sort kolom 'subject' & indikator sort aktif
+  const _origGetFilteredSortedRecords = window.getFilteredSortedRecords;
+  window.getFilteredSortedRecords = function () {
+    const res = _origGetFilteredSortedRecords();
+    if (typeof tableSortKey !== 'undefined' && tableSortKey === 'subject') {
+      res.filtered.sort((a, b) => {
+        const va = getRecordItemsSummaryList(a).map(i => i.label).join(', ').toLowerCase();
+        const vb = getRecordItemsSummaryList(b).map(i => i.label).join(', ').toLowerCase();
+        if (va < vb) return tableSortDir === 'asc' ? -1 : 1;
+        if (va > vb) return tableSortDir === 'asc' ? 1 : -1;
+        return 0;
+      });
+    }
+    return res;
+  };
+
+  function updateSortHeaderIndicators() {
+    document.querySelectorAll('#orders-table-wrapper thead th[onclick]').forEach(th => {
+      const attr = th.getAttribute('onclick') || '';
+      const match = attr.match(/toggleTableSort\('([^']+)'\)/);
+      const colKey = match ? match[1] : '';
+      const isActive = colKey === tableSortKey;
+      th.setAttribute('data-sort-active', isActive ? 'true' : 'false');
+      const icon = th.querySelector('i');
+      if (icon) {
+        if (!isActive) {
+          icon.className = 'fa-solid fa-sort text-[10px] text-slate-400 ml-1';
+        } else {
+          icon.className = tableSortDir === 'asc'
+            ? 'fa-solid fa-sort-up text-[11px] text-emerald-600 ml-1'
+            : 'fa-solid fa-sort-down text-[11px] text-emerald-600 ml-1';
+        }
+      }
+    });
+  }
+
+  // 2b. Ekstrak & Tampilkan Waktu Masuk Pesanan (JAM HH:MM WIB) dari ID/Timestamp tanpa ubah kode.gs
+  function formatOrderTimeWIB(rec) {
+    if (!rec) return '';
+    let ts = null;
+
+    // Cek field waktu jika ada
+    const rawTime = rec.waktu || rec.jam || rec.createdAt || rec.timestamp;
+    if (rawTime) {
+      const parsed = new Date(rawTime);
+      if (!isNaN(parsed.getTime())) ts = parsed.getTime();
+    }
+
+    // Ekstrak epoch ms dari ID format ORD-1796295300680
+    if (ts === null && rec.id) {
+      const m = String(rec.id).match(/(\d{12,13})/);
+      if (m) {
+        const num = Number(m[1]);
+        if (num > 1577836800000 && num < 4102444800000) {
+          ts = num;
+        }
+      }
+    }
+
+    if (ts === null) return '';
+    try {
+      const formatted = new Intl.DateTimeFormat('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(new Date(ts)).replace('.', ':');
+      return `JAM ${formatted} WIB`;
+    } catch (e) {
+      const d = new Date(ts);
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `JAM ${hh}:${mm} WIB`;
+    }
+  }
+
+  function injectOrderEntryTimes() {
+    if (typeof orderRecords === 'undefined') return;
+    const recMap = new Map(orderRecords.map(r => [String(r.id), r]));
+
+    // 1. Kolom "Asesor & Tanggal" di Mode Tabel
+    document.querySelectorAll('#orders-table-body tr').forEach(tr => {
+      const cell = tr.querySelector('td:nth-child(2)');
+      if (!cell || cell.querySelector('.order-entry-time-badge')) return;
+      const idEl = cell.querySelector('.font-mono');
+      const idText = idEl ? idEl.textContent.trim() : '';
+      const rec = recMap.get(idText);
+      const jamText = formatOrderTimeWIB(rec);
+      if (!jamText) return;
+
+      const metaDiv = cell.querySelector('.text-\\[11px\\]') || cell.children[1];
+      if (metaDiv) {
+        const badge = document.createElement('span');
+        badge.className = 'order-entry-time-badge inline-flex items-center gap-1 ml-1.5 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold text-[10px]';
+        badge.innerHTML = `<i class="fa-regular fa-clock text-[9px]"></i>${jamText}`;
+        metaDiv.appendChild(badge);
+      }
+    });
+
+    // 2. Header Kartu Pesanan di Mode Kartu
+    document.querySelectorAll('#orders-cards-wrapper > div').forEach(card => {
+      if (card.querySelector('.order-entry-time-badge')) return;
+      const idEl = card.querySelector('.font-mono');
+      const idText = idEl ? idEl.textContent.trim() : '';
+      const rec = recMap.get(idText);
+      const jamText = formatOrderTimeWIB(rec);
+      if (!jamText) return;
+
+      const metaRow = idEl ? idEl.parentElement : null;
+      if (metaRow) {
+        const badge = document.createElement('span');
+        badge.className = 'order-entry-time-badge inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold text-[10px]';
+        badge.innerHTML = `<i class="fa-regular fa-clock text-[9px]"></i>${jamText}`;
+        metaRow.appendChild(badge);
+      }
+    });
+  }
+
+  // 3. Debounce pencarian & cegah flicker Chart.js
+  let _lastChartSignature = '';
+  const _origRenderAnalyticsCharts = window.renderAnalyticsCharts;
+  window.renderAnalyticsCharts = function (periodRecords) {
+    const sig = `${orderRecords.length}::${periodRecords.map(r => r.id + '_' + getRecordTotalEks(r) + '_' + r.tanggal).join('|')}`;
+    if (sig === _lastChartSignature) return;
+    _lastChartSignature = sig;
+    _origRenderAnalyticsCharts(periodRecords);
+  };
+
+  const _origRenderOrdersList = window.renderOrdersList;
+  window.renderOrdersList = function () {
+    _origRenderOrdersList();
+    injectOrderEntryTimes();
+    updateSortHeaderIndicators();
+    injectButtonAriaLabels();
+  };
+
+  // 4. Loading state sinkronisasi & cek offline
+  const _origSyncFromGoogleSheet = window.syncFromGoogleSheet;
+  window.syncFromGoogleSheet = async function (showNotification = true) {
+    const shell = document.getElementById('admin-app-shell');
+    const statusLbl = document.getElementById('sheet-sync-status-label');
+    if (shell) shell.classList.add('is-syncing');
+    if (statusLbl) {
+      statusLbl.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i>Menyinkronkan data dari Google Sheets...';
+    }
+    try {
+      await _origSyncFromGoogleSheet(showNotification);
+    } finally {
+      if (shell) shell.classList.remove('is-syncing');
+    }
+  };
+
+  const _origPushRecord = window.pushRecordToGoogleSheet;
+  window.pushRecordToGoogleSheet = function (record) {
+    if (!navigator.onLine) {
+      showToast('Anda sedang offline. Data disimpan lokal dan perlu disinkronkan ulang nanti.', 'info');
+      return;
+    }
+    _origPushRecord(record);
+  };
+
+  const _origDeleteRecord = window.deleteRecordFromGoogleSheet;
+  window.deleteRecordFromGoogleSheet = function (id) {
+    if (!navigator.onLine) {
+      showToast('Anda sedang offline. Hapus data hanya tersimpan lokal.', 'info');
+      return;
+    }
+    _origDeleteRecord(id);
+  };
+
+  // 5. Aksesibilitas modal, keyboard shortcut & ARIA
+  const MODAL_IDS = [
+    'paste-wa-modal',
+    'quick-edit-modal',
+    'detail-order-modal',
+    'delete-confirm-modal',
+    'change-password-modal',
+    'gdrive-modal',
+    'qr-confirm-modal'
+  ];
+
+  function closeModalById(id) {
+    const map = {
+      'paste-wa-modal': window.closePasteModal,
+      'quick-edit-modal': window.closeQuickEditModal,
+      'detail-order-modal': window.closeDetailModal,
+      'delete-confirm-modal': window.closeDeleteModal,
+      'change-password-modal': window.closeChangePasswordModal,
+      'gdrive-modal': window.closeDriveModal,
+      'qr-confirm-modal': window.closeQrConfirmModal
+    };
+    if (typeof map[id] === 'function') map[id]();
+    else document.getElementById(id)?.classList.add('hidden');
+  }
+
+  function injectButtonAriaLabels() {
+    document.querySelectorAll('button[title]:not([aria-label])').forEach(btn => {
+      btn.setAttribute('aria-label', btn.getAttribute('title'));
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) {
+      searchInput.removeAttribute('oninput');
+      let debounceTimer = null;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => window.renderOrdersList(), 220);
+      });
+    }
+
+    const toastContainer = document.getElementById('toast-container');
+    if (toastContainer) toastContainer.setAttribute('aria-live', 'polite');
+
+    MODAL_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.setAttribute('role', 'dialog');
+      el.setAttribute('aria-modal', 'true');
+      el.addEventListener('click', (e) => {
+        if (e.target === el) closeModalById(id);
+      });
+    });
+
+    const eyeIcon = document.getElementById('login-eye-icon');
+    if (eyeIcon && eyeIcon.parentElement) {
+      eyeIcon.parentElement.setAttribute('aria-label', 'Tampilkan atau sembunyikan kata sandi');
+    }
+
+    injectButtonAriaLabels();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      for (let i = MODAL_IDS.length - 1; i >= 0; i--) {
+        const modal = document.getElementById(MODAL_IDS[i]);
+        if (modal && !modal.classList.contains('hidden')) {
+          e.preventDefault();
+          closeModalById(MODAL_IDS[i]);
+          return;
+        }
+      }
+    }
+
+    const isSearchShortcut = ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') ||
+      (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName));
+
+    if (isSearchShortcut) {
+      const searchEl = document.getElementById('search-input');
+      const shell = document.getElementById('admin-app-shell');
+      if (searchEl && shell && !shell.classList.contains('hidden')) {
+        e.preventDefault();
+        searchEl.focus();
+        searchEl.select();
+      }
+    }
+  });
+
+  // 6. Audio Notifikasi Pesanan Masuk (Web Audio API + Auto-Poll 30 dtk tanpa ubah kode.gs)
+  const SOUND_PREF_KEY = 'lsp_muk_sound_enabled_v1';
+  let _audioCtx = null;
+  let _knownOrderIds = new Set();
+  let _hasInitialSync = false;
+  let _pollTimer = null;
+
+  function isSoundEnabled() {
+    const val = localStorage.getItem(SOUND_PREF_KEY);
+    return val === null ? true : val === 'true';
+  }
+
+  function ensureAudioContext() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!_audioCtx) _audioCtx = new Ctx();
+    if (_audioCtx.state === 'suspended') {
+      _audioCtx.resume().catch(() => {});
+    }
+    return _audioCtx;
+  }
+
+  window.playIncomingOrderSound = function () {
+    if (!isSoundEnabled()) return;
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const notes = [
+        { freq: 659.25, start: 0.0, dur: 0.16 },
+        { freq: 880.00, start: 0.13, dur: 0.24 }
+      ];
+      notes.forEach(n => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(n.freq, now + n.start);
+        gain.gain.setValueAtTime(0.0001, now + n.start);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + n.start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + n.start);
+        osc.stop(now + n.start + n.dur + 0.02);
+      });
+    } catch (e) {}
+  };
+
+  window.speakOrderNotification = function (text) {
+    if (!isSoundEnabled() || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'id-ID';
+      utter.rate = 1.0;
+      utter.pitch = 1.0;
+      utter.volume = 1.0;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const idVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('id'));
+      if (idVoice) utter.voice = idVoice;
+      window.speechSynthesis.speak(utter);
+    } catch (e) {}
+  };
+
+  function updateSoundToggleBtnUI(btn) {
+    if (!btn) return;
+    const enabled = isSoundEnabled();
+    btn.title = enabled ? 'Suara notifikasi aktif (klik untuk bisukan / tes)' : 'Suara notifikasi dibisukan (klik untuk aktifkan)';
+    btn.setAttribute('aria-label', btn.title);
+    btn.className = enabled
+      ? 'px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-[1.5px] border-emerald-600 text-xs font-semibold transition-colors flex items-center gap-1.5'
+      : 'px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-500 border-[1.5px] border-slate-400 text-xs font-semibold transition-colors flex items-center gap-1.5';
+    btn.innerHTML = enabled
+      ? '<i class="fa-solid fa-volume-high text-emerald-700"></i><span class="hidden sm:inline">Suara: ON</span>'
+      : '<i class="fa-solid fa-volume-xmark"></i><span class="hidden sm:inline">Suara: OFF</span>';
+  }
+
+  function injectSoundToggleButton() {
+    const syncBtn = document.getElementById('btn-sync-sheet');
+    if (!syncBtn || document.getElementById('btn-sound-toggle')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'btn-sound-toggle';
+    updateSoundToggleBtnUI(btn);
+    btn.addEventListener('click', () => {
+      const next = !isSoundEnabled();
+      localStorage.setItem(SOUND_PREF_KEY, String(next));
+      updateSoundToggleBtnUI(btn);
+      if (next) {
+        ensureAudioContext();
+        window.playIncomingOrderSound();
+        setTimeout(() => window.speakOrderNotification('Notifikasi suara pesanan MUK aktif.'), 280);
+        showToast('Audio & suara Text-to-Speech diaktifkan.', 'success');
+      } else {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        showToast('Audio notifikasi dibisukan.', 'info');
+      }
+    });
+    syncBtn.parentElement.insertBefore(btn, syncBtn);
+  }
+
+  // Deteksi pesanan baru saat sinkronisasi dari Google Sheets
+  const _origApplySyncedPayload = window.applySyncedPayload;
+  window.applySyncedPayload = function (data) {
+    if (typeof orderRecords !== 'undefined') {
+      orderRecords.forEach(r => _knownOrderIds.add(String(r.id)));
+    }
+
+    const incoming = Array.isArray(data?.records) ? data.records : [];
+    const newOrders = _hasInitialSync
+      ? incoming.filter(r => r && r.id && !_knownOrderIds.has(String(r.id)))
+      : [];
+
+    _origApplySyncedPayload(data);
+
+    incoming.forEach(r => {
+      if (r && r.id) _knownOrderIds.add(String(r.id));
+    });
+    _hasInitialSync = true;
+
+    if (newOrders.length > 0) {
+      window.playIncomingOrderSound();
+      const firstNama = String(newOrders[0].nama || 'Asesor').trim();
+      const totalEks = typeof getRecordTotalEks === 'function' ? getRecordTotalEks(newOrders[0]) : 0;
+      const msg = newOrders.length === 1
+        ? `Pesanan MUK baru masuk dari ${firstNama}!`
+        : `${newOrders.length} pesanan MUK baru masuk (${firstNama} & lainnya)!`;
+      const speechText = newOrders.length === 1
+        ? (totalEks > 0
+            ? `Pesanan MUK baru dari ${firstNama}, sebanyak ${totalEks} eksemplar.`
+            : `Pesanan MUK baru dari ${firstNama}.`)
+        : `Ada ${newOrders.length} pesanan MUK baru masuk, dari ${firstNama} dan lainnya.`;
+      setTimeout(() => window.speakOrderNotification(speechText), 320);
+      showToast(msg, 'success');
+    }
+  };
+
+  // Buka kunci AudioContext saat interaksi pertama pengguna & mulai polling 30 detik
+  ['pointerdown', 'keydown'].forEach(evt => {
+    document.addEventListener(evt, () => ensureAudioContext(), { once: true, passive: true });
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    injectSoundToggleButton();
+    if (_pollTimer) clearInterval(_pollTimer);
+    _pollTimer = setInterval(() => {
+      const shell = document.getElementById('admin-app-shell');
+      if (shell && !shell.classList.contains('hidden') && navigator.onLine) {
+        window.syncFromGoogleSheet(false);
+      }
+    }, 30000);
+  });
+
+})();
+</script>
 </body>
 </html>
