@@ -2,188 +2,195 @@
 <html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Katalog Permohonan Stok MUK - Marketplace Logistik LSP</title>
-    <!-- PWA Manifest & Meta Tags -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#5e52e8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Katalog Permohonan Stok MUK - Soft Outlined Bento LSP</title>
+
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="Katalog Logistik Stok Materi Uji Kompetensi (MUK) & Form Permohonan WhatsApp LSP Ratu Kompetensi Indonesia.">
+    <meta name="theme-color" content="#059669">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Stok MUK LSP">
-    <link rel="apple-touch-icon" href="image/jin.jpeg">
-    <!-- Favicon Jin Fotokopi -->
+
+    <!-- Web App Manifest & Icons -->
+    <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/jpeg" href="image/jin.jpeg">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-[#f4f7fa] text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="bg-white text-slate-800 antialiased min-h-[100dvh] flex flex-col overflow-x-hidden">
 
     <!-- Notifikasi Toast -->
-    <div id="toast-container" class="fixed top-5 right-5 z-[95] flex flex-col gap-2 pointer-events-none"></div>
+    <div id="toast-container" class="fixed top-4 right-4 z-[95] flex flex-col gap-2 pointer-events-none max-w-[90vw]"></div>
 
-    <!-- Header / Navbar Ala Marketplace -->
-    <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30 shadow-2xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-                <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 p-0.5 overflow-hidden flex items-center justify-center shadow-sm shrink-0">
-                    <img src="image/jin.jpeg" alt="Ikon Jin Logistik MUK" class="w-full h-full object-cover rounded-lg"
+    <!-- Header / Navbar Soft Outlined -->
+    <header class="bg-white border-b border-slate-800 sticky top-0 z-30">
+        <div class="w-full max-w-[440px] lg:max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                <div class="w-10 h-10 rounded-xl bg-emerald-600 border border-slate-800 p-0.5 overflow-hidden flex items-center justify-center shrink-0">
+                    <img src="image/jin.jpeg" alt="Ikon Jin Logistik MUK" class="w-full h-full object-cover rounded-[10px]"
                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <div class="hidden w-full h-full items-center justify-center bg-sky-50 text-sky-600 text-lg">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <div class="hidden w-full h-full items-center justify-center bg-emerald-600 text-white text-base">
+                        <i class="fa-solid fa-print"></i>
                     </div>
                 </div>
-                <div class="truncate">
-                    <div class="flex items-center gap-2">
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5">
                         <h1 class="font-extrabold text-slate-900 text-sm sm:text-base leading-tight truncate">Katalog Stok MUK LSP</h1>
-                        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
+                        <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0] text-[10px] font-bold shrink-0">
                             Siap Bantu Walau Cuma Dapat Thank You
                         </span>
                     </div>
-                    <p class="text-[11px] text-slate-500 truncate">Pilih perangkat MUK, Sprint &amp; Formulir TUK seperti belanja katalog</p>
+                    <p class="text-[11px] text-slate-500 leading-tight truncate mt-0.5">Siap Bantu Walau Cuma Dapat Thank You</p>
                 </div>
             </div>
 
             <!-- Search Bar Tengah Desktop -->
-            <div class="hidden md:block flex-1 max-w-md">
+            <div class="hidden lg:block flex-1 max-w-md mx-4">
                 <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
                     <input type="text" id="muk-search-input-desktop" oninput="syncSearchInputs(this.value)"
                         placeholder="Cari buku MUK, Sprint, Verifikasi TUK, Sawit..."
-                        class="w-full pl-9 pr-4 py-2 bg-slate-100/90 border border-slate-200 rounded-xl text-xs text-slate-800 focus:ring-2 focus:ring-primary-500 focus:bg-white transition-all outline-none">
+                        class="w-full pl-9 pr-4 py-2 bg-white border border-slate-800 rounded-xl text-xs text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-600 transition-all outline-none">
                 </div>
             </div>
 
-            <!-- Kanan: Tombol Install PWA, Keranjang & Reset -->
-            <div class="flex items-center gap-2 shrink-0">
-                <button type="button" id="pwa-install-btn" onclick="installPwaApp()"
-                    class="hidden items-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs font-bold shadow-sm transition-all">
-                    <i class="fa-solid fa-download"></i>
-                    <span class="hidden sm:inline">Install App</span>
-                </button>
-                <a href="#checkout-panel" class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 active:scale-[0.98] text-white text-xs font-bold shadow-sm shadow-primary-600/20 transition-all">
-                    <i class="fa-solid fa-cart-shopping"></i>
-                    <span class="hidden sm:inline">Keranjang MUK</span>
-                    <span id="header-cart-badge" class="px-1.5 py-0.2 rounded-full bg-white text-primary-700 font-extrabold text-[11px]">0</span>
+            <!-- Kanan: Tombol Keranjang & Refresh Outlined -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <a href="#checkout-panel" aria-label="Buka Keranjang MUK"
+                    class="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-[#ECFDF5] active:scale-[0.98] text-slate-900 border border-slate-800 text-xs font-bold transition-all">
+                    <i class="fa-solid fa-cart-shopping text-emerald-600"></i>
+                    <span class="hidden sm:inline">Keranjang</span>
+                    <span id="header-cart-badge" class="px-1.5 py-0.5 rounded-lg bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0] font-extrabold text-[11px] leading-none">0</span>
                 </a>
-                <button type="button" onclick="resetForm()" title="Reset Semua"
-                    class="text-xs text-slate-600 hover:text-rose-600 font-semibold px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 transition-colors flex items-center gap-1.5">
+                <button type="button" onclick="resetForm()" title="Refresh / Reset Semua" aria-label="Refresh Katalog"
+                    class="min-h-[40px] min-w-[40px] text-xs text-slate-800 hover:bg-[#ECFDF5] hover:text-emerald-700 font-semibold px-2.5 py-2 rounded-xl bg-white border border-slate-800 transition-colors flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-rotate-right"></i>
-                    <span class="hidden lg:inline">Reset</span>
+                    <span class="hidden xl:inline">Reset</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Banner Promo / Paket Cepat Marketplace -->
-    <section class="bg-gradient-to-r from-[#1c232f] via-[#27207a] to-primary-700 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div class="space-y-1">
-                <div class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded-full text-amber-300">
-                    <i class="fa-solid fa-bolt"></i>
-                    <span>Paket Bundling Asesor 1-Klik (+5 Set Lengkap)</span>
+    <!-- Main Container (Optimasi Mobile 360px - 440px, Desktop 7xl) -->
+    <main class="flex-grow w-full max-w-[440px] lg:max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3.5 pb-28 lg:py-6 overflow-x-hidden">
+        
+        <!-- Kartu Bundling Bento Ringkas (Soft Emerald Tint + Hard Outlined) -->
+        <section class="mb-4 rounded-2xl bg-[#ECFDF5] border border-slate-800 p-3 sm:p-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+                <div class="space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">
+                            <i class="fa-solid fa-bolt text-[9px]"></i>
+                            <span>BUNDLING 1-KLIK</span>
+                        </span>
+                        <span class="text-[11px] font-bold text-[#065F46]">+5 Set Lengkap</span>
+                    </div>
+                    <h2 class="font-extrabold text-slate-900 text-xs sm:text-sm leading-snug">Paket Cepat Perangkat Uji Kompetensi</h2>
+                    <p class="text-[11px] text-[#065F46] leading-snug">Otomatis tambah MUK + Sprint + Verifikasi TUK + Tanda Terima.</p>
                 </div>
-                <h2 class="font-bold text-base sm:text-lg">Pesan Perangkat Uji Kompetensi Lebih Cepat &amp; Terstruktur</h2>
-                <p class="text-xs text-slate-200">Klik tombol paket di bawah untuk otomatis menambahkan MUK + Sprint + Verifikasi TUK + Form Tanda Terima.</p>
+
+                <!-- 3 Tombol Paket Bundling dalam 1 Baris Grid Rapi -->
+                <div class="grid grid-cols-3 gap-1.5 sm:gap-2 shrink-0 lg:w-auto">
+                    <button type="button" onclick="applyQuickBundle('housekeeper')"
+                        class="min-h-[40px] px-2 sm:px-3 py-2 rounded-xl bg-white hover:bg-emerald-600 hover:text-white active:scale-[0.98] text-slate-900 border border-slate-800 font-bold text-[11px] transition-all flex items-center justify-center gap-1 min-w-0">
+                        <i class="fa-solid fa-plus text-emerald-600 group-hover:text-white shrink-0 text-[10px]"></i>
+                        <span class="truncate">Housekeeper</span>
+                    </button>
+                    <button type="button" onclick="applyQuickBundle('caretaker')"
+                        class="min-h-[40px] px-2 sm:px-3 py-2 rounded-xl bg-white hover:bg-emerald-600 hover:text-white active:scale-[0.98] text-slate-900 border border-slate-800 font-bold text-[11px] transition-all flex items-center justify-center gap-1 min-w-0">
+                        <i class="fa-solid fa-plus text-emerald-600 shrink-0 text-[10px]"></i>
+                        <span class="truncate">Caretaker</span>
+                    </button>
+                    <button type="button" onclick="applyQuickBundle('babysitter')"
+                        class="min-h-[40px] px-2 sm:px-3 py-2 rounded-xl bg-white hover:bg-emerald-600 hover:text-white active:scale-[0.98] text-slate-900 border border-slate-800 font-bold text-[11px] transition-all flex items-center justify-center gap-1 min-w-0">
+                        <i class="fa-solid fa-plus text-emerald-600 shrink-0 text-[10px]"></i>
+                        <span class="truncate">Babysitter</span>
+                    </button>
+                </div>
             </div>
-            <div class="flex flex-wrap gap-2 shrink-0">
-                <button type="button" onclick="applyQuickBundle('housekeeper')"
-                    class="px-3.5 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-amber-300 active:scale-[0.98] font-bold text-xs shadow-sm transition-all flex items-center gap-1.5">
-                    <i class="fa-solid fa-circle-plus text-primary-600"></i>
-                    <span>Bundling Housekeeper</span>
-                </button>
-                <button type="button" onclick="applyQuickBundle('caretaker')"
-                    class="px-3.5 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-amber-300 active:scale-[0.98] font-bold text-xs shadow-sm transition-all flex items-center gap-1.5">
-                    <i class="fa-solid fa-circle-plus text-primary-600"></i>
-                    <span>Bundling Caretaker</span>
-                </button>
-                <button type="button" onclick="applyQuickBundle('babysitter')"
-                    class="px-3.5 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-amber-300 active:scale-[0.98] font-bold text-xs shadow-sm transition-all flex items-center gap-1.5">
-                    <i class="fa-solid fa-circle-plus text-primary-600"></i>
-                    <span>Bundling Babysitter</span>
-                </button>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Main Marketplace Layout -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 lg:pb-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+            
+            <!-- KOLOM KIRI (8 Kolom): FILTER & KATALOG PRODUK MUK BERGAMBAR -->
+            <div class="lg:col-span-8 space-y-3.5 sm:space-y-4">
 
-            <!-- KOLOM KIRI (8 Kolom): KATALOG PRODUK MUK BERGAMBAR -->
-            <div class="lg:col-span-8 space-y-5">
-
-                <!-- Filter Kategori Ala Marketplace & Pencarian Mobile -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 sm:p-4 shadow-2xs space-y-3">
-                    <div class="md:hidden relative">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <!-- Bento Search & Tab Kategori (Soft Outlined) -->
+                <div class="bg-white rounded-2xl border border-slate-800 p-3 sm:p-4 space-y-2.5">
+                    <!-- Pencarian Mobile -->
+                    <div class="lg:hidden relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
                         <input type="text" id="muk-search-input-mobile" oninput="syncSearchInputs(this.value)"
-                            placeholder="Cari buku MUK, Sprint, Verifikasi TUK, Sawit..."
-                            class="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:ring-2 focus:ring-primary-500 focus:bg-white outline-none">
+                            placeholder="Cari buku MUK, Sprint, Verifikasi TUK..."
+                            class="w-full min-h-[40px] pl-9 pr-3 py-2 bg-white border border-slate-800 rounded-xl text-xs text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-600 outline-none">
                     </div>
 
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
-                            <button type="button" id="sector-tab-ALL" onclick="setSectorFilter('ALL')"
-                                class="px-4 py-2 rounded-xl text-xs font-bold bg-primary-600 text-white shadow-sm shadow-primary-600/20 whitespace-nowrap transition-all flex items-center gap-1.5">
-                                <i class="fa-solid fa-border-all"></i>
-                                <span>Semua Katalog (12)</span>
-                            </button>
-                            <button type="button" id="sector-tab-DOMESTIK" onclick="setSectorFilter('DOMESTIK')"
-                                class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition-all flex items-center gap-1.5">
-                                <i class="fa-solid fa-house-user text-primary-600"></i>
-                                <span>Pekerja Domestik</span>
-                            </button>
-                            <button type="button" id="sector-tab-SAWIT" onclick="setSectorFilter('SAWIT')"
-                                class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition-all flex items-center gap-1.5">
-                                <i class="fa-solid fa-seedling text-emerald-600"></i>
-                                <span>Sektor Kelapa Sawit</span>
-                            </button>
-                            <button type="button" id="sector-tab-UMUM" onclick="setSectorFilter('UMUM')"
-                                class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition-all flex items-center gap-1.5">
-                                <i class="fa-solid fa-file-lines text-amber-600"></i>
-                                <span>Formulir TUK &amp; Sertifikat</span>
-                            </button>
-                            <button type="button" id="sector-tab-CUSTOM" onclick="setSectorFilter('CUSTOM')"
-                                class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition-all flex items-center gap-1.5">
-                                <i class="fa-solid fa-plus text-slate-500"></i>
-                                <span>Sektor Lain</span>
-                            </button>
-                        </div>
-
-                        <button type="button" onclick="resetQuantities()"
-                            class="self-start sm:self-auto px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50/80 hover:bg-rose-100 border border-rose-200/80 transition-colors flex items-center gap-1.5 shrink-0">
-                            <i class="fa-solid fa-trash-can"></i>
-                            <span>Kosongkan Keranjang</span>
+                    <!-- Tab Kategori Horizontal Scrollable -->
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Filter Kategori Katalog">
+                        <button type="button" id="sector-tab-ALL" onclick="setSectorFilter('ALL')"
+                            class="min-h-[38px] px-3 py-2 rounded-xl text-[11px] font-bold bg-[#ECFDF5] text-[#065F46] border border-slate-800 border-b-2 border-b-emerald-600 whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-border-all text-emerald-600"></i>
+                            <span>Semua (12)</span>
+                        </button>
+                        <button type="button" id="sector-tab-DOMESTIK" onclick="setSectorFilter('DOMESTIK')"
+                            class="min-h-[38px] px-3 py-2 rounded-xl text-[11px] font-semibold bg-white text-slate-700 border border-slate-300 hover:border-slate-800 whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-house-user text-emerald-600"></i>
+                            <span>Domestik</span>
+                        </button>
+                        <button type="button" id="sector-tab-SAWIT" onclick="setSectorFilter('SAWIT')"
+                            class="min-h-[38px] px-3 py-2 rounded-xl text-[11px] font-semibold bg-white text-slate-700 border border-slate-300 hover:border-slate-800 whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-seedling text-emerald-600"></i>
+                            <span>Kelapa Sawit</span>
+                        </button>
+                        <button type="button" id="sector-tab-UMUM" onclick="setSectorFilter('UMUM')"
+                            class="min-h-[38px] px-3 py-2 rounded-xl text-[11px] font-semibold bg-white text-slate-700 border border-slate-300 hover:border-slate-800 whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-file-lines text-emerald-600"></i>
+                            <span>Formulir</span>
+                        </button>
+                        <button type="button" id="sector-tab-CUSTOM" onclick="setSectorFilter('CUSTOM')"
+                            class="min-h-[38px] px-3 py-2 rounded-xl text-[11px] font-semibold bg-white text-slate-700 border border-slate-300 hover:border-slate-800 whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-plus text-emerald-600"></i>
+                            <span>Sektor Lain</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Grid Kartu Produk Katalog Marketplace -->
-                <div id="muk-items-container" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                <!-- Grid Kartu Produk Katalog Marketplace (2 Kolom di Mobile, 3 Kolom di Desktop) -->
+                <div id="muk-items-container" class="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4">
                     <!-- Kartu produk di-render via JS -->
                 </div>
 
                 <!-- Bagian Input Custom untuk Sektor Lainnya -->
-                <section id="custom-muk-section" class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-5">
+                <section id="custom-muk-section" class="bg-white rounded-2xl border border-slate-800 p-4 sm:p-5">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <div>
-                            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                            <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
                                 <i class="fa-solid fa-sliders text-emerald-600"></i>
-                                <span>Permohonan Custom MUK (Sektor Lain di Luar Katalog)</span>
+                                <span>Permohonan Custom MUK (Sektor Lain)</span>
                             </h3>
-                            <p class="text-[11px] text-slate-500 mt-0.5">Tambahkan nama skema MUK khusus apabila belum tercantum pada katalog di atas</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Tambahkan nama skema MUK khusus di luar katalog standar</p>
                         </div>
-                        <button type="button" onclick="addCustomMukRow()" class="text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5">
+                        <button type="button" onclick="addCustomMukRow()"
+                            class="min-h-[38px] text-xs font-bold bg-[#ECFDF5] hover:bg-emerald-600 hover:text-white text-[#065F46] border border-slate-800 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5">
                             <i class="fa-solid fa-plus"></i>
-                            <span>Tambah Item Custom</span>
+                            <span>Tambah Item</span>
                         </button>
                     </div>
                     <div id="custom-muk-container" class="space-y-2.5"></div>
@@ -192,80 +199,80 @@
             </div>
 
             <!-- KOLOM KANAN (4 Kolom): FORM CHECKOUT ASESOR & LIVE PREVIEW WA -->
-            <div id="checkout-panel" class="lg:col-span-4 lg:sticky lg:top-20 space-y-5">
+            <div id="checkout-panel" class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
 
                 <!-- Card Checkout Identitas & Pengiriman -->
-                <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
-                    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center font-bold text-xs">
+                <section class="bg-white rounded-2xl border border-slate-800 p-4 sm:p-5 space-y-4">
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-9 h-9 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-emerald-600 flex items-center justify-center font-bold text-xs shrink-0">
                                 <i class="fa-solid fa-bag-shopping"></i>
                             </span>
-                            <div>
-                                <h2 class="font-bold text-slate-900 text-sm">Checkout Permohonan MUK</h2>
-                                <p class="text-[11px] text-slate-500">Data asesor otomatis tersimpan di HP/PC</p>
+                            <div class="min-w-0">
+                                <h2 class="font-extrabold text-slate-900 text-sm truncate">Data Pemesan & Keranjang</h2>
+                                <p class="text-[11px] text-slate-500 truncate">Profil otomatis tersimpan di perangkat</p>
                             </div>
                         </div>
-                        <span id="saved-profile-badge" class="hidden text-[10px] font-bold text-primary-700 bg-primary-50 px-2 py-0.5 rounded-md border border-primary-100">
-                            <i class="fa-solid fa-user-check mr-1"></i>Tersimpan
+                        <span id="saved-profile-badge" class="hidden text-[10px] font-bold text-[#065F46] bg-[#ECFDF5] px-2 py-0.5 rounded-lg border border-[#A7F3D0] shrink-0">
+                            <i class="fa-solid fa-check mr-1"></i>Tersimpan
                         </span>
                     </div>
 
-                    <!-- Ringkasan Keranjang -->
-                    <div class="p-3 rounded-xl bg-primary-50/70 border border-primary-100 flex items-center justify-between text-xs">
-                        <span class="font-semibold text-slate-700">Dipilih: <strong id="total-jenis" class="text-slate-900">0</strong> Jenis</span>
-                        <span class="font-bold text-primary-700">Total: <strong id="total-eksemplar" class="text-base">0</strong> Eksemplar</span>
+                    <!-- Ringkasan Keranjang Bento -->
+                    <div class="p-3 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-between text-xs">
+                        <span class="font-semibold text-[#065F46]">Dipilih: <strong id="total-jenis" class="text-slate-900">0</strong> Jenis</span>
+                        <span class="font-bold text-[#065F46]">Total: <strong id="total-eksemplar" class="text-base text-emerald-700">0</strong> Eks</span>
                     </div>
 
-                    <p id="error-muk" class="hidden text-xs text-rose-600 font-medium bg-rose-50 p-2.5 rounded-xl border border-rose-200">
+                    <p id="error-muk" class="hidden text-xs text-rose-700 font-semibold bg-rose-50 p-2.5 rounded-xl border border-rose-600">
                         <i class="fa-solid fa-circle-exclamation mr-1"></i>Pilih minimal 1 perangkat MUK dari katalog dengan jumlah lebih dari 0.
                     </p>
 
                     <!-- Input Nama & HP Asesor -->
                     <div class="space-y-3">
                         <div>
-                            <label for="nama-pemohon" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
-                                Nama Asesor / Pemohon <span class="text-rose-500">*</span>
+                            <label for="nama-pemohon" class="block text-[11px] font-bold text-slate-800 uppercase tracking-wider mb-1">
+                                Nama Asesor / Pemohon <span class="text-rose-600">*</span>
                             </label>
                             <div class="relative">
-                                <i class="fa-regular fa-user absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                <i class="fa-regular fa-user absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
                                 <input type="text" id="nama-pemohon" placeholder="Contoh: Khaeron, SH."
-                                    class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:ring-2 focus:ring-primary-500 focus:bg-white outline-none"
+                                    class="w-full min-h-[40px] pl-9 pr-3 py-2 bg-white border border-slate-800 rounded-xl text-xs sm:text-sm text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-600 outline-none"
                                     oninput="handleProfileInput()">
                             </div>
-                            <p id="error-nama" class="hidden text-[11px] text-rose-600 mt-1 font-medium">Nama asesor wajib diisi.</p>
+                            <p id="error-nama" class="hidden text-[11px] text-rose-600 mt-1 font-semibold">Nama asesor wajib diisi.</p>
                         </div>
 
                         <div>
-                            <label for="hp-pemohon" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                            <label for="hp-pemohon" class="block text-[11px] font-bold text-slate-800 uppercase tracking-wider mb-1">
                                 No. HP / WA Asesor
                             </label>
                             <div class="relative">
-                                <i class="fa-solid fa-phone absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                <i class="fa-solid fa-phone absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
                                 <input type="tel" id="hp-pemohon" placeholder="Contoh: 081234567890"
-                                    class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:ring-2 focus:ring-primary-500 focus:bg-white outline-none"
+                                    class="w-full min-h-[40px] pl-9 pr-3 py-2 bg-white border border-slate-800 rounded-xl text-xs sm:text-sm text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-600 outline-none"
                                     oninput="handleProfileInput()">
                             </div>
                         </div>
 
                         <!-- Metode Pengambilan / Pengiriman -->
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                                Metode Pengambilan / Pengiriman <span class="text-rose-500">*</span>
+                            <label class="block text-[11px] font-bold text-slate-800 uppercase tracking-wider mb-1.5">
+                                Metode Pengambilan / Pengiriman <span class="text-rose-600">*</span>
                             </label>
                             <div class="grid grid-cols-2 gap-2">
                                 <label class="cursor-pointer">
                                     <input type="radio" name="metode-pengambilan" value="Diambil di Kantor LSP" checked onchange="toggleAlamatPengiriman()" class="peer sr-only">
-                                    <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 peer-checked:border-primary-500 peer-checked:bg-primary-50/70 text-center transition-all">
-                                        <i class="fa-solid fa-building-user text-primary-600 text-sm block mb-0.5"></i>
-                                        <span class="text-xs font-bold text-slate-800 block">Ambil di LSP</span>
+                                    <div class="min-h-[44px] p-2.5 rounded-xl border border-slate-300 bg-white peer-checked:border-slate-800 peer-checked:bg-[#ECFDF5] peer-checked:text-[#065F46] text-center transition-all flex flex-col items-center justify-center">
+                                        <i class="fa-solid fa-building-user text-emerald-600 text-sm mb-0.5"></i>
+                                        <span class="text-xs font-bold block">Ambil di LSP</span>
                                     </div>
                                 </label>
                                 <label class="cursor-pointer">
                                     <input type="radio" name="metode-pengambilan" value="Mohon Kirim ke Alamat" onchange="toggleAlamatPengiriman()" class="peer sr-only">
-                                    <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 peer-checked:border-primary-500 peer-checked:bg-primary-50/70 text-center transition-all">
-                                        <i class="fa-solid fa-truck-fast text-primary-600 text-sm block mb-0.5"></i>
-                                        <span class="text-xs font-bold text-slate-800 block">Kirim ke Alamat</span>
+                                    <div class="min-h-[44px] p-2.5 rounded-xl border border-slate-300 bg-white peer-checked:border-slate-800 peer-checked:bg-[#ECFDF5] peer-checked:text-[#065F46] text-center transition-all flex flex-col items-center justify-center">
+                                        <i class="fa-solid fa-truck-fast text-emerald-600 text-sm mb-0.5"></i>
+                                        <span class="text-xs font-bold block">Kirim ke Alamat</span>
                                     </div>
                                 </label>
                             </div>
@@ -274,52 +281,52 @@
                         <!-- Alamat Pengiriman -->
                         <div id="alamat-pengiriman-wrapper" class="hidden space-y-1.5">
                             <div class="flex items-center justify-between">
-                                <label for="alamat-pengiriman" class="text-[11px] font-bold text-slate-700 uppercase">Alamat Penerima <span class="text-rose-500">*</span></label>
-                                <button type="button" onclick="fillExampleAddress()" class="text-[10px] font-semibold text-primary-600 hover:underline">Isi Contoh</button>
+                                <label for="alamat-pengiriman" class="text-[11px] font-bold text-slate-800 uppercase">Alamat Penerima <span class="text-rose-600">*</span></label>
+                                <button type="button" onclick="fillExampleAddress()" class="text-[11px] font-bold text-emerald-700 hover:underline">Isi Contoh</button>
                             </div>
                             <textarea id="alamat-pengiriman" rows="3" placeholder="Nama Penerima, Alamat Lengkap, Nomor HP..."
-                                class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:ring-2 focus:ring-primary-500 focus:bg-white outline-none"
+                                class="w-full px-3 py-2 bg-white border border-slate-800 rounded-xl text-xs text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-600 outline-none"
                                 oninput="handleProfileInput()"></textarea>
-                            <p id="error-alamat" class="hidden text-[11px] text-rose-600 font-medium">Alamat pengiriman wajib diisi.</p>
+                            <p id="error-alamat" class="hidden text-[11px] text-rose-600 font-semibold">Alamat pengiriman wajib diisi.</p>
                         </div>
 
                         <!-- Catatan Tambahan -->
                         <div>
-                            <label for="catatan-tambahan" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
-                                Catatan UJK / Tambahan <span class="text-slate-400 font-normal normal-case">(Opsional)</span>
+                            <label for="catatan-tambahan" class="block text-[11px] font-bold text-slate-800 uppercase tracking-wider mb-1">
+                                Catatan UJK / TUK <span class="text-slate-400 font-normal normal-case">(Opsional)</span>
                             </label>
                             <textarea id="catatan-tambahan" rows="2" placeholder="Contoh: Untuk UJK TUK Cilacap tgl 20 Desember 2026"
-                                class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:ring-2 focus:ring-primary-500 focus:bg-white outline-none"
+                                class="w-full px-3 py-2 bg-white border border-slate-800 rounded-xl text-xs text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-600 outline-none"
                                 oninput="updatePreview()"></textarea>
                         </div>
                     </div>
 
                     <!-- Tombol Kirim Utama -->
-                    <div class="pt-2 space-y-2.5">
-                        <button type="button" onclick="sendToWhatsApp()"
-                            class="w-full py-3.5 px-4 bg-whatsapp-500 hover:bg-whatsapp-600 active:scale-[0.99] text-white font-bold text-xs sm:text-sm rounded-xl shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2">
+                    <div class="pt-1 space-y-2">
+                        <button type="button" id="desktop-send-wa-btn" onclick="sendToWhatsApp()"
+                            class="w-full min-h-[44px] py-3 px-4 bg-slate-100 text-slate-400 border border-slate-300 font-bold text-xs sm:text-sm rounded-xl transition-all flex items-center justify-center gap-2">
                             <i class="fa-brands fa-whatsapp text-lg"></i>
                             <span>Pesan Sekarang via WhatsApp</span>
                         </button>
                         <button type="button" onclick="copyMessageText()"
-                            class="w-full py-2.5 px-3 bg-slate-100 hover:bg-slate-200 active:scale-[0.99] text-slate-700 font-semibold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5">
-                            <i class="fa-regular fa-copy"></i>
+                            class="w-full min-h-[40px] py-2.5 px-3 bg-white hover:bg-[#ECFDF5] active:scale-[0.99] text-slate-800 border border-slate-800 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-regular fa-copy text-emerald-600"></i>
                             <span>Salin Teks Pesanan</span>
                         </button>
                     </div>
                 </section>
 
                 <!-- Card Pratinjau WhatsApp Ringkas -->
-                <section class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden">
-                    <div class="bg-[#1c232f] text-white px-4 py-2.5 flex items-center justify-between">
-                        <span class="text-xs font-semibold flex items-center gap-1.5">
-                            <i class="fa-brands fa-whatsapp text-emerald-400"></i>
-                            <span>Pratinjau Pesan ke Admin LSP</span>
+                <section class="bg-white rounded-2xl border border-slate-800 overflow-hidden">
+                    <div class="bg-[#ECFDF5] text-[#065F46] border-b border-slate-800 px-4 py-2.5 flex items-center justify-between">
+                        <span class="text-xs font-extrabold flex items-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp text-emerald-600"></i>
+                            <span>Pratinjau Pesan Admin LSP</span>
                         </span>
-                        <span class="text-[10px] text-slate-300">+62 813-8832-6646</span>
+                        <span class="text-[10px] font-bold text-slate-700">+62 813-8832-6646</span>
                     </div>
-                    <div class="bg-whatsapp-bg p-3.5 max-h-60 overflow-y-auto custom-scrollbar">
-                        <div class="bg-whatsapp-bubble rounded-xl rounded-tl-none p-3 shadow-2xs border border-emerald-200/60">
+                    <div class="bg-whatsapp-bg p-3.5 max-h-60 overflow-y-auto">
+                        <div class="bg-whatsapp-bubble rounded-xl rounded-tl-none p-3 border border-emerald-300">
                             <pre id="message-preview" class="font-sans text-[11px] whitespace-pre-wrap break-words leading-relaxed text-slate-800"></pre>
                             <div class="text-right text-[9px] text-slate-500 mt-1" id="preview-time">12:00</div>
                         </div>
@@ -332,35 +339,38 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 py-5 mt-8 mb-16 lg:mb-0">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
+    <footer class="bg-white border-t border-slate-200 py-5 mt-6 mb-20 lg:mb-0">
+        <div class="w-full max-w-[440px] lg:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
             &copy; <span id="year-now"></span> Katalog Logistik Stok Materi Uji Kompetensi (MUK) &bull; LSP Ratu Kompetensi Indonesia
         </div>
     </footer>
 
-    <!-- Sticky Bottom Action Bar khusus Mobile/Tablet -->
-    <div class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 shadow-[0_-6px_20px_rgba(15,23,42,0.1)]">
-        <div class="max-w-xl mx-auto flex items-center justify-between gap-3">
-            <a href="#checkout-panel" class="flex items-center gap-2.5 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center shrink-0 relative">
-                    <i class="fa-solid fa-cart-shopping text-base"></i>
+    <!-- Sticky Bottom Action Bar khusus Mobile/Tablet (Safe Area iOS/Android) -->
+    <div class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white border-t border-slate-800 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]">
+        <div class="w-full max-w-[440px] mx-auto flex items-center justify-between gap-2">
+            <!-- Ringkasan Keranjang -->
+            <a href="#checkout-panel" class="flex items-center gap-2 min-w-0 flex-1 py-1">
+                <div class="w-9 h-9 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-emerald-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-cart-shopping text-sm"></i>
                 </div>
-                <div class="truncate">
-                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Keranjang MUK</span>
-                    <div class="text-sm font-extrabold text-slate-900">
-                        <span id="mobile-total-eksemplar" class="text-primary-600">0</span> Eksemplar
-                        <span class="text-xs font-normal text-slate-500">(<span id="mobile-total-jenis">0</span> jenis)</span>
+                <div class="min-w-0 leading-tight">
+                    <span class="block text-[10px] font-bold text-slate-500 truncate">Keranjang (<span id="mobile-total-jenis">0</span> jenis)</span>
+                    <div class="text-xs font-extrabold text-slate-900 truncate">
+                        <span id="mobile-total-eksemplar" class="text-emerald-600">0</span> Eksemplar
                     </div>
                 </div>
             </a>
-            <div class="flex items-center gap-2 shrink-0">
-                <a href="#checkout-panel" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-colors flex items-center gap-1.5">
-                    <i class="fa-solid fa-pen-to-square text-primary-600"></i>
+
+            <!-- Tombol Isi Data & Pesan WA -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <a href="#checkout-panel"
+                    class="min-h-[40px] px-3 py-2 rounded-xl bg-white hover:bg-[#ECFDF5] active:scale-[0.98] text-slate-900 border border-slate-800 font-bold text-xs transition-all flex items-center justify-center gap-1">
+                    <i class="fa-solid fa-pen-to-square text-emerald-600"></i>
                     <span>Isi Data</span>
                 </a>
-                <button type="button" onclick="sendToWhatsApp()"
-                    class="px-4 py-2.5 bg-whatsapp-500 hover:bg-whatsapp-600 active:scale-[0.98] text-white font-bold text-xs rounded-xl shadow-md shadow-emerald-500/25 flex items-center gap-1.5 transition-all">
-                    <i class="fa-brands fa-whatsapp text-base"></i>
+                <button type="button" id="mobile-send-wa-btn" onclick="sendToWhatsApp()"
+                    class="min-h-[40px] px-3.5 py-2 bg-[#F1F5F9] text-[#94A3B8] border border-[#CBD5E1] font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
                     <span>Pesan WA</span>
                 </button>
             </div>
@@ -368,67 +378,72 @@
     </div>
 
     <!-- MODAL DETAIL ISI PERANGKAT MUK / SPRINT / FORMULIR -->
-    <div id="product-detail-modal" class="fixed inset-0 z-[90] hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+    <div id="product-detail-modal" class="fixed inset-0 z-[90] hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90dvh] flex flex-col shadow-2xl border border-slate-800 overflow-hidden">
             <!-- Header Modal -->
-            <div class="px-5 py-4 bg-gradient-to-r from-[#1c232f] to-primary-900 text-white flex items-center justify-between shrink-0">
+            <div class="px-4 sm:px-5 py-3.5 bg-[#ECFDF5] text-slate-900 border-b border-slate-800 flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-book-open text-amber-300 text-sm"></i>
+                    <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white border border-slate-800 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-book-open text-sm"></i>
                     </span>
-                    <div class="truncate">
-                        <span id="detail-modal-category" class="text-[10px] font-bold uppercase tracking-wider text-primary-200 block">Kategori MUK</span>
-                        <h3 id="detail-modal-title" class="font-extrabold text-sm sm:text-base truncate">Detail Perangkat MUK</h3>
+                    <div class="min-w-0">
+                        <span id="detail-modal-category" class="text-[10px] font-extrabold uppercase tracking-wider text-[#065F46] block truncate">Kategori MUK</span>
+                        <h3 id="detail-modal-title" class="font-extrabold text-sm sm:text-base text-slate-900 truncate">Detail Perangkat MUK</h3>
                     </div>
                 </div>
-                <button type="button" onclick="closeProductDetailModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0">
+                <button type="button" onclick="closeProductDetailModal()" aria-label="Tutup Modal Detail"
+                    class="min-h-[38px] min-w-[38px] rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-800 flex items-center justify-center shrink-0">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
             <!-- Isi Modal -->
-            <div class="p-5 overflow-y-auto space-y-4 text-xs custom-scrollbar">
-                <div class="flex flex-col sm:flex-row gap-4 items-center bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
-                    <div id="detail-modal-img-wrap" class="w-28 h-28 rounded-xl overflow-hidden bg-white border border-slate-200 shrink-0 flex items-center justify-center"></div>
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs">
+                <div class="flex flex-col sm:flex-row gap-3.5 items-center bg-white p-3.5 rounded-2xl border border-slate-200">
+                    <div id="detail-modal-img-wrap" class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-slate-50 border border-slate-200 shrink-0 flex items-center justify-center"></div>
                     <div class="space-y-1.5 text-center sm:text-left">
-                        <span id="detail-modal-badge" class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-primary-100 text-primary-700">Sektor</span>
-                        <h4 id="detail-modal-subtitle" class="font-bold text-slate-900 text-sm">Nama Perangkat</h4>
+                        <span id="detail-modal-badge" class="inline-block px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]">Sektor</span>
+                        <h4 id="detail-modal-subtitle" class="font-extrabold text-slate-900 text-sm">Nama Perangkat</h4>
                         <p id="detail-modal-desc" class="text-slate-600 leading-relaxed">Deskripsi singkat perangkat uji kompetensi.</p>
                     </div>
                 </div>
 
                 <div>
                     <div class="flex items-center justify-between mb-2">
-                        <h5 id="detail-list-heading" class="font-bold text-slate-900 text-xs uppercase tracking-wider flex items-center gap-1.5">
-                            <i class="fa-solid fa-list-check text-primary-600"></i>
-                            <span>Daftar Isi Dokumen di Dalam Paket:</span>
+                        <h5 id="detail-list-heading" class="font-extrabold text-slate-900 text-xs uppercase tracking-wider flex items-center gap-1.5">
+                            <i class="fa-solid fa-list-check text-emerald-600"></i>
+                            <span>Daftar Isi Dokumen:</span>
                         </h5>
-                        <span id="detail-list-count" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">12 Dokumen</span>
+                        <span id="detail-list-count" class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]">12 Dokumen</span>
                     </div>
-                    <div id="detail-modal-checklist" class="bg-slate-50/90 border border-slate-200 rounded-2xl p-3.5 space-y-2 max-h-60 overflow-y-auto custom-scrollbar">
+                    <div id="detail-modal-checklist" class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2 max-h-60 overflow-y-auto">
                         <!-- Checklist dokumen di-render via JS -->
                     </div>
                 </div>
             </div>
 
             <!-- Footer Aksi Pesan dari Modal Detail -->
-            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <div class="px-4 sm:px-5 py-3 bg-white border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="adjustDetailModalQty(-1)" class="w-9 h-9 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 font-bold text-slate-700">
+                    <button type="button" onclick="adjustDetailModalQty(-1)" aria-label="Kurangi Jumlah"
+                        class="min-h-[40px] w-10 rounded-xl bg-white border border-slate-800 hover:bg-slate-100 font-bold text-slate-800">
                         <i class="fa-solid fa-minus text-xs"></i>
                     </button>
                     <input type="number" id="detail-modal-qty-input" min="0" value="0" oninput="setDetailModalQty(this.value)"
-                        class="w-14 h-9 text-center bg-white border border-slate-300 rounded-xl font-extrabold text-sm text-slate-900 outline-none">
-                    <button type="button" onclick="adjustDetailModalQty(1)" class="w-9 h-9 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold">
+                        class="w-14 min-h-[40px] text-center bg-white border border-slate-800 rounded-xl font-extrabold text-sm text-slate-900 outline-none">
+                    <button type="button" onclick="adjustDetailModalQty(1)" aria-label="Tambah Jumlah"
+                        class="min-h-[40px] w-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 border border-slate-800 text-white font-bold">
                         <i class="fa-solid fa-plus text-xs"></i>
                     </button>
-                    <button type="button" onclick="adjustDetailModalQty(5)" class="px-2.5 h-9 rounded-xl bg-primary-50 hover:bg-primary-100 text-primary-700 border border-primary-200 font-bold text-xs">
+                    <button type="button" onclick="adjustDetailModalQty(5)"
+                        class="min-h-[40px] px-2.5 rounded-xl bg-[#ECFDF5] hover:bg-emerald-600 hover:text-white text-[#065F46] border border-slate-800 font-bold text-xs transition-colors">
                         +5 Set
                     </button>
                 </div>
-                <button type="button" onclick="closeProductDetailModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm">
+                <button type="button" onclick="closeProductDetailModal()"
+                    class="min-h-[40px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 border border-slate-800 text-white font-bold text-xs flex items-center gap-1.5">
                     <i class="fa-solid fa-check"></i>
-                    <span>Simpan &amp; Lanjut Pilih</span>
+                    <span>Simpan & Lanjut</span>
                 </button>
             </div>
         </div>
@@ -436,19 +451,19 @@
 
     <!-- Modal Konfirmasi Sukses Terkirim -->
     <div id="success-sent-modal" class="fixed inset-0 z-[92] hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 text-center space-y-3">
-            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-800 text-center space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-[#ECFDF5] border border-[#A7F3D0] text-emerald-600 flex items-center justify-center mx-auto text-2xl">
                 <i class="fa-solid fa-circle-check"></i>
             </div>
-            <h3 class="font-bold text-slate-900 text-base">Permohonan Siap Dikirim!</h3>
+            <h3 class="font-extrabold text-slate-900 text-base">Permohonan Siap Dikirim!</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
                 Data permohonan telah dicatat ke database logistik LSP dan diteruskan ke jendela <strong>WhatsApp Admin</strong>.
             </p>
             <div class="pt-2 flex flex-col gap-2">
-                <button type="button" onclick="closeSuccessModal()" class="w-full py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold">
-                    Selesai &amp; Tutup
+                <button type="button" onclick="closeSuccessModal()" class="w-full min-h-[40px] py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 border border-slate-800 text-white text-xs font-bold">
+                    Selesai & Tutup
                 </button>
-                <button type="button" onclick="closeSuccessModal(); resetQuantities();" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+                <button type="button" onclick="closeSuccessModal(); resetQuantities();" class="w-full min-h-[40px] py-2 rounded-xl bg-white hover:bg-[#ECFDF5] border border-slate-800 text-slate-800 text-xs font-bold">
                     Buat Permohonan Baru Lagi
                 </button>
             </div>
@@ -458,7 +473,7 @@
     <!-- Hidden textarea untuk fallback copy clipboard -->
     <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
 
-    <!-- Custom JavaScript -->
-    <script src="script.js"></script>
+    <!-- Main Application Script -->
+    <script src="js/app.js"></script>
 </body>
 </html>

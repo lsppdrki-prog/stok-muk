@@ -1,65 +1,76 @@
 const CACHE_NAME = 'stok-muk-lsp-v1';
-const STATIC_ASSETS = [
+const ASSETS_TO_CACHE = [
     './',
     './index.html',
-    './style.css',
-    './script.js',
+    './css/style.css',
+    './js/tailwind-config.js',
+    './js/app.js',
     './manifest.json',
-    './copy-machine.png'
+    './icons/icon-192x192.png',
+    './icons/icon-512x512.png'
 ];
 
-// Install: simpan aset inti ke cache
+// Install: Cache semua file utama aplikasi
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(CACHE_NAME).then((cache) => {
-            return cache.addAll(STATIC_ASSETS);
+            return cache.addAll(ASSETS_TO_CACHE);
         })
     );
     self.skipWaiting();
 });
 
-// Activate: bersihkan cache versi lama
+// Activate: Bersihkan cache versi lama
 self.addEventListener('activate', (event) => {
     event.waitUntil(
-        caches.keys().then((keys) => {
+        caches.keys().then((cacheNames) => {
             return Promise.all(
-                keys
-                    .filter((key) => key !== CACHE_NAME)
-                    .map((key) => caches.delete(key))
+                cacheNames
+                    .filter((name) => name !== CACHE_NAME)
+                    .map((name) => caches.delete(name))
             );
         })
     );
     self.clients.claim();
 });
 
-// Fetch: network-first untuk halaman & aset lokal, lewati request ke Google Apps Script / WhatsApp
+// Fetch: Network-first untuk HTML, Cache-first untuk aset statis lokal
 self.addEventListener('fetch', (event) => {
-    const req = event.request;
+    // Abaikan request non-GET (seperti POST ke Google Apps Script)
+    if (event.request.method !== 'GET') return;
 
-    // Jangan cache request POST atau request eksternal ke Google Apps Script (code.gs) & WhatsApp
-    if (
-        req.method !== 'GET' ||
-        req.url.includes('script.google.com') ||
-        req.url.includes('script.googleusercontent.com') ||
-        req.url.includes('wa.me')
-    ) {
+    const requestUrl = new URL(event.request.url);
+
+    // Hanya cache request dari origin yang sama
+    if (requestUrl.origin !== self.location.origin) {
         return;
     }
 
-    const url = new URL(req.url);
-
-    // Untuk file lokal di origin yang sama: Network First, fallback ke Cache saat offline
-    if (url.origin === self.location.origin) {
+    if (event.request.mode === 'navigate') {
         event.respondWith(
-            fetch(req)
-                .then((networkRes) => {
-                    if (networkRes && networkRes.status === 200) {
-                        const resClone = networkRes.clone();
-                        caches.open(CACHE_NAME).then((cache) => cache.put(req, resClone));
-                    }
-                    return networkRes;
+            fetch(event.request)
+                .then((response) => {
+                    const copy = response.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                    return response;
                 })
-                .catch(() => caches.match(req))
+                .catch(() => caches.match('./index.html'))
         );
+        return;
     }
+
+    event.respondWith(
+        caches.match(event.request).then((cachedResponse) => {
+            if (cachedResponse) {
+                return cachedResponse;
+            }
+            return fetch(event.request).then((networkResponse) => {
+                if (networkResponse && networkResponse.status === 200) {
+                    const copy = networkResponse.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                }
+                return networkResponse;
+            });
+        })
+    );
 });
