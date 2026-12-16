@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stok-muk-lsp-v7';
+const CACHE_NAME = 'stok-muk-lsp-v15';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
@@ -7,7 +7,8 @@ const ASSETS_TO_CACHE = [
     './js/app.js',
     './manifest.json',
     './icons/icon-192x192.png',
-    './icons/icon-512x512.png'
+    './icons/icon-512x512.png',
+    './image/abdi-dalem-lurik.jpg'
 ];
 
 // Install: Cache semua file utama aplikasi

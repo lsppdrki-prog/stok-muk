@@ -92,85 +92,116 @@
     <main class="flex-grow w-full max-w-[440px] lg:max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3.5 pb-28 lg:py-6 overflow-x-hidden">
         
         <!-- TAMPILAN TERKUNCI DI LUAR JAM OPERASIONAL (06.00 - 14.30 WIB) -->
-        <section id="order-closed-screen" class="hidden py-3 sm:py-6">
-            <div class="max-w-2xl mx-auto space-y-4">
+        <!-- Responsif UI/UX: Mobile 1-Kolom Ergonomis | Desktop 12-Kolom Bento Asimetris -->
+        <section id="order-closed-screen" class="hidden py-3 sm:py-5 lg:py-6">
+            <div class="max-w-[440px] lg:max-w-6xl mx-auto space-y-3.5 lg:space-y-4">
 
-                <!-- Frame Utama Scene Kantor Malam Hari 16-Bit Retro -->
-                <div class="rounded-2xl bg-[#0B1021] border-2 border-slate-900 bento-outlined-shadow overflow-hidden">
-
-                    <!-- Bagian Atas: Kaligrafi Arab & Terjemahan (Bingkai Emas Retro 16-bit) -->
-                    <div class="bg-[#111827] border-b-2 border-amber-400/70 px-4 py-3 text-center space-y-1.5">
-                        <p dir="rtl" lang="ar" class="text-amber-300 text-lg sm:text-2xl font-bold leading-relaxed tracking-wide drop-shadow-[0_2px_0_rgba(0,0,0,0.9)]">
-                            التَّأَنِّي مِنَ اللَّهِ وَالْعَجَلَةُ مِنَ الشَّيْطَانِ
-                        </p>
-                        <p class="text-[11px] sm:text-xs text-slate-200 font-medium leading-snug max-w-xl mx-auto">
-                            &ldquo;Kehati-hatian datangnya dari Allah, dan ketergesa-gesaan datangnya dari setan (HR. At-Tirmidzi)&rdquo;
-                        </p>
-                    </div>
-
-                    <!-- Bagian Dinding: Papan Pengumuman Kantor -->
-                    <div class="bg-[#162033] px-3 sm:px-5 pt-3 pb-2 space-y-2 border-b border-slate-700/80">
-                        <div class="bg-amber-300 border-2 border-slate-950 rounded-lg px-3 py-1.5 text-center shadow-[2px_2px_0_#020617]">
-                            <p class="text-[11px] sm:text-xs font-extrabold text-slate-950 tracking-wide uppercase">
-                                PERMOHONAN STOK MUK HANYA DILAYANI JAM 06:00 - 14:30 WIB
-                            </p>
-                        </div>
-                        <div class="bg-emerald-300 border-2 border-slate-950 rounded-lg px-3 py-1 text-center shadow-[2px_2px_0_#020617] max-w-md mx-auto">
-                            <p class="text-[10px] sm:text-[11px] font-extrabold text-slate-950 tracking-wide uppercase">
-                                YANG SUDAH MEMESAN, HARAP BAWA KARUNG SENDIRI
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Kanvas Animasi Pixel Art 16-Bit (Jin Biru Ngopi, Mesin Fotocopy, Warning Kuning) -->
-                    <div class="relative bg-[#0B1021]">
-                        <canvas id="pixel-night-office-canvas" width="320" height="176"
-                            class="w-full h-auto block pixelated-canvas"></canvas>
-
-                        <!-- Status Badge Sudut Kanan Atas Kanvas -->
-                        <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/85 border border-amber-400/80 text-[10px] font-extrabold text-amber-300">
-                            <span class="w-2 h-2 rounded-full bg-amber-400 retro-blink"></span>
-                            <span>MODE MALAM • TUTUP</span>
-                        </div>
-                    </div>
-
-                    <!-- Bar Bawah Scene: Jam Sekarang & Keterangan -->
-                    <div class="bg-[#111827] border-t border-slate-700 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
-                        <span class="flex items-center gap-1.5 font-semibold">
+                <!-- Baris Atas: Status Badge + Jam WIB + Teks Berjalan UI/UX -->
+                <div class="flex flex-col lg:flex-row lg:items-center gap-2.5 lg:gap-3">
+                    <div class="flex items-center justify-between gap-2 shrink-0">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFD6E0] border-2 border-slate-900 text-xs font-extrabold text-slate-900">
                             <span>🔒</span>
-                            <span>Form pemesanan otomatis terbuka kembali pukul <strong class="text-emerald-300">06:00 WIB</strong></span>
+                            <span>FORM TERKUNCI OTOMATIS</span>
                         </span>
-                        <span id="closed-wib-clock" class="font-extrabold text-amber-300 bg-slate-900 px-2.5 py-0.5 rounded-md border border-slate-700">--:-- WIB</span>
+                        <span id="closed-wib-clock" class="text-xs font-extrabold text-slate-900 bg-[#FFF8E7] border-2 border-slate-900 px-3 py-1.5 rounded-full tabular-nums">--:--:-- WIB</span>
+                    </div>
+
+                    <!-- Teks Berjalan UI/UX (Seamless, Pause on Hover, Edge Fade) -->
+                    <div class="ticker-wrap flex-1 min-w-0" role="region" aria-label="Informasi Jam Layanan">
+                        <div class="ticker-track">
+                            <span class="ticker-item">📢 Permohonan Stok MUK dilayani Senin–Jumat pukul 06:00 – 14:30 WIB &nbsp;•&nbsp; 💼 Yang sudah memesan, harap bawa karung sendiri! &nbsp;•&nbsp; ⏰ Form otomatis terbuka kembali pukul 06:00 WIB &nbsp;•&nbsp;</span>
+                            <span class="ticker-item" aria-hidden="true">📢 Permohonan Stok MUK dilayani Senin–Jumat pukul 06:00 – 14:30 WIB &nbsp;•&nbsp; 💼 Yang sudah memesan, harap bawa karung sendiri! &nbsp;•&nbsp; ⏰ Form otomatis terbuka kembali pukul 06:00 WIB &nbsp;•&nbsp;</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Card Countdown Buka Kembali (Soft Outlined Bento) -->
-                <div class="rounded-2xl bg-[#FFE96B] border border-slate-900 bento-outlined-shadow p-4 sm:p-5 text-center space-y-3">
-                    <div class="text-xs font-extrabold text-slate-900 flex items-center justify-center gap-1.5">
-                        <span>⏰</span>
-                        <span>Layanan Katalog Buka Lagi Dalam:</span>
+                <!-- Grid Bento Desktop (7 Kolom Visual Kiri + 5 Kolom Info & Countdown Kanan) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start">
+
+                    <!-- KOLOM KIRI DESKTOP (7 Kolom): Stage Visual + Kaligrafi Arab -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <!-- STAGE ANIMASI -->
+                        <div class="stage">
+                            <img src="image/abdi-dalem-lurik.jpg" alt="Abdi Dalem Ngopi"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden w-full h-full items-center justify-center bg-[#162033] text-slate-300 text-xs font-bold p-6 text-center">
+                                Gambar <code class="mx-1 px-1.5 py-0.5 bg-slate-800 rounded text-amber-300">image/abdi-dalem-lurik.jpg</code> tidak ditemukan
+                            </div>
+
+                            <!-- Efek animasi di atas gambar -->
+                            <span class="star star-1">✦</span><span class="star star-2">✦</span><span class="star star-3">✦</span>
+                            <span class="steam s1"></span><span class="steam s2"></span><span class="steam s3"></span>
+                            <span class="copier-smoke cs1"></span><span class="copier-smoke cs2"></span><span class="copier-smoke cs3"></span><span class="copier-smoke cs4"></span>
+                        </div>
+
+                        <!-- Card Kaligrafi Arab & Terjemahan (Sejajar rapi di bawah stage pada Desktop) -->
+                        <div class="rounded-2xl bg-[#FFF8E7] border-2 border-slate-900 bento-outlined-shadow p-4 sm:p-5 text-center space-y-1.5">
+                            <p dir="rtl" lang="ar" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-relaxed">
+                                التَّأَنِّي مِنَ اللَّهِ وَالْعَجَلَةُ مِنَ الشَّيْطَانِ
+                            </p>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                &ldquo;Kehati-hatian datangnya dari Allah, dan ketergesa-gesaan datangnya dari setan&rdquo;
+                                <strong class="block sm:inline sm:ml-1 text-slate-900">(HR. At-Tirmidzi)</strong>
+                            </p>
+                        </div>
                     </div>
 
-                    <div class="flex items-center justify-center gap-2.5">
-                        <div class="w-20 py-2 rounded-2xl bg-white border border-slate-900 bento-outlined-shadow-sm">
-                            <div id="cd-hours" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-none">00</div>
-                            <div class="text-[9px] font-bold text-slate-500 uppercase tracking-wider mt-1">JAM</div>
+                    <!-- KOLOM KANAN DESKTOP (5 Kolom): Status Tutup + Countdown + Jadwal Operasional -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <!-- Card Status Tutup -->
+                        <div class="rounded-2xl bg-white border-2 border-slate-900 bento-outlined-shadow p-4 sm:p-5 text-center space-y-2.5">
+                            <div class="text-3xl sm:text-4xl select-none">😴 📦</div>
+                            <h2 class="font-extrabold text-slate-900 text-lg sm:text-xl leading-snug">
+                                Oops! Pemesanan MUK<br>Sedang Ditutup
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Permohonan Stok MUK hanya dilayani pada jam operasional <strong class="text-slate-900">06:00 – 14:30 WIB</strong> (Senin – Jumat).
+                            </p>
+                            <p class="bg-[#FFE66D] border-2 border-slate-900 rounded-xl px-3 py-2 font-extrabold text-xs text-slate-900">
+                                💼 Yang sudah memesan, harap bawa karung sendiri!
+                            </p>
                         </div>
-                        <div class="w-20 py-2 rounded-2xl bg-white border border-slate-900 bento-outlined-shadow-sm">
-                            <div id="cd-minutes" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-none">00</div>
-                            <div class="text-[9px] font-bold text-slate-500 uppercase tracking-wider mt-1">MENIT</div>
+
+                        <!-- Card Countdown Buka Kembali -->
+                        <div class="rounded-2xl bg-[#ECFDF5] border-2 border-slate-900 bento-outlined-shadow p-4 sm:p-5 text-center space-y-3">
+                            <div class="text-xs sm:text-sm font-extrabold text-[#065F46]">⏰ Buka lagi dalam:</div>
+                            <div class="grid grid-cols-3 gap-2 max-w-[280px] mx-auto">
+                                <div class="py-2.5 rounded-2xl bg-white border-2 border-slate-900 bento-outlined-shadow-sm">
+                                    <div id="cd-hours" class="text-2xl font-extrabold text-slate-900 leading-none tabular-nums">00</div>
+                                    <div class="text-[10px] font-bold text-slate-500 uppercase mt-1">JAM</div>
+                                </div>
+                                <div class="py-2.5 rounded-2xl bg-white border-2 border-slate-900 bento-outlined-shadow-sm">
+                                    <div id="cd-minutes" class="text-2xl font-extrabold text-slate-900 leading-none tabular-nums">00</div>
+                                    <div class="text-[10px] font-bold text-slate-500 uppercase mt-1">MENIT</div>
+                                </div>
+                                <div class="py-2.5 rounded-2xl bg-white border-2 border-slate-900 bento-outlined-shadow-sm">
+                                    <div id="cd-seconds" class="text-2xl font-extrabold text-slate-900 leading-none tabular-nums">00</div>
+                                    <div class="text-[10px] font-bold text-slate-500 uppercase mt-1">DETIK</div>
+                                </div>
+                            </div>
+                            <p id="cd-next-open-text" class="text-xs font-bold text-[#065F46]">Buka lagi besok pukul 06:00 WIB</p>
                         </div>
-                        <div class="w-20 py-2 rounded-2xl bg-white border border-slate-900 bento-outlined-shadow-sm">
-                            <div id="cd-seconds" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-none">00</div>
-                            <div class="text-[9px] font-bold text-slate-500 uppercase tracking-wider mt-1">DETIK</div>
+
+                        <!-- Card Ringkasan Jadwal Layanan -->
+                        <div class="rounded-2xl bg-white border-2 border-slate-900 bento-outlined-shadow p-4 space-y-2">
+                            <div class="text-xs font-extrabold text-slate-900 flex items-center justify-between">
+                                <span>🕒 Jadwal Layanan MUK</span>
+                                <span class="px-2 py-0.5 rounded-full bg-[#FFD6E0] border border-slate-900 text-[10px]">WIB</span>
+                            </div>
+                            <div class="divide-y divide-slate-200 text-xs">
+                                <div class="py-1.5 flex items-center justify-between">
+                                    <span class="text-slate-600">Senin – Jumat</span>
+                                    <span class="font-extrabold text-emerald-700">06:00 – 14:30 WIB</span>
+                                </div>
+                                <div class="py-1.5 flex items-center justify-between">
+                                    <span class="text-slate-600">Sabtu &amp; Minggu</span>
+                                    <span class="font-extrabold text-rose-600">Libur</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <p id="cd-next-open-text" class="text-xs font-bold text-slate-900">
-                        Buka lagi pukul 06:00 WIB
-                    </p>
                 </div>
-
             </div>
         </section>
 
