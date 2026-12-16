@@ -33,3 +33,30 @@ body {
 .toast-enter {
     animation: toastSlideIn 0.2s ease-out forwards;
 }
+
+/* Soft Outlined Bento hard shadow */
+.bento-outlined-shadow {
+    box-shadow: 3px 3px 0px #1e293b;
+}
+
+.bento-outlined-shadow-sm {
+    box-shadow: 2px 2px 0px #1e293b;
+}
+
+/* 16-bit Pixel Art Canvas crisp scaling */
+.pixelated-canvas {
+    image-rendering: -moz-crisp-edges;
+    image-rendering: -webkit-crisp-edges;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Retro warning blink for subtle UI badge */
+@keyframes retroBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.35; }
+}
+
+.retro-blink {
+    animation: retroBlink 1.1s infinite;
+}

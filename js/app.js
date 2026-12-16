@@ -3,6 +3,100 @@ const LOCKED_ADMIN_WA = '6281388326646';
 // Web App URL Google Apps Script yang dikunci permanen (tidak mengubah code.gs)
 const LOCKED_GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwzeNohXJxV1_681mSzBNJWcWWsbQmmqPF6_M7xG63GgPL2NbNs2dMzCUThizQEKMh3/exec';
 
+// Batas Jam Operasional Pemesanan (WIB / Asia/Jakarta): 06.00 s/d 14.30 WIB
+const ORDER_OPEN_MINUTES = 6 * 60;       // 06:00 WIB (360 menit)
+const ORDER_CLOSE_MINUTES = 14 * 60 + 30; // 14:30 WIB (870 menit)
+
+const HARI_INDO = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+function getCurrentWibTime() {
+    const now = new Date();
+    const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+    const wibDate = new Date(utcMs + (7 * 3600000));
+    const hour = wibDate.getHours();
+    const minute = wibDate.getMinutes();
+    const second = wibDate.getSeconds();
+    const dayIndex = wibDate.getDay();
+
+    return {
+        wibDate,
+        dayIndex,
+        hour,
+        minute,
+        second,
+        totalMinutes: hour * 60 + minute,
+        totalSeconds: hour * 3600 + minute * 60 + second,
+        timeText: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')} WIB`
+    };
+}
+
+function isWithinOrderHours() {
+    const wib = getCurrentWibTime();
+    const isOpen = wib.totalMinutes >= ORDER_OPEN_MINUTES && wib.totalMinutes <= ORDER_CLOSE_MINUTES;
+    return { ...wib, isOpen };
+}
+
+function getCountdownToNextOpen(wib) {
+    const openSeconds = ORDER_OPEN_MINUTES * 60;
+    let diffSeconds = 0;
+    let nextDayIndex = wib.dayIndex;
+
+    if (wib.totalSeconds < openSeconds) {
+        diffSeconds = openSeconds - wib.totalSeconds;
+    } else {
+        diffSeconds = (24 * 3600 - wib.totalSeconds) + openSeconds;
+        nextDayIndex = (wib.dayIndex + 1) % 7;
+    }
+
+    const hours = Math.floor(diffSeconds / 3600);
+    const minutes = Math.floor((diffSeconds % 3600) / 60);
+    const seconds = diffSeconds % 60;
+
+    return {
+        hours: String(hours).padStart(2, '0'),
+        minutes: String(minutes).padStart(2, '0'),
+        seconds: String(seconds).padStart(2, '0'),
+        nextDayName: HARI_INDO[nextDayIndex]
+    };
+}
+
+function updateOrderWindowUI() {
+    const status = isWithinOrderHours();
+    const closedScreen = document.getElementById('order-closed-screen');
+    const openContent = document.getElementById('order-open-content');
+    const mobileStickyBar = document.getElementById('mobile-sticky-bar');
+    const clockEl = document.getElementById('wib-clock-display');
+    const closedClockEl = document.getElementById('closed-wib-clock');
+
+    if (clockEl) clockEl.textContent = status.timeText;
+    if (closedClockEl) closedClockEl.textContent = status.timeText;
+
+    if (status.isOpen) {
+        closedScreen?.classList.add('hidden');
+        openContent?.classList.remove('hidden');
+        mobileStickyBar?.classList.remove('hidden');
+    } else {
+        closedScreen?.classList.remove('hidden');
+        openContent?.classList.add('hidden');
+        mobileStickyBar?.classList.add('hidden');
+        startPixelNightOfficeAnimation();
+
+        const cd = getCountdownToNextOpen(status);
+        const hEl = document.getElementById('cd-hours');
+        const mEl = document.getElementById('cd-minutes');
+        const sEl = document.getElementById('cd-seconds');
+        const nextEl = document.getElementById('cd-next-open-text');
+
+        if (hEl) hEl.textContent = cd.hours;
+        if (mEl) mEl.textContent = cd.minutes;
+        if (sEl) sEl.textContent = cd.seconds;
+        if (nextEl) nextEl.textContent = `Buka lagi ${cd.nextDayName} pukul 06:00 WIB`;
+    }
+
+    updateSummaryTotals();
+}
+
+
 // Daftar Rincian Isi Perangkat Berdasarkan Kategori
 const DETAIL_CONTENT_MUK = [
     '1. FR.APL.01. Permohonan Sertifikasi Kompetensi',
@@ -200,7 +294,7 @@ let activeSectorFilter = 'ALL';
 let currentSearchQuery = '';
 let activeDetailProductId = null;
 
-document.addEventListener('DOMContentLoaded', () => {
+function initApp() {
     const yearEl = document.getElementById('year-now');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -214,12 +308,13 @@ document.addEventListener('DOMContentLoaded', () => {
     renderMukRows();
     renderCustomMukRows();
     updatePreview();
+    updateOrderWindowUI();
+    setInterval(updateOrderWindowUI, 1000);
     registerServiceWorker();
-});
+}
 
-// ==========================================
-// PWA SERVICE WORKER REGISTRATION
-// ==========================================
+// initApp() dipanggil di akhir file setelah semua variabel terinisialisasi
+
 function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
@@ -688,18 +783,26 @@ function updateSummaryTotals() {
     if (mobEksEl) mobEksEl.textContent = totalEks;
     if (headerBadgeEl) headerBadgeEl.textContent = totalEks;
 
-    // Sinkronisasi status visual tombol "Pesan WA" (redup saat 0 eks, menyala Emerald saat > 0 eks)
+    // Sinkronisasi status visual tombol "Pesan WA" (memperhatikan jam operasional 07.00-14.30 WIB & jumlah eks)
+    const { isOpen } = isWithinOrderHours();
+    const canSubmit = isOpen && totalEks > 0;
     const mobWaBtn = document.getElementById('mobile-send-wa-btn');
     const deskWaBtn = document.getElementById('desktop-send-wa-btn');
     if (mobWaBtn) {
-        mobWaBtn.className = totalEks > 0
+        mobWaBtn.className = canSubmit
             ? 'min-h-[40px] px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white border border-slate-800 font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all'
-            : 'min-h-[40px] px-3.5 py-2 bg-[#F1F5F9] text-[#94A3B8] border border-[#CBD5E1] font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all';
+            : 'min-h-[40px] px-3.5 py-2 bg-[#F1F5F9] text-[#94A3B8] border border-[#CBD5E1] font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-not-allowed';
+        mobWaBtn.innerHTML = isOpen
+            ? '<i class="fa-brands fa-whatsapp text-sm"></i><span>Pesan WA</span>'
+            : '<i class="fa-solid fa-lock text-xs"></i><span>Tutup</span>';
     }
     if (deskWaBtn) {
-        deskWaBtn.className = totalEks > 0
+        deskWaBtn.className = canSubmit
             ? 'w-full min-h-[44px] py-3 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white border border-slate-800 font-bold text-xs sm:text-sm rounded-xl transition-all flex items-center justify-center gap-2'
-            : 'w-full min-h-[44px] py-3 px-4 bg-[#F1F5F9] text-[#94A3B8] border border-[#CBD5E1] font-bold text-xs sm:text-sm rounded-xl transition-all flex items-center justify-center gap-2';
+            : 'w-full min-h-[44px] py-3 px-4 bg-[#F1F5F9] text-[#94A3B8] border border-[#CBD5E1] font-bold text-xs sm:text-sm rounded-xl transition-all flex items-center justify-center gap-2 cursor-not-allowed';
+        deskWaBtn.innerHTML = isOpen
+            ? '<i class="fa-brands fa-whatsapp text-lg"></i><span>Pesan Sekarang via WhatsApp</span>'
+            : '<i class="fa-solid fa-lock text-sm"></i><span>Pemesanan Tutup (06.00–14.30 WIB)</span>';
     }
 }
 
@@ -840,6 +943,14 @@ function validateForm() {
 }
 
 function sendToWhatsApp() {
+    const orderStatus = isWithinOrderHours();
+    if (!orderStatus.isOpen) {
+        updateOrderWindowUI();
+        showToast(`Pemesanan hanya dibuka pukul 06.00 s/d 14.30 WIB (Sekarang ${orderStatus.timeText}).`, 'error');
+        document.getElementById('order-hours-banner')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+    }
+
     if (!validateForm()) {
         showToast('Mohon lengkapi pilihan produk MUK atau data asesor terlebih dahulu.', 'error');
         document.getElementById('checkout-panel')?.scrollIntoView({ behavior: 'smooth' });
@@ -982,4 +1093,205 @@ function escapeHtml(str) {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+}
+
+
+// ==========================================
+// ANIMASI PIXEL ART 16-BIT KANTOR MALAM HARI
+// ==========================================
+var pixelAnimStarted = false;
+var pixelTick = 0;
+
+function startPixelNightOfficeAnimation() {
+    if (pixelAnimStarted) return;
+    const canvas = document.getElementById('pixel-night-office-canvas');
+    if (!canvas) return;
+    pixelAnimStarted = true;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+
+    function px(x, y, w, h, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+    }
+
+    function drawScene() {
+        const closedScreen = document.getElementById('order-closed-screen');
+        if (closedScreen && closedScreen.classList.contains('hidden')) {
+            setTimeout(() => requestAnimationFrame(drawScene), 500);
+            return;
+        }
+
+        pixelTick++;
+        const frame = Math.floor(pixelTick / 8); // ~7-8 fps retro cadence
+
+        // 1. Latar Dinding Kantor Malam & Lantai Kayu/Keramik 16-bit
+        px(0, 0, 320, 128, '#162033');
+        // Garis panel dinding
+        for (let x = 0; x < 320; x += 32) {
+            px(x, 0, 1, 128, '#1e293b');
+        }
+        px(0, 124, 320, 4, '#0f172a');
+
+        // Lantai perspektif retro
+        px(0, 128, 320, 48, '#27272a');
+        for (let y = 128; y < 176; y += 12) {
+            px(0, y, 320, 1, '#3f3f46');
+        }
+        for (let x = 0; x < 320; x += 24) {
+            px(x, 128, 1, 48, '#3f3f46');
+        }
+
+        // 2. Jendela Malam (Kiri) dengan Bintang Berkelip & Bulan Sabit
+        px(16, 16, 64, 56, '#0f172a'); // Bingkai luar
+        px(19, 19, 58, 50, '#090d16'); // Langit malam
+        // Bintang berkelip
+        const star1 = (frame % 6 < 3) ? '#fde047' : '#94a3b8';
+        const star2 = ((frame + 3) % 6 < 3) ? '#ffffff' : '#64748b';
+        px(26, 26, 2, 2, star1);
+        px(40, 34, 2, 2, star2);
+        px(66, 24, 2, 2, star1);
+        px(54, 46, 2, 2, star2);
+        // Bulan sabit pixel
+        px(58, 25, 10, 10, '#fef08a');
+        px(62, 25, 8, 8, '#090d16');
+        // Palang jendela
+        px(47, 19, 2, 50, '#1e293b');
+        px(19, 43, 58, 2, '#1e293b');
+        // Cahaya bulan di lantai
+        px(16, 132, 64, 18, 'rgba(148, 163, 184, 0.08)');
+
+        // 3. Karung Goni di Sudut Kiri Bawah (Referensi "Bawa Karung Sendiri")
+        px(24, 108, 26, 28, '#92400e');
+        px(26, 110, 22, 24, '#b45309');
+        px(30, 104, 14, 5, '#78350f'); // Ikat karung
+        px(31, 107, 12, 2, '#fde047'); // Tali karung
+        px(30, 116, 14, 2, '#78350f');
+
+        // 4. Mesin Fotocopy Besar (Tengah-Kiri)
+        // Badan utama
+        px(82, 56, 72, 74, '#334155'); // Shadow outline
+        px(84, 58, 68, 70, '#cbd5e1'); // Casing terang
+        px(84, 96, 68, 32, '#94a3b8'); // Bagian bawah lebih gelap
+        // Tutup scanner atas
+        px(82, 50, 72, 8, '#475569');
+        px(84, 51, 68, 5, '#e2e8f0');
+        // Kaca & celah
+        px(88, 62, 42, 16, '#1e293b');
+        px(90, 64, 38, 12, '#0f172a');
+        // Lampu scanner bergerak pelan (idle standby)
+        const ledBlink = (frame % 8 < 4);
+        px(136, 62, 12, 14, '#1e293b'); // Panel kontrol
+        px(138, 64, 8, 4, '#38bdf8');  // Layar LCD kecil
+        px(138, 70, 3, 3, ledBlink ? '#10b981' : '#064e3b'); // LED hijau
+        px(143, 70, 3, 3, '#ef4444'); // LED merah standby
+        // Laci kertas
+        px(90, 100, 56, 10, '#cbd5e1');
+        px(110, 104, 16, 2, '#475569');
+        px(90, 114, 56, 10, '#cbd5e1');
+        px(110, 118, 16, 2, '#475569');
+        // Tray samping + tumpukan kertas MUK
+        px(68, 80, 16, 4, '#64748b');
+        px(70, 74, 12, 6, '#f8fafc');
+        // Roda mesin
+        px(88, 128, 6, 4, '#0f172a');
+        px(142, 128, 6, 4, '#0f172a');
+
+        // 5. Jin Biru Memakai Sorban, Duduk Santai Ngopi (Tengah-Kanan)
+        const bob = (frame % 4 < 2) ? 0 : 1; // Animasi napas santai
+        // Bangku / dudukan
+        px(172, 114, 28, 4, '#78350f');
+        px(175, 118, 4, 14, '#451a03');
+        px(193, 118, 4, 14, '#451a03');
+
+        // Ekor/aura jin melayang tipis di bawah
+        px(178, 110 + bob, 16, 4, '#0284c7');
+
+        // Badan & Rompi Jin
+        px(174, 82 + bob, 24, 28, '#0284c7'); // Kulit biru
+        px(176, 84 + bob, 20, 24, '#38bdf8'); // Highlight biru cerah
+        px(174, 86 + bob, 24, 16, '#065f46'); // Rompi emerald LSP!
+        px(182, 86 + bob, 8, 16, '#38bdf8');  // Dada terbuka
+        px(174, 102 + bob, 24, 4, '#eab308'); // Sabuk emas
+
+        // Kepala Jin Biru
+        px(177, 62 + bob, 18, 20, '#0284c7');
+        px(179, 64 + bob, 14, 16, '#38bdf8');
+        // Mata santai (berkedip setiap beberapa detik)
+        const eyeBlink = (frame % 16 === 0);
+        if (eyeBlink) {
+            px(181, 71 + bob, 4, 1, '#0f172a');
+            px(187, 71 + bob, 4, 1, '#0f172a');
+        } else {
+            px(181, 70 + bob, 3, 2, '#0f172a');
+            px(188, 70 + bob, 3, 2, '#0f172a');
+        }
+        // Senyum & janggut kecil
+        px(183, 75 + bob, 6, 2, '#0f172a');
+        px(184, 79 + bob, 4, 3, '#0f172a');
+
+        // Sorban Putih + Aksen Emerald & Permata Emas
+        px(174, 52 + bob, 24, 12, '#f8fafc');
+        px(176, 50 + bob, 20, 4, '#e2e8f0');
+        px(174, 58 + bob, 24, 3, '#10b981'); // Pita emerald
+        px(184, 53 + bob, 4, 5, '#facc15');  // Permata emas di sorban
+        px(185, 54 + bob, 2, 3, '#ef4444');
+
+        // Tangan & Gelas Kopi Hangat
+        px(196, 88 + bob, 10, 6, '#38bdf8'); // Lengan kanan
+        px(204, 84 + bob, 9, 10, '#f8fafc'); // Gelas kopi putih
+        px(213, 86 + bob, 3, 6, '#cbd5e1');  // Gagang gelas
+        px(205, 84 + bob, 7, 2, '#451a03');  // Kopi hitam di dalam
+
+        // Asap Kopi Mengepul (Looping naik & memudar)
+        const steamPhase = frame % 6;
+        const sY1 = 80 - steamPhase * 2;
+        const sY2 = 74 - ((steamPhase + 2) % 6) * 2;
+        const sX1 = 207 + ((steamPhase % 2 === 0) ? 0 : 1);
+        const sX2 = 209 - ((steamPhase % 2 === 0) ? 0 : 1);
+        px(sX1, sY1, 2, 3, 'rgba(248, 250, 252, 0.8)');
+        px(sX2, sY2, 2, 3, 'rgba(226, 232, 240, 0.45)');
+
+        // Meja kecil di samping jin (tempat cemilan / kopi)
+        px(202, 106, 24, 4, '#92400e');
+        px(206, 110, 3, 22, '#78350f');
+        px(219, 110, 3, 22, '#78350f');
+
+        // 6. Tanda Warning Kuning Segitiga Berkedip (Kanan)
+        const warnOn = (frame % 6 < 4);
+        // Tiang penyangga
+        px(262, 108, 4, 24, '#475569');
+        px(254, 130, 20, 4, '#334155');
+
+        // Cahaya kuning di lantai saat menyala
+        if (warnOn) {
+            px(242, 132, 44, 10, 'rgba(250, 204, 21, 0.16)');
+        }
+
+        // Segitiga Warning Kuning Pixel
+        const triColor = warnOn ? '#facc15' : '#854d0e';
+        const triBorder = '#0f172a';
+        for (let row = 0; row < 24; row++) {
+            const halfW = Math.floor((row / 24) * 16) + 1;
+            px(264 - halfW - 1, 84 + row, (halfW * 2) + 2, 1, triBorder);
+            if (row > 1 && row < 22) {
+                px(264 - halfW + 1, 84 + row, Math.max(1, (halfW * 2) - 2), 1, triColor);
+            }
+        }
+        // Tanda seru (!) di tengah segitiga
+        px(263, 91, 2, 9, '#0f172a');
+        px(263, 102, 2, 2, '#0f172a');
+
+        setTimeout(() => requestAnimationFrame(drawScene), 110);
+    }
+
+    requestAnimationFrame(drawScene);
+}
+
+
+// Inisialisasi aplikasi setelah seluruh variabel dan fungsi terdefinisi
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+} else {
+    initApp();
 }

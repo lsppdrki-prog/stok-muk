@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Katalog Permohonan Stok MUK</title>
+    <title>Katalog Permohonan Stok MUK - Soft Outlined Bento LSP</title>
 
     <!-- PWA Meta Tags -->
     <meta name="description" content="Katalog Logistik Stok Materi Uji Kompetensi (MUK) & Form Permohonan WhatsApp LSP Ratu Kompetensi Indonesia.">
@@ -91,6 +91,115 @@
     <!-- Main Container (Optimasi Mobile 360px - 440px, Desktop 7xl) -->
     <main class="flex-grow w-full max-w-[440px] lg:max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3.5 pb-28 lg:py-6 overflow-x-hidden">
         
+        <!-- TAMPILAN TERKUNCI DI LUAR JAM OPERASIONAL (06.00 - 14.30 WIB) -->
+        <section id="order-closed-screen" class="hidden py-3 sm:py-6">
+            <div class="max-w-2xl mx-auto space-y-4">
+
+                <!-- Frame Utama Scene Kantor Malam Hari 16-Bit Retro -->
+                <div class="rounded-2xl bg-[#0B1021] border-2 border-slate-900 bento-outlined-shadow overflow-hidden">
+
+                    <!-- Bagian Atas: Kaligrafi Arab & Terjemahan (Bingkai Emas Retro 16-bit) -->
+                    <div class="bg-[#111827] border-b-2 border-amber-400/70 px-4 py-3 text-center space-y-1.5">
+                        <p dir="rtl" lang="ar" class="text-amber-300 text-lg sm:text-2xl font-bold leading-relaxed tracking-wide drop-shadow-[0_2px_0_rgba(0,0,0,0.9)]">
+                            التَّأَنِّي مِنَ اللَّهِ وَالْعَجَلَةُ مِنَ الشَّيْطَانِ
+                        </p>
+                        <p class="text-[11px] sm:text-xs text-slate-200 font-medium leading-snug max-w-xl mx-auto">
+                            &ldquo;Kehati-hatian datangnya dari Allah, dan ketergesa-gesaan datangnya dari setan (HR. At-Tirmidzi)&rdquo;
+                        </p>
+                    </div>
+
+                    <!-- Bagian Dinding: Papan Pengumuman Kantor -->
+                    <div class="bg-[#162033] px-3 sm:px-5 pt-3 pb-2 space-y-2 border-b border-slate-700/80">
+                        <div class="bg-amber-300 border-2 border-slate-950 rounded-lg px-3 py-1.5 text-center shadow-[2px_2px_0_#020617]">
+                            <p class="text-[11px] sm:text-xs font-extrabold text-slate-950 tracking-wide uppercase">
+                                PERMOHONAN STOK MUK HANYA DILAYANI JAM 06:00 - 14:30 WIB
+                            </p>
+                        </div>
+                        <div class="bg-emerald-300 border-2 border-slate-950 rounded-lg px-3 py-1 text-center shadow-[2px_2px_0_#020617] max-w-md mx-auto">
+                            <p class="text-[10px] sm:text-[11px] font-extrabold text-slate-950 tracking-wide uppercase">
+                                YANG SUDAH MEMESAN, HARAP BAWA KARUNG SENDIRI
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Kanvas Animasi Pixel Art 16-Bit (Jin Biru Ngopi, Mesin Fotocopy, Warning Kuning) -->
+                    <div class="relative bg-[#0B1021]">
+                        <canvas id="pixel-night-office-canvas" width="320" height="176"
+                            class="w-full h-auto block pixelated-canvas"></canvas>
+
+                        <!-- Status Badge Sudut Kanan Atas Kanvas -->
+                        <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/85 border border-amber-400/80 text-[10px] font-extrabold text-amber-300">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 retro-blink"></span>
+                            <span>MODE MALAM • TUTUP</span>
+                        </div>
+                    </div>
+
+                    <!-- Bar Bawah Scene: Jam Sekarang & Keterangan -->
+                    <div class="bg-[#111827] border-t border-slate-700 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+                        <span class="flex items-center gap-1.5 font-semibold">
+                            <span>🔒</span>
+                            <span>Form pemesanan otomatis terbuka kembali pukul <strong class="text-emerald-300">06:00 WIB</strong></span>
+                        </span>
+                        <span id="closed-wib-clock" class="font-extrabold text-amber-300 bg-slate-900 px-2.5 py-0.5 rounded-md border border-slate-700">--:-- WIB</span>
+                    </div>
+                </div>
+
+                <!-- Card Countdown Buka Kembali (Soft Outlined Bento) -->
+                <div class="rounded-2xl bg-[#FFE96B] border border-slate-900 bento-outlined-shadow p-4 sm:p-5 text-center space-y-3">
+                    <div class="text-xs font-extrabold text-slate-900 flex items-center justify-center gap-1.5">
+                        <span>⏰</span>
+                        <span>Layanan Katalog Buka Lagi Dalam:</span>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-2.5">
+                        <div class="w-20 py-2 rounded-2xl bg-white border border-slate-900 bento-outlined-shadow-sm">
+                            <div id="cd-hours" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-none">00</div>
+                            <div class="text-[9px] font-bold text-slate-500 uppercase tracking-wider mt-1">JAM</div>
+                        </div>
+                        <div class="w-20 py-2 rounded-2xl bg-white border border-slate-900 bento-outlined-shadow-sm">
+                            <div id="cd-minutes" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-none">00</div>
+                            <div class="text-[9px] font-bold text-slate-500 uppercase tracking-wider mt-1">MENIT</div>
+                        </div>
+                        <div class="w-20 py-2 rounded-2xl bg-white border border-slate-900 bento-outlined-shadow-sm">
+                            <div id="cd-seconds" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-none">00</div>
+                            <div class="text-[9px] font-bold text-slate-500 uppercase tracking-wider mt-1">DETIK</div>
+                        </div>
+                    </div>
+
+                    <p id="cd-next-open-text" class="text-xs font-bold text-slate-900">
+                        Buka lagi pukul 06:00 WIB
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- KONTEN UTAMA KATALOG & FORM (AKTIF SAAT JAM BUKA) -->
+        <div id="order-open-content">
+        <!-- Banner Jam Operasional Pemesanan (06.00 - 14.30 WIB) -->
+        <section id="order-hours-banner" class="mb-3.5 rounded-2xl bg-[#ECFDF5] border border-slate-800 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 transition-colors">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span id="order-hours-icon-wrap" class="w-8 h-8 rounded-xl bg-emerald-600 text-white border border-slate-800 flex items-center justify-center shrink-0 text-xs">
+                    <i id="order-hours-icon" class="fa-regular fa-clock"></i>
+                </span>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span id="order-hours-status-badge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-600 text-white">
+                            Pemesanan Buka
+                        </span>
+                        <span class="text-xs font-extrabold text-slate-900">Jam Layanan: 06.00 – 14.30 WIB</span>
+                    </div>
+                    <p id="order-hours-desc" class="text-[11px] text-[#065F46] leading-snug mt-0.5">
+                        Silakan pilih perangkat MUK dan kirim permohonan ke WhatsApp Admin.
+                    </p>
+                </div>
+            </div>
+            <div class="text-[11px] font-extrabold text-slate-900 bg-white border border-slate-800 px-2.5 py-1 rounded-xl shrink-0">
+                <i class="fa-solid fa-clock text-emerald-600 mr-1"></i>
+                <span id="wib-clock-display">--:-- WIB</span>
+            </div>
+        </section>
+
         <!-- Kartu Bundling Bento Ringkas (Soft Emerald Tint + Hard Outlined) -->
         <section class="mb-4 rounded-2xl bg-[#ECFDF5] border border-slate-800 p-3 sm:p-4">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
@@ -98,12 +207,12 @@
                     <div class="flex items-center justify-between gap-2">
                         <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">
                             <i class="fa-solid fa-bolt text-[9px]"></i>
-                            <span>Kita Pake Mesin Bukan JIN</span>
+                            <span>BUNDLING 1-KLIK</span>
                         </span>
-                        <span class="text-[11px] font-bold text-[#065F46]">Set Lengkap</span>
+                        <span class="text-[11px] font-bold text-[#065F46]">+5 Set Lengkap</span>
                     </div>
-                    <h2 class="font-extrabold text-slate-900 text-xs sm:text-sm leading-snug">التَّأَنِّي مِنَ اللَّهِ وَالْعَجَلَةُ مِنَ الشَّيْطَانِ</h2>
-                    <p class="text-[11px] text-[#065F46] leading-snug">Kehati-hatian datangnya dari Allah, dan ketergesa-gesaan datangnya dari setan ( HR. At-Tirmidzi).</p>
+                    <h2 class="font-extrabold text-slate-900 text-xs sm:text-sm leading-snug">Paket Cepat Perangkat Uji Kompetensi</h2>
+                    <p class="text-[11px] text-[#065F46] leading-snug">Otomatis tambah MUK + Sprint + Verifikasi TUK + Tanda Terima.</p>
                 </div>
 
                 <!-- 3 Tombol Paket Bundling dalam 1 Baris Grid Rapi -->
@@ -301,6 +410,17 @@
                         </div>
                     </div>
 
+                    <!-- Peringatan Jam Operasional di Panel Checkout -->
+                    <div id="checkout-closed-notice" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-600 text-rose-800 text-xs space-y-1">
+                        <div class="font-extrabold flex items-center gap-1.5">
+                            <i class="fa-solid fa-lock"></i>
+                            <span>Pemesanan Ditutup Sementara</span>
+                        </div>
+                        <p class="text-[11px] leading-relaxed">
+                            Pengajuan stok MUK hanya dilayani pukul <strong>06.00 s/d 14.30 WIB</strong>. Silakan kembali pada jam operasional berikutnya.
+                        </p>
+                    </div>
+
                     <!-- Tombol Kirim Utama -->
                     <div class="pt-1 space-y-2">
                         <button type="button" id="desktop-send-wa-btn" onclick="sendToWhatsApp()"
@@ -336,6 +456,7 @@
             </div>
 
         </div>
+        </div>
     </main>
 
     <!-- Footer -->
@@ -346,7 +467,7 @@
     </footer>
 
     <!-- Sticky Bottom Action Bar khusus Mobile/Tablet (Safe Area iOS/Android) -->
-    <div class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white border-t border-slate-800 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]">
+    <div id="mobile-sticky-bar" class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white border-t border-slate-800 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]">
         <div class="w-full max-w-[440px] mx-auto flex items-center justify-between gap-2">
             <!-- Ringkasan Keranjang -->
             <a href="#checkout-panel" class="flex items-center gap-2 min-w-0 flex-1 py-1">
