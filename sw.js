@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stok-muk-lsp-v16';
+const CACHE_NAME = 'stok-muk-lsp-v17';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
