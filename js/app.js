@@ -374,23 +374,6 @@ function handleProfileInput() {
     updatePreview();
 }
 
-function applyQuickBundle(schemeKey) {
-    const sprintMap = {
-        housekeeper: 'sprint-housekeeper',
-        caretaker: 'sprint-caretaker',
-        babysitter: 'sprint-baby'
-    };
-    const targetIds = [schemeKey, sprintMap[schemeKey], 'verifikasi-tuk', 'tanda-terima-sertifikat'];
-    targetIds.forEach(id => {
-        const item = mukItems.find(m => m.id === id);
-        if (item) item.qty = (parseInt(item.qty, 10) || 0) + 5;
-    });
-    setSectorFilter('ALL');
-    renderMukRows();
-    updatePreview();
-    showToast(`Bundling ${schemeKey.toUpperCase()} (+5 set lengkap) masuk keranjang!`, 'success');
-}
-
 function setSectorFilter(filter) {
     activeSectorFilter = filter;
     const tabConfig = {
